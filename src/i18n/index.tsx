@@ -89,6 +89,7 @@ const words: Record<string, [string, string, string]> = {
     "History & Issues",
   ],
   Settings: ["Einstellungen", "Ètò", "Settings"],
+  Account: ["Konto", "Àkọọ́lẹ̀", "Account"],
   Workspace: ["Arbeitsbereich", "Ibùdó iṣẹ́", "Workspace"],
   Engineering: ["Elektrotechnik", "Ìmọ̀ ẹ̀rọ", "Engineering"],
   "Energy & Planning": [

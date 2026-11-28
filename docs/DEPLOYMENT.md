@@ -1,5 +1,11 @@
 # Public deployment
 
+## Production Worker
+
+The public AdigunPowerLab hostname is served by the `adigunpowerlab-product` Cloudflare Worker. GitHub Pages has its own publication job. A successful Pages job does not establish publication on the public hostname.
+
+The Cloudflare job downloads the same immutable build artifact selected by the release gate. It checks the current main revision before deploying with the existing `cloudflare-production` environment and verifies the live release marker, entry assets and account status after publication.
+
 The owner explicitly authorized pushing, merging and public deployment on 6 and 7 November 2026. The configured custom domain is `adigunpowerlab.hephzibahbehulah.com`; its final HTTPS and release verification is recorded in [PR #6](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/6). The previous GitHub Pages URL is [AdigunPowerLab](https://hephzibahbehulahhq.github.io/AdigunPowerLab/). Current implementation and acceptance status remain in `PROJECT_STATUS.md`; this document records publication mechanics and receipts.
 
 ## Latest verified release — 14 November 2026
