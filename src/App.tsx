@@ -7,6 +7,7 @@ import {
   lazy,
   Suspense,
 } from "react";
+import type { RefCallback } from "react";
 import {
   Activity,
   Zap,
@@ -28,6 +29,7 @@ import {
   BookOpen,
   History,
   Settings2,
+  CircleUserRound,
   LifeBuoy,
   PanelLeftClose,
   PanelLeftOpen,
@@ -292,7 +294,9 @@ const equipment: [string, string, number, number, number][] = [
   ["General three-phase motor", "Motor", 7.5, 0.85, 4],
   ["User-entered equipment", "General", 0, 1, 0],
 ];
-export default function App() {
+export default function App({
+  accountLauncherRef,
+}: { accountLauncherRef?: RefCallback<HTMLButtonElement> } = {}) {
   const [locale, setLocale] = useState<Locale>(() =>
     readPreference("locale", "en"),
   );
@@ -1315,6 +1319,18 @@ export default function App() {
           >
             <Settings2 size={18} />
           </button>
+          {accountLauncherRef && (
+            <button
+              ref={accountLauncherRef}
+              type="button"
+              className="icon-button powerlab-account-launch"
+              title={t("Account")}
+              aria-label={t("Account")}
+              aria-haspopup="dialog"
+            >
+              <CircleUserRound size={20} aria-hidden="true" />
+            </button>
+          )}
           <button
             className="powergrid-entry"
             onClick={() => go("powergrid")}
