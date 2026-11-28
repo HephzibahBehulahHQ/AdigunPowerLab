@@ -1132,6 +1132,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ìsopọ̀ bátìrì lo ebute inú katalogi. Olootu kọ waya tí yóò fi ebute méjèèjì bátìrì kan sí node kan náà.",
       "Battery links use catalogue battery terminals. Di editor rejects wire wey go put both terminals for one battery on di same conductor node.",
     ],
+  "Choose L1, L2, L3 or N when connecting a cable core. Both ends of the same core share the assignment.":
+    [
+      "Wählen Sie beim Anschließen einer Kabelader L1, L2, L3 oder N. Beide Enden derselben Ader teilen dieselbe Zuordnung.",
+      "Yan L1, L2, L3 tàbí N nígbà tí o bá so okùn inú kéébù. Ìpẹ̀kun méjèèjì okùn kan ní ìpín kan náà.",
+      "Choose L1, L2, L3 or N when you connect one cable core. Both ends of di same core share di assignment.",
+    ],
   "In the diagram, link a cable PE end to a protective bonding terminal. Cable shield ends connect to other shield ends.":
     [
       "Verbinden Sie im Schaltbild ein PE-Kabelende mit einem Schutzpotentialausgleichsanschluss. Schirmenden werden mit anderen Schirmenden verbunden.",

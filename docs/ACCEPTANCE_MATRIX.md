@@ -458,7 +458,7 @@ Identical Victron GEL units in an isolated series chain show nominal voltage, C2
 
 LAPP CLASSIC 415 CP covers 68 manufacturer article codes with page-specific provenance, separate G/X and braid terminals, and distinct core-to-core and core-to-shield test ratings. Cable calculation mapping remains open.
 
-The topology editor supports cable PE links to bonding hardware and shield links between cable shields. Cross-domain links are rejected. Phase-assigned cable cores and installation calculations remain open.
+The topology editor supports cable PE links to bonding hardware, shield links between cable shields, and L1/L2/L3 or neutral links through documented conductor cores. Both ends of a core must agree. Installation calculations remain open.
 
 Linergy LGY410028 preserves four separate pole groups with seven terminals each in CSV and JSON. Chromium verified the withstand display and all 28 exported terminals. Phase and neutral assignments and the calculation mapping remain pending.
 

@@ -11,8 +11,16 @@ export const isProtectiveBondTerminal = (terminal: { interface: string }) =>
   terminal.interface === "protective-bond" ||
   terminal.interface === "cable-pe-core";
 
+export const isAcCableCore = (terminal: { interface: string }) =>
+  terminal.interface === "cable-core" ||
+  terminal.interface === "cable-numbered-core";
+
+export const isAcEquipmentTerminal = (terminal: { interface: string }) =>
+  terminal.interface === "ac-line" || terminal.interface === "ac-neutral";
+
 export const isWireTerminal = (terminal: { interface: string }) =>
   isProtectiveBondTerminal(terminal) ||
+  isAcCableCore(terminal) ||
   [
     "ac-line",
     "ac-neutral",
@@ -33,6 +41,21 @@ export function catalogueRecord(instance: CatalogueEquipmentInstance) {
     (instance.orderCode === undefined || instance.orderCode === entry.orderCode)
   )
     return entry;
+}
+
+export function equipmentLinkPhaseLabel(
+  { from, to, phase }: EquipmentTerminalConnection,
+  equipment: ReadonlyMap<string, CatalogueEquipmentInstance>,
+) {
+  if (phase) return phase;
+  for (const { instanceId, terminalId } of [from, to]) {
+    const instance = equipment.get(instanceId);
+    const terminal =
+      instance &&
+      catalogueRecord(instance)?.terminals.find(({ id }) => id === terminalId);
+    if (terminal && isAcCableCore(terminal)) return "N";
+  }
+  return "";
 }
 
 export function equipmentConnectionErrors(
@@ -73,16 +96,19 @@ export function equipmentConnectionErrors(
       device: JSON.stringify([instanceId, unit]),
       label: `${instance.name} [${unit}]`,
       polarity: terminal.interface,
-      domain: isProtectiveBondTerminal(terminal)
-        ? "protective-bond"
-        : terminal.interface.startsWith("dc-")
-          ? "dc"
-          : terminal.interface.startsWith("battery-")
-            ? "dc-storage"
-            : terminal.interface,
+      domain: isAcCableCore(terminal)
+        ? "ac-cable-core"
+        : isProtectiveBondTerminal(terminal)
+          ? "protective-bond"
+          : terminal.interface.startsWith("dc-")
+            ? "dc"
+            : terminal.interface.startsWith("battery-")
+              ? "dc-storage"
+              : terminal.interface,
       pole: JSON.stringify([
         instanceId,
         unit,
+        isAcCableCore(terminal) ||
         model?.function === "single-pole-distribution-block"
           ? terminal.group
           : terminal.id.replace(/-(top|bottom)$/, ""),
@@ -106,12 +132,21 @@ export function equipmentConnectionErrors(
     ids.add(id);
     const left = resolve(from);
     const right = resolve(to);
-    if (
-      !left ||
-      !right ||
-      left.device === right.device ||
-      left.domain !== right.domain
-    ) {
+    const linkDomain =
+      left?.domain === "ac-cable-core" && right?.domain === "ac-cable-core"
+        ? phase === undefined
+          ? "ac-neutral"
+          : "ac-line"
+        : left?.domain === "ac-cable-core"
+          ? right?.domain
+          : left?.domain;
+    const compatible = [left, right].every(
+      (end) =>
+        end?.domain === linkDomain ||
+        (end?.domain === "ac-cable-core" &&
+          (linkDomain === "ac-line" || linkDomain === "ac-neutral")),
+    );
+    if (!left || !right || left.device === right.device || !compatible) {
       errors.push(`${label}: missing or incompatible endpoints.`);
       continue;
     }
@@ -120,24 +155,31 @@ export function equipmentConnectionErrors(
       errors.push(`${label}: duplicate endpoint pair.`);
       continue;
     }
-    if (left.domain === "ac-line") {
-      if (phase !== "L1" && phase !== "L2" && phase !== "L3") {
-        errors.push(`${label}: AC line links require L1, L2 or L3.`);
-        continue;
-      }
+    if (
+      linkDomain === "ac-line" &&
+      phase !== "L1" &&
+      phase !== "L2" &&
+      phase !== "L3"
+    ) {
+      errors.push(`${label}: AC line links require L1, L2 or L3.`);
+      continue;
+    }
+    if (linkDomain !== "ac-line" && phase !== undefined) {
+      errors.push(`${label}: phase is only valid for AC line links.`);
+      continue;
+    }
+    if (linkDomain === "ac-line" || linkDomain === "ac-neutral") {
+      const assignment = phase ?? "N";
       if (
         [left.pole, right.pole].some(
-          (pole) => polePhases.has(pole) && polePhases.get(pole) !== phase,
+          (pole) => polePhases.has(pole) && polePhases.get(pole) !== assignment,
         )
       ) {
         errors.push(`${label}: conflicting phases on the same pole.`);
         continue;
       }
-      polePhases.set(left.pole, phase);
-      polePhases.set(right.pole, phase);
-    } else if (phase !== undefined) {
-      errors.push(`${label}: phase is only valid for AC line links.`);
-      continue;
+      polePhases.set(left.pole, assignment);
+      polePhases.set(right.pole, assignment);
     }
     pairs.add(pair);
     if (left.domain === "dc" || left.domain === "dc-storage") {

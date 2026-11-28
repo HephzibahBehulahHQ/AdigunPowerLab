@@ -3,6 +3,7 @@ import type {
   DiagramSettings,
   Project,
 } from "../domain/types";
+import { equipmentLinkPhaseLabel } from "../domain/equipmentConnections";
 
 export interface DiagramNode {
   id: string;
@@ -195,6 +196,9 @@ export function buildDiagramSnapshot(
   } = {},
 ): DiagramSnapshot {
   const settings = getDiagramSettings(project);
+  const equipmentById = new Map(
+    (project.catalogueEquipment ?? []).map((item) => [item.id, item]),
+  );
   const { nodes, edges, sourceId } = graph(project, result);
   const positions = {
     ...autoLayoutPositions(project),
@@ -276,14 +280,16 @@ export function buildDiagramSnapshot(
     nodes: located,
     edges: [
       ...edges,
-      ...(project.equipmentTerminalConnections ?? []).map(
-        ({ id, from, to, phase }) => ({
+      ...(project.equipmentTerminalConnections ?? []).map((wire) => {
+        const { id, from, to } = wire;
+        const phase = equipmentLinkPhaseLabel(wire, equipmentById);
+        return {
           from: `equipment:${from.instanceId}`,
           to: `equipment:${to.instanceId}`,
           label: `${phase ? `${phase} · ` : ""}${from.unit} · ${from.terminalId} ↔ ${to.unit} · ${to.terminalId}`,
           wireId: id,
-        }),
-      ),
+        };
+      }),
     ].filter((edge) => included.has(edge.from) && included.has(edge.to)),
     notes,
     offsetX,
