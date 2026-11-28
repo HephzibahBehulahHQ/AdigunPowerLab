@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "distinctRecords": 1950,
+  "distinctRecords": 2031,
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 1936
+    "inventory-and-diagram-only": 2017
   },
   "categories": [
     {
@@ -64,8 +64,8 @@
     {
       "category": "cables-and-conductors",
       "target": 1000,
-      "records": 861,
-      "remaining": 139
+      "records": 942,
+      "remaining": 58
     },
     {
       "category": "busbars-and-distribution-systems",
