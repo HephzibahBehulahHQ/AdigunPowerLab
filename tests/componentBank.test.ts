@@ -20,6 +20,7 @@ import {
   phoenixPtPeTerminals,
   abl6Transformers,
   abt7pduTransformers,
+  hpsImperatorEfTransformers,
   victronAgmSuperCycle,
   victronGelDeepCycle,
   apcSmvUps,
@@ -1101,6 +1102,44 @@ test.each([
     ]);
   },
 );
+
+test("Hammond Imperator E and F preserve voltage pairs and terminal variants", () => {
+  expect(hpsImperatorEfTransformers).toHaveLength(19);
+  for (const [orderCode, group, primary, schematicPage, secondaryCount] of [
+    ["PH100SP", "E", [208, 416], 67, 6],
+    ["PH1500PP", "F", [120, 240], 68, 7],
+  ] as const) {
+    const model = hpsImperatorEfTransformers.find(
+      (record) => record.orderCode === orderCode,
+    );
+    expect(model).toMatchObject({
+      conditions: { catalogueGroup: group },
+      ratings: {
+        primaryVoltagePairsV: expect.arrayContaining([primary]),
+        secondaryVoltagePairsV: [
+          [120, 240],
+          [115, 230],
+          [110, 220],
+        ],
+        frequencyHz: [50, 60],
+      },
+      source: {
+        page: 38,
+        supplemental: [expect.objectContaining({ page: schematicPage })],
+      },
+      modelMapping: null,
+    });
+    expect(
+      model?.terminals.filter(({ id }) => id.startsWith("hv-")),
+    ).toHaveLength(8);
+    expect(
+      model?.terminals.filter(({ id }) => id.startsWith("lv-")),
+    ).toHaveLength(secondaryCount);
+    expect(new Set(model?.terminals.map(({ group }) => group)).size).toBe(
+      8 + secondaryCount,
+    );
+  }
+});
 
 test("ABT7PDU records retain two secondary windings and distinct jumper arrangements", () => {
   expect(abt7pduTransformers).toHaveLength(23);

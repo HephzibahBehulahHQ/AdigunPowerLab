@@ -2132,6 +2132,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí ohun ìgbóná Chromalox, kí o sì rọ ìṣàkóso fólítéèjì láti fi fólítéèjì, ìṣàn àti agbára inú àwòṣe wé ara wọn ní ìdènà kan náà.",
       "Open one Chromalox heater and move di voltage slider to compare voltage, current and power when resistance stay di same.",
     ],
+  "Compare Hammond PH100SP and PH100PP in the catalogue. Their secondary voltage options match, and their primary voltage options differ.":
+    [
+      "Vergleichen Sie Hammond PH100SP und PH100PP im Katalog. Ihre Sekundärspannungen stimmen überein und ihre Primärspannungen unterscheiden sich.",
+      "Fi Hammond PH100SP àti PH100PP wé ara wọn nínú àkójọ. Àwọn fólítéèjì kejì wọn bá ara wọn mu, àwọn fólítéèjì àkọ́kọ́ wọn sì yàtọ̀.",
+      "Compare Hammond PH100SP and PH100PP for di catalogue. Dem get di same secondary voltage options and different primary voltage options.",
+    ],
   "Open ÖLFLEX 440 P article 0012816 and compare the operating voltage with the cable test voltage.":
     [
       "Öffnen Sie ÖLFLEX 440 P Artikel 0012816 und vergleichen Sie die Betriebsspannung mit der Kabelprüfspannung.",

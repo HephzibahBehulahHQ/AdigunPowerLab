@@ -1,0 +1,3009 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "hammond-power-solutions:ph50sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH50SP",
+      "orderCode": "PH50SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 50,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 0.42,
+        "outputAt240V": 0.21,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph75sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH75SP",
+      "orderCode": "PH75SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 75,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 0.63,
+        "outputAt240V": 0.31,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph100sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH100SP",
+      "orderCode": "PH100SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 100,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 0.83,
+        "outputAt240V": 0.42,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph150sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH150SP",
+      "orderCode": "PH150SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 150,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 1.25,
+        "outputAt240V": 0.63,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph250sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH250SP",
+      "orderCode": "PH250SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 250,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 2.08,
+        "outputAt240V": 1.04,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph350sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH350SP",
+      "orderCode": "PH350SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 350,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 2.92,
+        "outputAt240V": 1.46,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph500sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH500SP",
+      "orderCode": "PH500SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 500,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 4.17,
+        "outputAt240V": 2.08,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph750sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH750SP",
+      "orderCode": "PH750SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 750,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 6.25,
+        "outputAt240V": 3.13,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph1000sp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH1000SP",
+      "orderCode": "PH1000SP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 1000,
+        "primaryVoltagePairsV": [
+          [
+            208,
+            416
+          ],
+          [
+            200,
+            400
+          ],
+          [
+            190,
+            380
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 8.33,
+        "outputAt240V": 4.17,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "E",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 67
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph50pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH50PP",
+      "orderCode": "PH50PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 50,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 0.42,
+        "outputAt240V": 0.21,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph75pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH75PP",
+      "orderCode": "PH75PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 75,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 0.63,
+        "outputAt240V": 0.31,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph100pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH100PP",
+      "orderCode": "PH100PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 100,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 0.83,
+        "outputAt240V": 0.42,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph150pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH150PP",
+      "orderCode": "PH150PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 150,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 1.25,
+        "outputAt240V": 0.63,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph250pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH250PP",
+      "orderCode": "PH250PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 250,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 2.08,
+        "outputAt240V": 1.04,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph350pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH350PP",
+      "orderCode": "PH350PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 350,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 2.92,
+        "outputAt240V": 1.46,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph500pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH500PP",
+      "orderCode": "PH500PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 500,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 4.17,
+        "outputAt240V": 2.08,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph750pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH750PP",
+      "orderCode": "PH750PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 750,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 6.25,
+        "outputAt240V": 3.13,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph1000pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH1000PP",
+      "orderCode": "PH1000PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 1000,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 8.33,
+        "outputAt240V": 4.17,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "hammond-power-solutions:ph1500pp",
+      "manufacturer": "Hammond Power Solutions",
+      "model": "PH1500PP",
+      "orderCode": "PH1500PP",
+      "category": "transformers",
+      "function": "dual-voltage-control-transformer",
+      "connection": "passive",
+      "terminals": [
+        {
+          "id": "hv-1",
+          "group": "HV 1",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-2",
+          "group": "HV 2",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-3",
+          "group": "HV 3",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-4",
+          "group": "HV 4",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-5",
+          "group": "HV 5",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-6",
+          "group": "HV 6",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-7",
+          "group": "HV 7",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "hv-8",
+          "group": "HV 8",
+          "interface": "transformer-primary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-1",
+          "group": "LV 1",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-2",
+          "group": "LV 2",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-3",
+          "group": "LV 3",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-4",
+          "group": "LV 4",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-5",
+          "group": "LV 5",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-6",
+          "group": "LV 6",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        },
+        {
+          "id": "lv-7",
+          "group": "LV 7",
+          "interface": "transformer-secondary-terminal",
+          "connector": "numbered terminal"
+        }
+      ],
+      "ratings": {
+        "apparentVA": 1500,
+        "primaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "secondaryVoltagePairsV": [
+          [
+            120,
+            240
+          ],
+          [
+            115,
+            230
+          ],
+          [
+            110,
+            220
+          ]
+        ],
+        "outputAt120V": 12.5,
+        "outputAt240V": 6.25,
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "conditions": {
+        "catalogueGroup": "F",
+        "wiringConfiguration": "source schematic required"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+        "revision": "HPS Transformer Product Catalog HTP-16",
+        "page": 38,
+        "pageLabel": "38",
+        "supplemental": [
+          {
+            "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+            "revision": "HPS Transformer Product Catalog HTP-16",
+            "page": 68
+          }
+        ]
+      },
+      "missingFields": [
+        "verified-transformer-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}

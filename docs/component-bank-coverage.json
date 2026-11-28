@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "distinctRecords": 2139,
+  "distinctRecords": 2158,
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 2028,
+    "inventory-and-diagram-only": 2047,
     "storage-series-nameplate-only": 7,
     "ideal-resistive-nameplate-only": 90
   },
@@ -12,8 +12,8 @@
     {
       "category": "transformers",
       "target": 700,
-      "records": 62,
-      "remaining": 638
+      "records": 81,
+      "remaining": 619
     },
     {
       "category": "generators",

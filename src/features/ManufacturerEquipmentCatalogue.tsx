@@ -421,6 +421,31 @@ export function ManufacturerEquipmentCatalogue({
                 <dd>{record.terminals.length}</dd>
               </div>
             </dl>
+          ) : record.function === "dual-voltage-control-transformer" ? (
+            <dl className="pg-metrics">
+              <div>
+                <dt>{t("Apparent power")}</dt>
+                <dd>{format.format(record.ratings.apparentVA)} VA</dd>
+              </div>
+              <div>
+                <dt>{t("Primary voltage")}</dt>
+                <dd>
+                  {record.ratings.primaryVoltagePairsV
+                    .map((pair) => pair.join("/"))
+                    .join(" · ")}{" "}
+                  V AC
+                </dd>
+              </div>
+              <div>
+                <dt>{t("Secondary voltage")}</dt>
+                <dd>
+                  {record.ratings.secondaryVoltagePairsV
+                    .map((pair) => pair.join("/"))
+                    .join(" · ")}{" "}
+                  V AC
+                </dd>
+              </div>
+            </dl>
           ) : record.function === "single-phase-control-transformer" ? (
             <dl className="pg-metrics">
               <div>
