@@ -37,18 +37,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 60,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     },
     {
       "id": "victron-energy:bat412800104",
@@ -86,18 +98,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 90,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     },
     {
       "id": "victron-energy:bat412101104",
@@ -135,18 +159,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 110,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     },
     {
       "id": "victron-energy:bat412121104",
@@ -184,18 +220,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 130,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     },
     {
       "id": "victron-energy:bat412151104",
@@ -233,18 +281,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 165,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     },
     {
       "id": "victron-energy:bat412201104",
@@ -282,18 +342,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 220,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     },
     {
       "id": "victron-energy:bat412126101",
@@ -331,18 +403,30 @@
         "capacityTemperatureC": 25,
         "ccaTemperatureF": 0,
         "reserveTemperatureF": 80,
-        "chemistry": "flat-plate GEL lead-acid"
+        "chemistry": "flat-plate GEL lead-acid",
+        "dischargeCutoffV": 10.8
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "nominalV": 12,
+        "c20Ah": 265,
+        "dischargeCutoffV": 10.8
+      },
       "source": {
         "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
         "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
-        "page": 4
+        "page": 4,
+        "supplemental": [
+          {
+            "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+            "revision": "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+            "page": 1
+          }
+        ]
       },
       "missingFields": [
         "verified-storage-model-mapping"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "storage-series-nameplate-only"
     }
   ]
 }

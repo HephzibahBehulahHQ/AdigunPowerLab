@@ -560,3 +560,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Victron GEL Deep Cycle adds seven 12 V batteries from the manufacturer’s 60–265 Ah C20 table. The stacked catalogue has 1,950 records. Storage calculation mapping remains pending for these models.
 - LAPP ÖLFLEX CLASSIC 400 P adds 81 catalogue articles, including eight DESINA variants, bringing the stacked candidate to 2,031 records. Article pages and G/X conductor groups are recorded. Cable calculation mapping remains open.
 - The stacked candidate maps 90 Chromalox strip heaters to an ideal fixed-resistance nameplate model. The catalogue voltage comparison uses the model to show simulated current and power. Temperature-dependent resistance remains unverified.
+- The stacked candidate calculates nameplate estimates for identical Victron GEL units wired in series. The seven models link both the C20 capacity table and the 10.8 V per-unit C20 test cutoff source.

@@ -857,7 +857,14 @@ test("Victron GEL exports retain published C20 capacities and copper poles", () 
       },
     ]);
     expect(battery.source.page).toBe(4);
-    expect(battery.modelMapping).toBeNull();
+    expect(battery.source.supplemental).toEqual([
+      expect.objectContaining({ page: 1 }),
+    ]);
+    expect(battery.modelMapping).toEqual({
+      nominalV: 12,
+      c20Ah: battery.ratings.c20Ah,
+      dischargeCutoffV: 10.8,
+    });
   }
   const file = (extension: string) =>
     readFileSync(
@@ -876,39 +883,48 @@ test("Victron GEL exports retain published C20 capacities and copper poles", () 
   );
 });
 
-test("AGM links allow series connection but reject indirect battery shorts", () => {
-  const model = victronAgmSuperCycle[0];
-  const instances = [
-    {
-      id: "battery",
-      name: "Bank",
-      catalogueId: model.id,
-      manufacturer: model.manufacturer,
-      model: model.model,
-      sourceUrl: model.source.url,
-      sourceRevision: model.source.revision,
-      quantity: 2,
-    },
-  ];
-  const from = { instanceId: "battery", unit: 1, terminalId: "positive" };
-  const to = { instanceId: "battery", unit: 2, terminalId: "negative" };
-  const series = { id: "series", from, to };
-  expect(equipmentConnectionErrors([series], instances)).toEqual([]);
-  const project = createProject();
-  project.catalogueEquipment = instances;
-  project.equipmentTerminalConnections = [series];
-  expect(catalogueBatteryStrings(project)[0]).toMatchObject({
-    nominalV: 24,
-    c20Ah: 15,
-    nominalKWhC20: 0.36,
-    dischargeCutoffV: 21.6,
-  });
-  expect(cataloguePvStrings(project)).toEqual([]);
-  const short = { id: "short", from: { ...from, terminalId: "negative" }, to };
-  expect(equipmentConnectionErrors([series, short], instances)).toEqual([
-    "Equipment terminal network: Battery terminals share a conductor node for Bank [1].",
-  ]);
-});
+test.each([
+  [victronAgmSuperCycle[0], 15, 0.36],
+  [victronGelDeepCycle[0], 60, 1.44],
+] as const)(
+  "battery %j permits series links and rejects shorts",
+  (model, c20Ah, nominalKWhC20) => {
+    const instances = [
+      {
+        id: "battery",
+        name: "Bank",
+        catalogueId: model.id,
+        manufacturer: model.manufacturer,
+        model: model.model,
+        sourceUrl: model.source.url,
+        sourceRevision: model.source.revision,
+        quantity: 2,
+      },
+    ];
+    const from = { instanceId: "battery", unit: 1, terminalId: "positive" };
+    const to = { instanceId: "battery", unit: 2, terminalId: "negative" };
+    const series = { id: "series", from, to };
+    expect(equipmentConnectionErrors([series], instances)).toEqual([]);
+    const project = createProject();
+    project.catalogueEquipment = instances;
+    project.equipmentTerminalConnections = [series];
+    expect(catalogueBatteryStrings(project)[0]).toMatchObject({
+      nominalV: 24,
+      c20Ah,
+      nominalKWhC20,
+      dischargeCutoffV: 21.6,
+    });
+    expect(cataloguePvStrings(project)).toEqual([]);
+    const short = {
+      id: "short",
+      from: { ...from, terminalId: "negative" },
+      to,
+    };
+    expect(equipmentConnectionErrors([series, short], instances)).toEqual([
+      "Equipment terminal network: Battery terminals share a conductor node for Bank [1].",
+    ]);
+  },
+);
 
 test("ABT7PDU records retain two secondary windings and distinct jumper arrangements", () => {
   expect(abt7pduTransformers).toHaveLength(23);
