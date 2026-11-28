@@ -9,6 +9,7 @@ export default defineConfig({
     "update-guards.spec.ts",
     "help-support.spec.ts",
     "toolbox-search.spec.ts",
+    "product-account.spec.ts",
   ],
   timeout: 45000,
   expect: { timeout: 10000 },

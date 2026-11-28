@@ -1,1 +1,3 @@
-export function mountProductAccount(): void;
+export function mountProductAccount(
+  accountButton: HTMLButtonElement | null,
+): void;
