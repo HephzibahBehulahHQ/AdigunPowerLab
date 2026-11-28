@@ -3,6 +3,9 @@ import type { ProjectChange } from "../commands/projectCommands";
 import {
   catalogueRecord,
   equipmentConnectionErrors,
+  equipmentLinkPhaseLabel,
+  isAcCableCore,
+  isAcEquipmentTerminal,
   isProtectiveBondTerminal,
   isWireTerminal,
 } from "../domain/equipmentConnections";
@@ -33,18 +36,24 @@ export function EquipmentWiring({
   const [targetId, setTargetId] = useState(instance.id);
   const [error, setError] = useState(false);
   const instances = project.catalogueEquipment ?? [];
+  const equipmentById = new Map(instances.map((item) => [item.id, item]));
   const model = catalogueRecord(instance);
   const domain = model?.connection;
+  const hasCableCore = model?.terminals.some(isAcCableCore);
   const equipment = instances.filter((item) => {
     const candidate = catalogueRecord(item);
     return (
       (candidate?.connection === domain ||
+        (hasCableCore && candidate?.terminals.some(isAcEquipmentTerminal)) ||
+        (model?.terminals.some(isAcEquipmentTerminal) &&
+          candidate?.terminals.some(isAcCableCore)) ||
         (model?.terminals.some(isProtectiveBondTerminal) &&
           candidate?.terminals.some(isProtectiveBondTerminal))) &&
       candidate?.terminals.some(isWireTerminal)
     );
   });
   const target = equipment.find((item) => item.id === targetId) ?? instance;
+  const targetModel = catalogueRecord(target);
   const wires = project.equipmentTerminalConnections ?? [];
   const attached = wires.filter(
     ({ from, to }) =>
@@ -68,7 +77,7 @@ export function EquipmentWiring({
     unit,
     terminalId,
   }: EquipmentTerminalEndpoint) =>
-    `${equipment.find((item) => item.id === instanceId)?.name ?? instanceId} [${unit}] · ${terminalId}`;
+    `${equipmentById.get(instanceId)?.name ?? instanceId} [${unit}] · ${terminalId}`;
 
   return (
     <>
@@ -77,17 +86,33 @@ export function EquipmentWiring({
           event.preventDefault();
           const data = new FormData(event.currentTarget);
           const phase = data.get("phase");
+          const fromTerminalId = String(data.get("fromTerminal"));
+          const toTerminalId = String(data.get("toTerminal"));
+          if (
+            !phase &&
+            (model?.terminals.some(
+              (terminal) =>
+                terminal.id === fromTerminalId && isAcCableCore(terminal),
+            ) ||
+              targetModel?.terminals.some(
+                (terminal) =>
+                  terminal.id === toTerminalId && isAcCableCore(terminal),
+              ))
+          ) {
+            setError(true);
+            return;
+          }
           const wire: EquipmentTerminalConnection = {
             id: newId("wire"),
             from: {
               instanceId: instance.id,
               unit: Number(data.get("fromUnit")),
-              terminalId: String(data.get("fromTerminal")),
+              terminalId: fromTerminalId,
             },
             to: {
               instanceId: target.id,
               unit: Number(data.get("toUnit")),
-              terminalId: String(data.get("toTerminal")),
+              terminalId: toTerminalId,
             },
             ...(phase === "L1" || phase === "L2" || phase === "L3"
               ? { phase }
@@ -105,18 +130,19 @@ export function EquipmentWiring({
         }}
       >
         <div className="form-grid">
-          {domain === "ac" && (
+          {(domain === "ac" || hasCableCore) && (
             <Field label={t("Phase")}>
-              <select name="phase" defaultValue="" required>
-                <option value="" disabled>
+              <select name="phase" defaultValue="" required={domain === "ac"}>
+                <option value="" disabled={domain === "ac"}>
                   {t("Select phase")}
                 </option>
                 <option>L1</option>
                 <option>L2</option>
                 <option>L3</option>
-                {model?.terminals.some(
-                  ({ interface: kind }) => kind === "ac-neutral",
-                ) && <option>N</option>}
+                {(hasCableCore ||
+                  model?.terminals.some(
+                    ({ interface: kind }) => kind === "ac-neutral",
+                  )) && <option>N</option>}
               </select>
             </Field>
           )}
@@ -171,18 +197,15 @@ export function EquipmentWiring({
           </Field>
           <Field label={t("To terminal")}>
             <select key={target.id} name="toTerminal">
-              {catalogueRecord(target)
-                ?.terminals.filter(isWireTerminal)
-                .map((terminal) => (
-                  <option key={terminal.id} value={terminal.id}>
-                    {terminal.group === "pe" ||
-                    terminal.interface.startsWith("cable-") ||
-                    catalogueRecord(target)?.function ===
-                      "single-pole-distribution-block"
-                      ? terminal.id
-                      : terminal.group}
-                  </option>
-                ))}
+              {targetModel?.terminals.filter(isWireTerminal).map((terminal) => (
+                <option key={terminal.id} value={terminal.id}>
+                  {terminal.group === "pe" ||
+                  terminal.interface.startsWith("cable-") ||
+                  targetModel?.function === "single-pole-distribution-block"
+                    ? terminal.id
+                    : terminal.group}
+                </option>
+              ))}
             </select>
           </Field>
         </div>
@@ -197,27 +220,30 @@ export function EquipmentWiring({
           </p>
         )}
       </form>
-      {attached.map((wire) => (
-        <p key={wire.id}>
-          {wire.phase && `${wire.phase} · `}
-          {describe(wire.from)} ↔ {describe(wire.to)}{" "}
-          <button
-            type="button"
-            className="button"
-            onClick={() => {
-              setError(false);
-              change((draft) => {
-                draft.equipmentTerminalConnections =
-                  draft.equipmentTerminalConnections?.filter(
-                    ({ id }) => id !== wire.id,
-                  );
-              });
-            }}
-          >
-            {t("Disconnect")}
-          </button>
-        </p>
-      ))}
+      {attached.map((wire) => {
+        const assignment = equipmentLinkPhaseLabel(wire, equipmentById);
+        return (
+          <p key={wire.id}>
+            {assignment && `${assignment} · `}
+            {describe(wire.from)} ↔ {describe(wire.to)}{" "}
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                setError(false);
+                change((draft) => {
+                  draft.equipmentTerminalConnections =
+                    draft.equipmentTerminalConnections?.filter(
+                      ({ id }) => id !== wire.id,
+                    );
+                });
+              }}
+            >
+              {t("Disconnect")}
+            </button>
+          </p>
+        );
+      })}
       {strings.length > 0 && (
         <section>
           <h4>{t("PV series string at STC")}</h4>

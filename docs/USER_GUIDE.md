@@ -482,6 +482,8 @@ Filter **Earthing and bonding equipment** for Linergy TB bars. Select the protec
 
 From a cable in the diagram inspector, choose **a-pe** or **b-pe** and link it to a compatible bonding terminal. Shield ends use their own connection type and accept other shield ends. The frozen wiring schedule lists saved endpoint IDs.
 
+For a line or neutral core, select the cable end and assign **L1**, **L2**, **L3**, or **N**. Both ends of a core share the assignment. For example, **a-1** and **b-1** are opposite ends of core 1. The editor rejects a different phase or neutral assignment on the same core.
+
 Filter **Transformers** to inspect Phaseo winding voltages, primary taps and nameplate VA by exact order code.
 
 ABT7PDU catalogue records show the two secondary windings separately and retain internal versus external jumper placement in their export.

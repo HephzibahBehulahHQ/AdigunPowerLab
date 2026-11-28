@@ -563,3 +563,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - The stacked candidate calculates nameplate estimates for identical Victron GEL units wired in series. The seven models link both the C20 capacity table and the 10.8 V per-unit C20 test cutoff source.
 - LAPP CLASSIC 415 CP adds 68 shielded cable articles. The stacked candidate contains 2,099 distinct records. The records preserve the separate PE and braid ends and the two published dielectric test voltages.
 - Cable PE and shield ends are selectable in the diagram inspector. The validator accepts compatible bonding and shield links separately. Line and neutral core wiring remains open for cables.
+- Cable cores support L1, L2, L3 and neutral assignments in the same topology editor. The two ends of each core share an assignment, and the validator rejects phase or line-to-neutral conflicts.

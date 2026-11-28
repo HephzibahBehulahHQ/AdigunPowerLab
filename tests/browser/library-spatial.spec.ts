@@ -874,14 +874,14 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   ).toHaveCount(1);
 });
 
-test("cable PE links persist and appear in the wiring schedule", async ({
+test("cable bonding and core assignments persist in the wiring schedule", async ({
   page,
 }) => {
   await page.goto("/#/library");
   const catalogue = page.getByRole("region", {
     name: "Manufacturer equipment",
   });
-  for (const orderCode of ["1314001", "LVS04200"]) {
+  for (const orderCode of ["1314001", "LVS04200", "A9MEM2000"]) {
     await catalogue.getByRole("searchbox").fill(orderCode);
     await catalogue
       .getByRole("button", { name: "Add to project equipment" })
@@ -909,11 +909,39 @@ test("cable PE links persist and appear in the wiring schedule", async ({
   await expect(inspector.getByRole("alert")).toBeVisible();
   await inspector.getByLabel("From terminal").selectOption("b-pe");
   await inspector.getByRole("button", { name: "Connect", exact: true }).click();
+  await inspector
+    .getByLabel("Target equipment")
+    .selectOption({ label: "A9MEM2000" });
+  await inspector.getByLabel("From terminal").selectOption("a-1");
+  await inspector.getByLabel("To terminal").selectOption("pole-1-top");
+  const phase = inspector.getByLabel("Phase", { exact: true });
+  await phase.selectOption("L1");
+  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
+  await expect(inspector).toContainText("a-1 ↔ A9MEM2000 [1] · pole-1-top");
+  await inspector
+    .getByLabel("Target equipment")
+    .selectOption({ label: "A9MEM2000" });
+  await inspector.getByLabel("From terminal").selectOption("b-1");
+  await inspector
+    .getByLabel("To terminal")
+    .selectOption("neutral-top", { timeout: 4000 });
+  await phase.selectOption("N");
+  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
+  await expect(inspector.getByRole("alert")).toBeVisible();
+  await inspector.getByLabel("From terminal").selectOption("b-2");
+  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
+  await expect(inspector.getByRole("alert")).toHaveCount(0);
   await save.click();
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.reload();
   await cable.click();
   await expect(inspector).toContainText("b-pe ↔ LVS04200 [1] · main");
+  await expect(inspector).toContainText("b-2 ↔ A9MEM2000 [1] · neutral-top");
+  await expect(
+    page
+      .locator("svg title")
+      .filter({ hasText: "N · 1 · b-2 ↔ 1 · neutral-top" }),
+  ).toHaveCount(1);
   await page.goto("/#/reports");
   await page
     .getByRole("checkbox", { name: "Model-derived bill of materials" })
@@ -926,6 +954,16 @@ test("cable PE links persist and appear in the wiring schedule", async ({
   await expect(wiring.getByRole("cell").nth(1)).toHaveText(
     "LVS04200 [1] · main",
   );
+  const line = page
+    .locator("#engineering-report-preview")
+    .getByRole("row")
+    .filter({ hasText: "pole-1-top" });
+  await expect(line.getByRole("cell").nth(2)).toHaveText("L1");
+  const neutral = page
+    .locator("#engineering-report-preview")
+    .getByRole("row")
+    .filter({ hasText: "neutral-top" });
+  await expect(neutral.getByRole("cell").nth(2)).toHaveText("N");
 });
 
 test("sourced equipment keeps its edited quantity in the saved project BOM", async ({

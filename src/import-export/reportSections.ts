@@ -5,6 +5,7 @@ import { simulateStartEvents } from "../engine/start-events";
 import { assessSourceEquipment } from "../engine/sources";
 import { validateMeasurementPayload } from "../storage/measurements";
 import { deriveBOM } from "./bom";
+import { equipmentLinkPhaseLabel } from "../domain/equipmentConnections";
 import {
   catalogueBatteryStrings,
   cataloguePvStrings,
@@ -488,10 +489,10 @@ export function reportBlocks(
       heading("Catalogue equipment wiring schedule");
       table(
         ["From terminal", "To terminal", "Phase"],
-        p.equipmentTerminalConnections.map(({ from, to, phase }) => [
-          endpoint(from),
-          endpoint(to),
-          phase ?? "",
+        p.equipmentTerminalConnections.map((wire) => [
+          endpoint(wire.from),
+          endpoint(wire.to),
+          equipmentLinkPhaseLabel(wire, equipment),
         ]),
         [78, 78, 26],
       );

@@ -579,6 +579,72 @@ test("cable PE and shield links stay in separate wiring domains", () => {
   ]);
 });
 
+test("both ends of an AC cable core share the same phase or neutral assignment", () => {
+  const model = olflexClassic415CpCables.find(
+    ({ orderCode }) => orderCode === "1314001",
+  )!;
+  const instances = [
+    {
+      id: "cable",
+      name: model.model,
+      catalogueId: model.id,
+      manufacturer: model.manufacturer,
+      model: model.model,
+      sourceUrl: model.source.url,
+      sourceRevision: model.source.revision,
+      quantity: 3,
+    },
+  ];
+  const endpoint = (unit: number, terminalId: string) => ({
+    instanceId: "cable",
+    unit,
+    terminalId,
+  });
+  const first = {
+    id: "first",
+    from: endpoint(1, "a-1"),
+    to: endpoint(2, "b-1"),
+    phase: "L1" as const,
+  };
+  const continuation = {
+    id: "second",
+    from: endpoint(1, "b-1"),
+    to: endpoint(3, "a-1"),
+  };
+  expect(
+    equipmentConnectionErrors(
+      [first, { ...continuation, phase: "L1" }],
+      instances,
+    ),
+  ).toEqual([]);
+  expect(
+    equipmentConnectionErrors(
+      [first, { ...continuation, phase: "L2" }],
+      instances,
+    ),
+  ).toEqual([
+    "Equipment terminal connection 2: conflicting phases on the same pole.",
+  ]);
+  expect(equipmentConnectionErrors([first, continuation], instances)).toEqual([
+    "Equipment terminal connection 2: conflicting phases on the same pole.",
+  ]);
+  expect(equipmentConnectionErrors([continuation, first], instances)).toEqual([
+    "Equipment terminal connection 2: conflicting phases on the same pole.",
+  ]);
+  expect(
+    equipmentConnectionErrors(
+      [first, { ...continuation, from: endpoint(1, "b-2") }],
+      instances,
+    ),
+  ).toEqual([]);
+  expect(
+    equipmentConnectionErrors(
+      [continuation, { ...first, phase: undefined }],
+      instances,
+    ),
+  ).toEqual([]);
+});
+
 test("LAPP 415 CP records distinguish dielectric tests and braid ends", () => {
   expect(olflexClassic415CpCables).toHaveLength(68);
   for (const [orderCode, hasPe, page] of [
