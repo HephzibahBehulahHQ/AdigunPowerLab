@@ -39,6 +39,7 @@ import {
   olflexClassic135ChCables,
   olflexClassic135ChBlackCables,
   olflexClassic130HCables,
+  olflexClassic400PCables,
   philipsDn145bDownlights,
   philipsDn145bPsuDownlights,
   chromaloxStripHeaters,
@@ -525,6 +526,45 @@ test.each([
     );
   },
 );
+
+test("LAPP 400 P exports preserve G/X conductor groups and DESINA provenance", () => {
+  expect(olflexClassic400PCables).toHaveLength(81);
+  expect(
+    olflexClassic400PCables.filter(({ model }) => model.includes("DESINA")),
+  ).toHaveLength(8);
+  for (const [orderCode, groups, page] of [
+    ["1312004", ["1", "2", "3", "PE"], 3],
+    ["1312804", ["1", "2", "3", "4"], 3],
+    ["1312970", ["1", "2", "3", "PE"], 5],
+  ] as const) {
+    const cable = olflexClassic400PCables.find(
+      (item) => item.orderCode === orderCode,
+    );
+    expect(cable).toMatchObject({
+      ratings: { nominalU0V: 300, nominalUV: 500 },
+      source: { page, supplemental: [expect.objectContaining({ page: 2 })] },
+      modelMapping: null,
+    });
+    expect(cable?.terminals.map(({ group }) => group)).toEqual(
+      groups.flatMap((group) => [group, group]),
+    );
+  }
+  const csv = readFileSync(
+    new URL("../docs/component-bank-lapp-olflex-400-p.csv", import.meta.url),
+    "utf8",
+  );
+  const json = readFileSync(
+    new URL("../docs/component-bank-lapp-olflex-400-p.json", import.meta.url),
+    "utf8",
+  );
+  expect(csv.replaceAll("\r\n", "\n")).toBe(
+    componentBankCsv(olflexClassic400PCables).replaceAll("\r\n", "\n"),
+  );
+  expect(JSON.parse(json)).toEqual({
+    schemaVersion: 1,
+    entries: olflexClassic400PCables,
+  });
+});
 
 test("LAPP 130 H exports retain verified diameters and PE variants", () => {
   expect(olflexClassic130HCables).toHaveLength(85);

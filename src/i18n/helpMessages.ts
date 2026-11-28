@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Yan Linergy LGY410028 kí o sì ka ojú ìsopọ̀ méje nínú ọkọọkan àwọn ẹgbẹ́ póòlù mẹ́rin.",
       "Select Linergy LGY410028 and use di terminal list to count seven connections for each of di four pole groups.",
     ],
+  "Compare CLASSIC 400 P articles 1312004 and 1312804 to find the protective-earth core on the G variant.":
+    [
+      "Vergleichen Sie die CLASSIC 400 P Artikel 1312004 und 1312804, um den Schutzleiter der G-Ausführung zu finden.",
+      "Fi CLASSIC 400 P 1312004 àti 1312804 wé ara wọn láti rí okùn PE nínú irú G.",
+      "Compare CLASSIC 400 P articles 1312004 and 1312804 to find di earth core for di G type.",
+    ],
   "Compare CLASSIC 130 H articles 1123114 and 1123115 in the terminal list to see how the protective-earth core changes the seven-core cable.":
     [
       "Vergleichen Sie die Anschlusslisten der CLASSIC 130 H Artikel 1123114 und 1123115, um den Unterschied beim Schutzleiter des siebenadrigen Kabels zu sehen.",
