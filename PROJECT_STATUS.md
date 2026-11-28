@@ -1,5 +1,9 @@
 # AdigunPowerLab — current status
 
+## Public account launcher release
+
+The Account icon fix merged in PR #270. The public hostname still served the older Cloudflare Worker build after GitHub Pages published the fix. PR #279 restored the Worker release path. Cloudflare run 46190506997 verified public revision `c3e380883c3d1e46d036eeada953cdd46b691b81`, and Chrome confirmed the top-bar icon and sign-in form.
+
 ## Backup restore acceptance correction
 
 Combined-cycle main validation run 44941752932 stopped before publication when the backup browser test raced the automatic transition from Settings to Overview. A focused test correction now waits for the restored project to open, then inspects the recovered transmission case.
