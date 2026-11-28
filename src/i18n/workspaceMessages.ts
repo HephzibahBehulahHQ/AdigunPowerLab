@@ -1,5 +1,10 @@
 /** Exact interface strings; entered project names and source quotations are never translated. */
 export const workspaceMessages: Record<string, [string, string, string]> = {
+  "Cable test voltage": [
+    "Kabelprüfspannung",
+    "Fólítéèjì ìdánwò kéébù",
+    "Cable test voltage",
+  ],
   "Core-to-core test voltage": [
     "Prüfspannung Ader gegen Ader",
     "Fóltéèjì ìdánwò láàárín àwọn okùn",

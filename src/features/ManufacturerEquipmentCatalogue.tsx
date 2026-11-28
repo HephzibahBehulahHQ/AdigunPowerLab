@@ -642,21 +642,26 @@ export function ManufacturerEquipmentCatalogue({
                   {record.ratings.nominalU0V}/{record.ratings.nominalUV} V
                 </dd>
               </div>
+              {"testVoltageV" in record.ratings && (
+                <div>
+                  <dt>
+                    {t(
+                      record.ratings.coreToShieldTestVoltageV === undefined
+                        ? "Cable test voltage"
+                        : "Core-to-core test voltage",
+                    )}
+                  </dt>
+                  <dd>{format.format(record.ratings.testVoltageV)} V</dd>
+                </div>
+              )}
               {"coreToShieldTestVoltageV" in record.ratings &&
                 record.ratings.coreToShieldTestVoltageV !== undefined && (
-                  <>
-                    <div>
-                      <dt>{t("Core-to-core test voltage")}</dt>
-                      <dd>{format.format(record.ratings.testVoltageV)} V</dd>
-                    </div>
-                    <div>
-                      <dt>{t("Core-to-shield test voltage")}</dt>
-                      <dd>
-                        {format.format(record.ratings.coreToShieldTestVoltageV)}{" "}
-                        V
-                      </dd>
-                    </div>
-                  </>
+                  <div>
+                    <dt>{t("Core-to-shield test voltage")}</dt>
+                    <dd>
+                      {format.format(record.ratings.coreToShieldTestVoltageV)} V
+                    </dd>
+                  </div>
                 )}
             </dl>
           ) : record.function === "variable-speed-drive" ? (

@@ -2132,6 +2132,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí ohun ìgbóná Chromalox, kí o sì rọ ìṣàkóso fólítéèjì láti fi fólítéèjì, ìṣàn àti agbára inú àwòṣe wé ara wọn ní ìdènà kan náà.",
       "Open one Chromalox heater and move di voltage slider to compare voltage, current and power when resistance stay di same.",
     ],
+  "Open ÖLFLEX 440 P article 0012816 and compare the operating voltage with the cable test voltage.":
+    [
+      "Öffnen Sie ÖLFLEX 440 P Artikel 0012816 und vergleichen Sie die Betriebsspannung mit der Kabelprüfspannung.",
+      "Ṣí ÖLFLEX 440 P 0012816 kí o sì fi fólítéèjì iṣẹ́ wé fólítéèjì ìdánwò kéébù.",
+      "Open ÖLFLEX 440 P article 0012816 and compare di operating voltage with di cable test voltage.",
+    ],
   "Open CLASSIC 415 CP article 1314001 to compare the core-to-core and core-to-shield test voltages.":
     [
       "Öffnen Sie CLASSIC 415 CP Artikel 1314001, um die Prüfspannungen Ader gegen Ader und Ader gegen Schirm zu vergleichen.",

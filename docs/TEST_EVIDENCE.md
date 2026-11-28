@@ -892,5 +892,6 @@ TypeScript, 24 catalogue tests and Chromium 24 V DC to 120 V AC lookup passed.
 - LAPP CLASSIC 415 CP passed TypeScript, 74 focused tests and the Chromium catalogue case. The browser showed the 4,000 V core-to-core and 2,000 V core-to-shield test ratings separately. CSV/JSON export verification matched 2,099 records.
 - Cable bonding passed TypeScript, 75 focused tests and a Chromium diagram-to-report case. The case rejects a shield-to-earth link, saves a PE-to-earth link, reloads it and verifies the frozen wiring schedule.
 - Cable core assignments passed TypeScript, 76 focused tests and the expanded Chromium wiring case. The case rejects a phase-to-neutral conflict between opposite ends of one core and verifies saved L1 and N links in the diagram and frozen wiring schedule.
+- LAPP ÖLFLEX 440 P passed TypeScript, 77 focused tests and the Chromium catalogue case. The browser verified the 300/500 V operating rating and separate 3,000 V test rating. The export check matched 2,139 records.
 - `node scripts/export-component-bank.mjs` verified each of the 1,624 catalogue records belongs to exactly one export batch. Regeneration produced no differences in the tracked exports.
 - Candidate d6e148e: generated individual exports for all 1,200 records and compared every CSV and JSON to its source record. All 2,400 files and the 1,200-ID index matched.

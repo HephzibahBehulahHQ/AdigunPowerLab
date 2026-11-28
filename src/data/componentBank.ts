@@ -2024,7 +2024,8 @@ type MetricLappRow =
   | (typeof olflexClassic130HRows)[number]
   | (typeof olflexClassic400PRows)[number]
   | (typeof olflexClassic400PDesinaRows)[number]
-  | (typeof olflexClassic415CpRows)[number];
+  | (typeof olflexClassic415CpRows)[number]
+  | (typeof olflex440PRows)[number];
 
 function metricLappCables(
   rows: readonly MetricLappRow[],
@@ -2038,6 +2039,7 @@ function metricLappCables(
     numberedCores?: boolean;
     technicalPages?: readonly number[];
     coreToShieldTestVoltageV?: number;
+    testVoltageV?: number;
   },
 ) {
   const revision = family.revision ?? "LAPP PN 0456 / 02_03.16 (2025-07-14)";
@@ -2093,7 +2095,7 @@ function metricLappCables(
           weightKgPerKm,
           nominalU0V: family.nominalU0V,
           nominalUV: family.nominalUV,
-          testVoltageV: 4000,
+          testVoltageV: family.testVoltageV ?? 4000,
           ...(family.coreToShieldTestVoltageV === undefined
             ? {}
             : {
@@ -3746,6 +3748,60 @@ export const olflexClassic415CpCables = metricLappCables(
   },
 );
 
+const olflex440PRows = [
+  ["0012800", 2, "X", 0.5, 5.8, 10, 39, 4],
+  ["0012801", 3, "G", 0.5, 6.1, 14, 46, 4],
+  ["0012802", 4, "G", 0.5, 6.6, 19, 53, 4],
+  ["0012803", 5, "G", 0.5, 7.3, 24, 65, 4],
+  ["0012804", 7, "G", 0.5, 8.8, 34, 92, 4],
+  ["0012805", 12, "G", 0.5, 10.9, 58, 149, 4],
+  ["0012806", 18, "G", 0.5, 12.9, 86, 207, 4],
+  ["0012807", 25, "G", 0.5, 15.7, 120, 274, 4],
+  ["0012813", 2, "X", 0.75, 6.2, 14, 48, 4],
+  ["0012814", 3, "G", 0.75, 6.5, 22, 53, 4],
+  ["0012815", 4, "G", 0.75, 7.1, 29, 67, 4],
+  ["0012816", 5, "G", 0.75, 8, 36, 81, 4],
+  ["0012817", 7, "G", 0.75, 9.7, 50, 119, 4],
+  ["0012818", 12, "G", 0.75, 11.7, 86, 193, 4],
+  ["0012819", 18, "G", 0.75, 14.1, 130, 269, 4],
+  ["0012820", 25, "G", 0.75, 17.1, 180, 378, 4],
+  ["0012825", 2, "X", 1, 6.5, 19, 57, 4],
+  ["0012826", 3, "G", 1, 6.9, 29, 61, 4],
+  ["0012827", 4, "G", 1, 7.7, 38, 82, 4],
+  ["0012828", 5, "G", 1, 8.4, 48, 107, 4],
+  ["0012829", 7, "G", 1, 10.2, 67, 138, 4],
+  ["0012830", 12, "G", 1, 12.6, 115, 215, 4],
+  ["0012831", 18, "G", 1, 14.9, 173, 328, 4],
+  ["0012832", 25, "G", 1, 18.1, 240, 479, 4],
+  ["0012833", 34, "G", 1, 20.6, 326, 616, 4],
+  ["0012834", 41, "G", 1, 22.4, 394, 727, 4],
+  ["0012837", 2, "X", 1.5, 7.1, 29, 73, 4],
+  ["0012838", 3, "G", 1.5, 7.5, 43, 96, 4],
+  ["0012839", 4, "G", 1.5, 8.4, 58, 105, 4],
+  ["0012840", 5, "G", 1.5, 9.4, 72, 133, 4],
+  ["0012841", 7, "G", 1.5, 11.4, 101, 175, 4],
+  ["0012842", 12, "G", 1.5, 14, 173, 309, 4],
+  ["0012843", 18, "G", 1.5, 16.6, 259, 458, 4],
+  ["0012844", 25, "G", 1.5, 20.1, 360, 635, 5],
+  ["0012846", 41, "G", 1.5, 25.1, 590, 1003, 5],
+  ["0012850", 3, "G", 2.5, 9.2, 72, 142, 5],
+  ["0012851", 4, "G", 2.5, 10, 96, 184, 5],
+  ["0012852", 5, "G", 2.5, 11.2, 120, 220, 5],
+  ["0012853", 7, "G", 2.5, 13.8, 168, 294, 5],
+  ["0012854", 12, "G", 2.5, 16.9, 288, 489, 5],
+] as const;
+
+export const olflex440PCables = metricLappCables(olflex440PRows, {
+  family: "ÖLFLEX 440 P",
+  url: "https://products.lappgroup.com/online-catalogue/power-and-control-cables/harsh-conditions/high-mechanical-and-chemical-resistance/oelflex-440-p.html?type=1664268841",
+  revision: "LAPP PN 0456 / 02_03.16 (2025-07-15)",
+  nominalU0V: 300,
+  nominalUV: 500,
+  testVoltageV: 3000,
+  shielded: false,
+  numberedCores: true,
+});
+
 export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
@@ -3786,6 +3842,7 @@ export const componentBank = [
   ...olflexClassic130HCables,
   ...olflexClassic400PCables,
   ...olflexClassic415CpCables,
+  ...olflex440PCables,
   ...stamfordWinding311Alternators,
   ...spacialS3hdEnclosures,
   ...philipsDn145bDownlights,
