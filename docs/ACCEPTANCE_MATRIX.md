@@ -452,6 +452,8 @@ The 85 CLASSIC 130 H articles preserve their source pages, 300/500 V rating and 
 
 The CLASSIC 400 P increment covers 73 standard and eight DESINA article codes from pages 3–5 of LAPP PN 0456. The 300/500 V rating comes from page 2. Project cable calculation mapping remains open.
 
+Chromalox mappings expose rated current and ideal resistance derived from nameplate voltage and power. The voltage comparison is limited to 0–100% of rated voltage and omits temperature and installation effects.
+
 Linergy LGY410028 preserves four separate pole groups with seven terminals each in CSV and JSON. Chromium verified the withstand display and all 28 exported terminals. Phase and neutral assignments and the calculation mapping remain pending.
 
 Linergy LGY412548, LGY412560 and LGY416048 preserve four groups of 12, 15 and 12 terminals respectively. Unit tests cover the terminal counts, diameters and rated currents. Phase assignment and calculation mapping remain pending.

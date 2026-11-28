@@ -3461,15 +3461,20 @@ export const chromaloxStripHeaters = chromaloxStripHeaterRows.flatMap(
                   maxSheathTemperatureF: 1500,
                 },
                 conditions: { sheath: "INCOLOY", connectorPosition: "one end" },
-                modelMapping: null,
+                modelMapping: {
+                  ratedVoltageV,
+                  ratedPowerW: powerW,
+                  ratedCurrentA: powerW / ratedVoltageV,
+                  ratedResistanceOhm: ratedVoltageV ** 2 / powerW,
+                },
                 source: {
                   url: "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
                   revision:
                     "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
                   page: 1,
                 },
-                missingFields: ["verified-heater-model-mapping"],
-                readiness: "inventory-and-diagram-only",
+                missingFields: ["heater-temperature-dependent-resistance"],
+                readiness: "ideal-resistive-nameplate-only",
               },
             ],
       ),

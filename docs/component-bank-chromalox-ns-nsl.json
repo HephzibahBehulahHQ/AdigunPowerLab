@@ -33,16 +33,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165462",
@@ -76,16 +81,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42199",
@@ -119,16 +129,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165470",
@@ -162,16 +177,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142201",
@@ -205,16 +225,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165489",
@@ -248,16 +273,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:29269",
@@ -291,16 +321,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165497",
@@ -334,16 +369,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142210",
@@ -377,16 +417,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165550",
@@ -420,16 +465,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42228",
@@ -463,16 +513,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165518",
@@ -506,16 +561,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 500,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142236",
@@ -549,16 +609,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 750,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 19.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165526",
@@ -592,16 +657,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 750,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 19.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42244",
@@ -635,16 +705,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 750,
+        "ratedCurrentA": 3.125,
+        "ratedResistanceOhm": 76.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:144928",
@@ -678,16 +753,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 750,
+        "ratedCurrentA": 3.125,
+        "ratedResistanceOhm": 76.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142252",
@@ -721,16 +801,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 8.333333333333334,
+        "ratedResistanceOhm": 14.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165534",
@@ -764,16 +849,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 8.333333333333334,
+        "ratedResistanceOhm": 14.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42260",
@@ -807,16 +897,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 57.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165542",
@@ -850,16 +945,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 57.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165876",
@@ -893,16 +993,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 230.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142287",
@@ -936,16 +1041,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 8.333333333333334,
+        "ratedResistanceOhm": 14.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165569",
@@ -979,16 +1089,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 8.333333333333334,
+        "ratedResistanceOhm": 14.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:29277",
@@ -1022,16 +1137,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 57.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165577",
@@ -1065,16 +1185,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 57.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42295",
@@ -1108,16 +1233,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 230.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165585",
@@ -1151,16 +1281,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1000,
+        "ratedCurrentA": 2.0833333333333335,
+        "ratedResistanceOhm": 230.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142308",
@@ -1194,16 +1329,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1100,
+        "ratedCurrentA": 9.166666666666666,
+        "ratedResistanceOhm": 13.090909090909092
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165593",
@@ -1237,16 +1377,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1100,
+        "ratedCurrentA": 9.166666666666666,
+        "ratedResistanceOhm": 13.090909090909092
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42316",
@@ -1280,16 +1425,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1100,
+        "ratedCurrentA": 4.583333333333333,
+        "ratedResistanceOhm": 52.36363636363637
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165606",
@@ -1323,16 +1473,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1100,
+        "ratedCurrentA": 4.583333333333333,
+        "ratedResistanceOhm": 52.36363636363637
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165614",
@@ -1366,16 +1521,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1100,
+        "ratedCurrentA": 2.2916666666666665,
+        "ratedResistanceOhm": 209.45454545454547
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142332",
@@ -1409,16 +1569,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1200,
+        "ratedCurrentA": 10,
+        "ratedResistanceOhm": 12
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165622",
@@ -1452,16 +1617,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1200,
+        "ratedCurrentA": 10,
+        "ratedResistanceOhm": 12
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42340",
@@ -1495,16 +1665,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1200,
+        "ratedCurrentA": 5,
+        "ratedResistanceOhm": 48
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:144936",
@@ -1538,16 +1713,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1200,
+        "ratedCurrentA": 5,
+        "ratedResistanceOhm": 48
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42359",
@@ -1581,16 +1761,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1200,
+        "ratedCurrentA": 2.5,
+        "ratedResistanceOhm": 192
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165630",
@@ -1624,16 +1809,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1200,
+        "ratedCurrentA": 2.5,
+        "ratedResistanceOhm": 192
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142367",
@@ -1667,16 +1857,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1300,
+        "ratedCurrentA": 10.833333333333334,
+        "ratedResistanceOhm": 11.076923076923077
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165649",
@@ -1710,16 +1905,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1300,
+        "ratedCurrentA": 10.833333333333334,
+        "ratedResistanceOhm": 11.076923076923077
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42375",
@@ -1753,16 +1953,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1300,
+        "ratedCurrentA": 5.416666666666667,
+        "ratedResistanceOhm": 44.30769230769231
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165657",
@@ -1796,16 +2001,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1300,
+        "ratedCurrentA": 5.416666666666667,
+        "ratedResistanceOhm": 44.30769230769231
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42383",
@@ -1839,16 +2049,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1300,
+        "ratedCurrentA": 2.7083333333333335,
+        "ratedResistanceOhm": 177.23076923076923
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165665",
@@ -1882,16 +2097,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1300,
+        "ratedCurrentA": 2.7083333333333335,
+        "ratedResistanceOhm": 177.23076923076923
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142391",
@@ -1925,16 +2145,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1400,
+        "ratedCurrentA": 11.666666666666666,
+        "ratedResistanceOhm": 10.285714285714286
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165673",
@@ -1968,16 +2193,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1400,
+        "ratedCurrentA": 11.666666666666666,
+        "ratedResistanceOhm": 10.285714285714286
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:29285",
@@ -2011,16 +2241,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1400,
+        "ratedCurrentA": 5.833333333333333,
+        "ratedResistanceOhm": 41.142857142857146
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:144944",
@@ -2054,16 +2289,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1400,
+        "ratedCurrentA": 5.833333333333333,
+        "ratedResistanceOhm": 41.142857142857146
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42404",
@@ -2097,16 +2337,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1400,
+        "ratedCurrentA": 2.9166666666666665,
+        "ratedResistanceOhm": 164.57142857142858
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165681",
@@ -2140,16 +2385,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1400,
+        "ratedCurrentA": 2.9166666666666665,
+        "ratedResistanceOhm": 164.57142857142858
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142412",
@@ -2183,16 +2433,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 12.5,
+        "ratedResistanceOhm": 9.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165690",
@@ -2226,16 +2481,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 12.5,
+        "ratedResistanceOhm": 9.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42420",
@@ -2269,16 +2529,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 38.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165702",
@@ -2312,16 +2577,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 38.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42439",
@@ -2355,16 +2625,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 3.125,
+        "ratedResistanceOhm": 153.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165710",
@@ -2398,16 +2673,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 3.125,
+        "ratedResistanceOhm": 153.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142447",
@@ -2441,16 +2721,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 12.5,
+        "ratedResistanceOhm": 9.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165729",
@@ -2484,16 +2769,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 12.5,
+        "ratedResistanceOhm": 9.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42455",
@@ -2527,16 +2817,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 38.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:144952",
@@ -2570,16 +2865,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 38.4
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42463",
@@ -2613,16 +2913,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 3.125,
+        "ratedResistanceOhm": 153.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165737",
@@ -2656,16 +2961,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1500,
+        "ratedCurrentA": 3.125,
+        "ratedResistanceOhm": 153.6
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142471",
@@ -2699,16 +3009,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1850,
+        "ratedCurrentA": 15.416666666666666,
+        "ratedResistanceOhm": 7.783783783783784
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165745",
@@ -2742,16 +3057,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 1850,
+        "ratedCurrentA": 15.416666666666666,
+        "ratedResistanceOhm": 7.783783783783784
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42480",
@@ -2785,16 +3105,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1850,
+        "ratedCurrentA": 7.708333333333333,
+        "ratedResistanceOhm": 31.135135135135137
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:144960",
@@ -2828,16 +3153,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 1850,
+        "ratedCurrentA": 7.708333333333333,
+        "ratedResistanceOhm": 31.135135135135137
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42498",
@@ -2871,16 +3201,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1850,
+        "ratedCurrentA": 3.8541666666666665,
+        "ratedResistanceOhm": 124.54054054054055
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165753",
@@ -2914,16 +3249,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 1850,
+        "ratedCurrentA": 3.8541666666666665,
+        "ratedResistanceOhm": 124.54054054054055
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142500",
@@ -2957,16 +3297,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 2000,
+        "ratedCurrentA": 16.666666666666668,
+        "ratedResistanceOhm": 7.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165761",
@@ -3000,16 +3345,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 2000,
+        "ratedCurrentA": 16.666666666666668,
+        "ratedResistanceOhm": 7.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42519",
@@ -3043,16 +3393,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 2000,
+        "ratedCurrentA": 8.333333333333334,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165770",
@@ -3086,16 +3441,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 2000,
+        "ratedCurrentA": 8.333333333333334,
+        "ratedResistanceOhm": 28.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42527",
@@ -3129,16 +3489,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 2000,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165788",
@@ -3172,16 +3537,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 2000,
+        "ratedCurrentA": 4.166666666666667,
+        "ratedResistanceOhm": 115.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142535",
@@ -3215,16 +3585,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 2100,
+        "ratedCurrentA": 17.5,
+        "ratedResistanceOhm": 6.857142857142857
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165796",
@@ -3258,16 +3633,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 2100,
+        "ratedCurrentA": 17.5,
+        "ratedResistanceOhm": 6.857142857142857
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42543",
@@ -3301,16 +3681,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 2100,
+        "ratedCurrentA": 8.75,
+        "ratedResistanceOhm": 27.428571428571427
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165809",
@@ -3344,16 +3729,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 2100,
+        "ratedCurrentA": 8.75,
+        "ratedResistanceOhm": 27.428571428571427
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42551",
@@ -3387,16 +3777,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 2100,
+        "ratedCurrentA": 4.375,
+        "ratedResistanceOhm": 109.71428571428571
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165817",
@@ -3430,16 +3825,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 2100,
+        "ratedCurrentA": 4.375,
+        "ratedResistanceOhm": 109.71428571428571
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:142560",
@@ -3473,16 +3873,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 2700,
+        "ratedCurrentA": 22.5,
+        "ratedResistanceOhm": 5.333333333333333
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165825",
@@ -3516,16 +3921,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 120,
+        "ratedPowerW": 2700,
+        "ratedCurrentA": 22.5,
+        "ratedResistanceOhm": 5.333333333333333
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42578",
@@ -3559,16 +3969,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 2700,
+        "ratedCurrentA": 11.25,
+        "ratedResistanceOhm": 21.333333333333332
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165833",
@@ -3602,16 +4017,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 2700,
+        "ratedCurrentA": 11.25,
+        "ratedResistanceOhm": 21.333333333333332
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42586",
@@ -3645,16 +4065,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 2700,
+        "ratedCurrentA": 5.625,
+        "ratedResistanceOhm": 85.33333333333333
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165841",
@@ -3688,16 +4113,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 2700,
+        "ratedCurrentA": 5.625,
+        "ratedResistanceOhm": 85.33333333333333
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42594",
@@ -3731,16 +4161,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 3000,
+        "ratedCurrentA": 12.5,
+        "ratedResistanceOhm": 19.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165850",
@@ -3774,16 +4209,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 240,
+        "ratedPowerW": 3000,
+        "ratedCurrentA": 12.5,
+        "ratedResistanceOhm": 19.2
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:42607",
@@ -3817,16 +4257,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 3000,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 76.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     },
     {
       "id": "chromalox:165868",
@@ -3860,16 +4305,21 @@
         "sheath": "INCOLOY",
         "connectorPosition": "one end"
       },
-      "modelMapping": null,
+      "modelMapping": {
+        "ratedVoltageV": 480,
+        "ratedPowerW": 3000,
+        "ratedCurrentA": 6.25,
+        "ratedResistanceOhm": 76.8
+      },
       "source": {
         "url": "https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ns-nsl.ashx?hash=1AA75C97D1725328187A941FFA2EF3BE&rev=42411d2bccb147af8d04529c3a494434",
         "revision": "Chromalox NS & NSL catalog (42411d2bccb147af8d04529c3a494434)",
         "page": 1
       },
       "missingFields": [
-        "verified-heater-model-mapping"
+        "heater-temperature-dependent-resistance"
       ],
-      "readiness": "inventory-and-diagram-only"
+      "readiness": "ideal-resistive-nameplate-only"
     }
   ]
 }

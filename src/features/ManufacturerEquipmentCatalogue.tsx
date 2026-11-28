@@ -119,7 +119,8 @@ const missingFieldLabels: Record<string, string> = {
   "verified-lighting-model-mapping": "Verified lighting calculation mapping",
   "motor-terminal-diagram": "Documented motor terminal diagram",
   "verified-motor-model-mapping": "Verified motor calculation mapping",
-  "verified-heater-model-mapping": "Verified heater calculation mapping",
+  "heater-temperature-dependent-resistance":
+    "Resistance as temperature changes",
   "avr-auxiliary-terminals": "AVR auxiliary terminals",
   "verified-avr-model-mapping": "Verified AVR calculation mapping",
   "enclosure-bonding-points": "Documented enclosure bonding points",
@@ -737,13 +738,24 @@ export function ManufacturerEquipmentCatalogue({
               <dt>{t("Model readiness")}</dt>
               <dd>
                 {t(
-                  record.modelMapping
-                    ? "PV worksheet inputs reviewed"
-                    : "Inventory and diagram only",
+                  record.readiness === "ideal-resistive-nameplate-only"
+                    ? "Ideal resistive nameplate model"
+                    : record.modelMapping
+                      ? "PV worksheet inputs reviewed"
+                      : "Inventory and diagram only",
                 )}
               </dd>
             </dl>
-            {record.modelMapping && (
+            {record.modelMapping &&
+              "ratedResistanceOhm" in record.modelMapping && (
+                <HeaterVoltageComparison
+                  key={record.id}
+                  mapping={record.modelMapping}
+                  format={format}
+                  t={t}
+                />
+              )}
+            {record.modelMapping && "dcNameplateKW" in record.modelMapping && (
               <dl className="detail-list">
                 <dt>{t("DC nameplate power")}</dt>
                 <dd>{format.format(record.modelMapping.dcNameplateKW)} kW</dd>
@@ -923,5 +935,50 @@ export function ManufacturerEquipmentCatalogue({
         </section>
       )}
     </section>
+  );
+}
+
+function HeaterVoltageComparison({
+  mapping,
+  format,
+  t,
+}: {
+  mapping: {
+    ratedVoltageV: number;
+    ratedPowerW: number;
+    ratedCurrentA: number;
+    ratedResistanceOhm: number;
+  };
+  format: Intl.NumberFormat;
+  t: (message: string) => string;
+}) {
+  const [voltagePercent, setVoltagePercent] = useState(100);
+  const ratio = voltagePercent / 100;
+  return (
+    <div>
+      <p>
+        {t(
+          "Hold resistance constant and vary the simulated RMS voltage. The model omits temperature and installation effects.",
+        )}
+      </p>
+      <label>
+        {t("Simulated voltage percentage")}
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={voltagePercent}
+          onChange={(event) =>
+            setVoltagePercent(event.currentTarget.valueAsNumber)
+          }
+        />
+      </label>
+      <p>
+        {format.format(mapping.ratedVoltageV * ratio)} V ·{" "}
+        {format.format(mapping.ratedCurrentA * ratio)} A ·{" "}
+        {format.format(mapping.ratedPowerW * ratio ** 2)} W
+      </p>
+      <p>R = V² / P = {format.format(mapping.ratedResistanceOhm)} Ω</p>
+    </div>
   );
 }

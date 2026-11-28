@@ -530,3 +530,4 @@ VE.Direct 120 V records show their own temperature-conditioned power ratings and
 - Select **Commercial and industrial loads** to find Chromalox strip heaters by manufacturer PCN and compare wattage and connection style.
 - Select **Prime movers and generation auxiliaries** to inspect the AS480 regulator input and excitation ratings and see the supported terminal documentation.
 - Search the Chromalox PCN to select the intended voltage and connector type when one heater model has several variants.
+- Open **Source, terminals and model readiness** and move the Chromalox voltage slider. The comparison uses the rated voltage and power to calculate resistance, then holds that resistance fixed as voltage changes. The model omits temperature and installation effects.
