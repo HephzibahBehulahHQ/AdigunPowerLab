@@ -918,8 +918,13 @@ test("cable bonding and core assignments persist in the wiring schedule", async 
   await phase.selectOption("L1");
   await inspector.getByRole("button", { name: "Connect", exact: true }).click();
   await expect(inspector).toContainText("a-1 ↔ A9MEM2000 [1] · pole-1-top");
+  await inspector
+    .getByLabel("Target equipment")
+    .selectOption({ label: "A9MEM2000" });
   await inspector.getByLabel("From terminal").selectOption("b-1");
-  await inspector.getByLabel("To terminal").selectOption("neutral-top");
+  await inspector
+    .getByLabel("To terminal")
+    .selectOption("neutral-top", { timeout: 4000 });
   await phase.selectOption("N");
   await inspector.getByRole("button", { name: "Connect", exact: true }).click();
   await expect(inspector.getByRole("alert")).toBeVisible();
