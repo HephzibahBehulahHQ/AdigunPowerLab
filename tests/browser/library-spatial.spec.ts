@@ -964,63 +964,72 @@ test("sourced equipment keeps its edited quantity in the saved project BOM", asy
   ).toHaveCount(0);
 });
 
-test("battery wiring persists a series link and rejects a shared terminal node", async ({
-  page,
-}) => {
-  await page.goto("/#/library");
-  const catalogue = page.getByRole("region", {
-    name: "Manufacturer equipment",
+for (const battery of ["BAT412060082", "BAT412550104"]) {
+  test(`${battery} wiring persists a series link and rejects a shared terminal node`, async ({
+    page,
+  }) => {
+    await page.goto("/#/library");
+    const catalogue = page.getByRole("region", {
+      name: "Manufacturer equipment",
+    });
+    await catalogue.getByRole("searchbox").fill(battery);
+    await catalogue
+      .getByRole("button", { name: "Add to project equipment" })
+      .click();
+    const quantity = page
+      .getByRole("region", { name: "Project equipment" })
+      .getByRole("spinbutton");
+    await quantity.fill("2");
+    await quantity.press("Tab");
+    const save = page
+      .locator(".workspace-toolbar")
+      .getByRole("button", { name: "Save", exact: true });
+    await save.click();
+    await expect(page.locator(".save-badge")).toContainText("Saved locally");
+    await page.goto("/#/diagram");
+    const batteryNode = page.getByRole("button", {
+      name: new RegExp(`equipment: .*${battery}`),
+    });
+    await batteryNode.click();
+    const inspector = page.getByRole("complementary", {
+      name: "Topology object inspector",
+    });
+    await inspector.getByLabel("To unit").fill("2");
+    await inspector.getByLabel("To terminal").selectOption("negative");
+    await inspector
+      .getByRole("button", { name: "Connect", exact: true })
+      .click();
+    await expect(
+      inspector.getByRole("button", { name: "Disconnect" }),
+    ).toHaveCount(1);
+    await save.click();
+    await expect(page.locator(".save-badge")).toContainText("Saved locally");
+    await page.reload();
+    await batteryNode.click();
+    await expect(inspector).toContainText("24 V · 60 Ah C20 · 1.44 kWh");
+    await inspector.getByLabel("From terminal").selectOption("negative");
+    await inspector.getByLabel("To unit").fill("2");
+    await inspector.getByLabel("To terminal").selectOption("negative");
+    await inspector
+      .getByRole("button", { name: "Connect", exact: true })
+      .click();
+    await expect(inspector.getByRole("alert")).toBeVisible();
+    await expect(
+      inspector.getByRole("button", { name: "Disconnect" }),
+    ).toHaveCount(1);
+    await page.goto("/#/reports");
+    await page
+      .getByRole("checkbox", { name: "Model-derived bill of materials" })
+      .check();
+    await page.getByRole("button", { name: "Freeze report preview" }).click();
+    const preview = page.locator("#engineering-report-preview");
+    await expect(preview).toContainText("Battery series nameplate estimate");
+    const row = preview
+      .getByRole("row")
+      .filter({ hasText: `${battery} [1] → ${battery} [2]` });
+    await expect(row.getByRole("cell").nth(1)).toHaveText("24");
+    await expect(row.getByRole("cell").nth(2)).toHaveText("60");
+    await expect(row.getByRole("cell").nth(3)).toHaveText("1.44");
+    await expect(row.getByRole("cell").nth(4)).toHaveText("21.6");
   });
-  await catalogue.getByRole("searchbox").fill("BAT412060082");
-  await catalogue
-    .getByRole("button", { name: "Add to project equipment" })
-    .click();
-  const quantity = page
-    .getByRole("region", { name: "Project equipment" })
-    .getByRole("spinbutton");
-  await quantity.fill("2");
-  await quantity.press("Tab");
-  const save = page
-    .locator(".workspace-toolbar")
-    .getByRole("button", { name: "Save", exact: true });
-  await save.click();
-  await expect(page.locator(".save-badge")).toContainText("Saved locally");
-  await page.goto("/#/diagram");
-  await page.getByRole("button", { name: /equipment: .*BAT412060082/ }).click();
-  const inspector = page.getByRole("complementary", {
-    name: "Topology object inspector",
-  });
-  await inspector.getByLabel("To unit").fill("2");
-  await inspector.getByLabel("To terminal").selectOption("negative");
-  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
-  await expect(
-    inspector.getByRole("button", { name: "Disconnect" }),
-  ).toHaveCount(1);
-  await save.click();
-  await expect(page.locator(".save-badge")).toContainText("Saved locally");
-  await page.reload();
-  await page.getByRole("button", { name: /equipment: .*BAT412060082/ }).click();
-  await expect(inspector).toContainText("24 V · 60 Ah C20 · 1.44 kWh");
-  await inspector.getByLabel("From terminal").selectOption("negative");
-  await inspector.getByLabel("To unit").fill("2");
-  await inspector.getByLabel("To terminal").selectOption("negative");
-  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
-  await expect(inspector.getByRole("alert")).toBeVisible();
-  await expect(
-    inspector.getByRole("button", { name: "Disconnect" }),
-  ).toHaveCount(1);
-  await page.goto("/#/reports");
-  await page
-    .getByRole("checkbox", { name: "Model-derived bill of materials" })
-    .check();
-  await page.getByRole("button", { name: "Freeze report preview" }).click();
-  const preview = page.locator("#engineering-report-preview");
-  await expect(preview).toContainText("Battery series nameplate estimate");
-  const row = preview
-    .getByRole("row")
-    .filter({ hasText: /BAT412060082 \[1\].*→.*BAT412060082 \[2\]/ });
-  await expect(row.getByRole("cell").nth(1)).toHaveText("24");
-  await expect(row.getByRole("cell").nth(2)).toHaveText("60");
-  await expect(row.getByRole("cell").nth(3)).toHaveText("1.44");
-  await expect(row.getByRole("cell").nth(4)).toHaveText("21.6");
-});
+}

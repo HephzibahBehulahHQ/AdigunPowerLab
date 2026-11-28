@@ -107,21 +107,28 @@ export function cataloguePvStrings(project: Project) {
 
 export function catalogueBatteryStrings(project: Project) {
   return catalogueSeries(project, "dc-storage").flatMap(
-    ({ key, units, model }) =>
-      model.function === "agm-storage-battery"
-        ? [
-            {
-              key,
-              units,
-              nominalV: model.ratings.nominalV * units.length,
-              c20Ah: model.ratings.c20Ah,
-              nominalKWhC20:
-                (model.ratings.nominalV * units.length * model.ratings.c20Ah) /
-                1000,
-              dischargeCutoffV:
-                model.conditions.dischargeCutoffV * units.length,
-            },
-          ]
-        : [],
+    ({ key, units, model }) => {
+      const inputs =
+        model.function === "gel-storage-battery"
+          ? model.modelMapping
+          : model.function === "agm-storage-battery"
+            ? {
+                ...model.ratings,
+                dischargeCutoffV: model.conditions.dischargeCutoffV,
+              }
+            : null;
+      if (!inputs) return [];
+      const nominalV = inputs.nominalV * units.length;
+      return [
+        {
+          key,
+          units,
+          nominalV,
+          c20Ah: inputs.c20Ah,
+          nominalKWhC20: (nominalV * inputs.c20Ah) / 1000,
+          dischargeCutoffV: inputs.dischargeCutoffV * units.length,
+        },
+      ];
+    },
   );
 }

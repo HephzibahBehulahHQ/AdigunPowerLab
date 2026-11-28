@@ -454,6 +454,8 @@ The CLASSIC 400 P increment covers 73 standard and eight DESINA article codes fr
 
 Chromalox mappings expose rated current and ideal resistance derived from nameplate voltage and power. The voltage comparison is limited to 0–100% of rated voltage and omits temperature and installation effects.
 
+Identical Victron GEL units in an isolated series chain show nominal voltage, C20 capacity and nominal energy in the diagram inspector. The frozen bill of materials also shows the summed C20 test cutoff. Usable energy and mixed-model chains remain outside this mapping.
+
 Linergy LGY410028 preserves four separate pole groups with seven terminals each in CSV and JSON. Chromium verified the withstand display and all 28 exported terminals. Phase and neutral assignments and the calculation mapping remain pending.
 
 Linergy LGY412548, LGY412560 and LGY416048 preserve four groups of 12, 15 and 12 terminals respectively. Unit tests cover the terminal counts, diameters and rated currents. Phase assignment and calculation mapping remain pending.

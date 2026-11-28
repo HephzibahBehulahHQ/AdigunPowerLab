@@ -4,7 +4,8 @@
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 1927,
+    "inventory-and-diagram-only": 1920,
+    "storage-series-nameplate-only": 7,
     "ideal-resistive-nameplate-only": 90
   },
   "categories": [

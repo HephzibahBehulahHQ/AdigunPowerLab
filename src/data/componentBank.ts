@@ -1321,6 +1321,11 @@ export const victronAgmSuperCycle = (
   readiness: "inventory-and-diagram-only",
 }));
 
+const victronGelSource = {
+  url: "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+  revision: "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+};
+
 export const victronGelDeepCycle = (
   [
     ["BAT412550104", 60, 229, 138, 227, 20, 250, 70],
@@ -1370,15 +1375,20 @@ export const victronGelDeepCycle = (
       ccaTemperatureF: 0,
       reserveTemperatureF: 80,
       chemistry: "flat-plate GEL lead-acid",
+      dischargeCutoffV: 10.8,
     },
-    modelMapping: null,
+    modelMapping: {
+      nominalV: 12,
+      c20Ah,
+      dischargeCutoffV: 10.8,
+    },
     source: {
-      url: "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
-      revision: "GEL and AGM Batteries EN, 265 Ah BAT412126101 table",
+      ...victronGelSource,
       page: 4,
+      supplemental: [{ ...victronGelSource, page: 1 }],
     },
     missingFields: ["verified-storage-model-mapping"],
-    readiness: "inventory-and-diagram-only",
+    readiness: "storage-series-nameplate-only",
   }),
 );
 

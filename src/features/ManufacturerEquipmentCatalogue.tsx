@@ -740,9 +740,11 @@ export function ManufacturerEquipmentCatalogue({
                 {t(
                   record.readiness === "ideal-resistive-nameplate-only"
                     ? "Ideal resistive nameplate model"
-                    : record.modelMapping
-                      ? "PV worksheet inputs reviewed"
-                      : "Inventory and diagram only",
+                    : record.readiness === "storage-series-nameplate-only"
+                      ? "Battery series nameplate estimate"
+                      : record.modelMapping
+                        ? "PV worksheet inputs reviewed"
+                        : "Inventory and diagram only",
                 )}
               </dd>
             </dl>
