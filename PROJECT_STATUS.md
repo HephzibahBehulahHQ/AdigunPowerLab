@@ -2,7 +2,7 @@
 
 ## Public account launcher release
 
-The Account icon fix merged in PR #270. The public hostname still served the older Cloudflare Worker build after GitHub Pages published the fix. A separate Cloudflare job now stages the validated main artifact for publication and verifies the exact public release. Live confirmation is pending.
+The Account icon fix merged in PR #270. The public hostname still served the older Cloudflare Worker build after GitHub Pages published the fix. PR #279 restored the Worker release path. Cloudflare run 46190506997 verified public revision `c3e380883c3d1e46d036eeada953cdd46b691b81`, and Chrome confirmed the top-bar icon and sign-in form.
 
 ## Backup restore acceptance correction
 
@@ -533,3 +533,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Philips lighting candidate: one fully verified DN145B order code brings the stacked catalogue to 999 records across 17 categories. Other DN145B leaflets and calculation mapping remain pending.
 - Verified the three remaining Philips DN145B fact sheets. Candidate: 1002 records across 17 categories.
 - WEG candidate: one W22 motor order code with four manufacturer operating points brings the stacked catalogue to 1003 records across 18 categories. Exact terminal diagram and model mapping remain open.
+- Chromalox candidate: 34 industrial strip heater PCNs bring the stacked catalogue to 1037 records across 19 categories. Calculation mapping remains open.

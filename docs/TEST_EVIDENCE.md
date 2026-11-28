@@ -2,7 +2,7 @@
 
 ### Cloudflare publication
 
-The workflow YAML parsed successfully. TypeScript and the production build passed locally. A mocked production response verified the commit marker, homepage and bundle byte checks, and guest account status request. GitHub validation and live Worker publication are pending.
+The workflow YAML parsed successfully. TypeScript and the production build passed locally. A mocked production response verified the commit marker, homepage and bundle byte checks, and guest account status request. Exact-main validation run 46189636076 passed, and the Cloudflare job in release run 46190506997 verified public revision `c3e380883c3d1e46d036eeada953cdd46b691b81`. Chrome confirmed the public top-bar Account icon and sign-in form.
 
 ### Combined-cycle release browser gate correction
 
@@ -832,3 +832,5 @@ TypeScript, 24 catalogue tests and Chromium 24 V DC to 120 V AC lookup passed.
 - Philips regression: all four order codes preserve variant-specific ratings and fact-sheet dates, with exact JSON/CSV parity. All 28 component-bank tests passed.
 - WEG candidate: export generation, TypeScript and 28 component-bank tests passed. Browser and release verification pending.
 - Chromium passed the WEG category, exact order-code lookup, 230/400 V operating-point display and JSON export of all four points with the terminal-diagram gap.
+- Chromalox candidate: export generation, TypeScript and 28 component-bank tests passed. Browser verification pending.
+- Chromium verified Chromalox category filtering, exact PCN lookup, 3,000 W at 240 V and the exported pair of wire leads.
