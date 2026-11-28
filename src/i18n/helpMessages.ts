@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Yan Linergy LGY410028 kí o sì ka ojú ìsopọ̀ méje nínú ọkọọkan àwọn ẹgbẹ́ póòlù mẹ́rin.",
       "Select Linergy LGY410028 and use di terminal list to count seven connections for each of di four pole groups.",
     ],
+  "Open a Chromalox heater and move the voltage slider to compare simulated voltage, current and power at constant resistance.":
+    [
+      "Öffnen Sie ein Chromalox-Heizelement und bewegen Sie den Spannungsregler, um Spannung, Strom und Leistung bei konstantem Widerstand zu vergleichen.",
+      "Ṣí ohun ìgbóná Chromalox, kí o sì rọ ìṣàkóso fólítéèjì láti fi fólítéèjì, ìṣàn àti agbára inú àwòṣe wé ara wọn ní ìdènà kan náà.",
+      "Open one Chromalox heater and move di voltage slider to compare voltage, current and power when resistance stay di same.",
+    ],
   "Compare CLASSIC 400 P articles 1312004 and 1312804 to find the protective-earth core on the G variant.":
     [
       "Vergleichen Sie die CLASSIC 400 P Artikel 1312004 und 1312804, um den Schutzleiter der G-Ausführung zu finden.",

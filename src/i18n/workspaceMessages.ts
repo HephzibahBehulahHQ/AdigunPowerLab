@@ -20,10 +20,26 @@ export const workspaceMessages: Record<string, [string, string, string]> = {
     "Ẹrù iná ilé-iṣẹ́ àti òwò",
     "Commercial and industrial loads",
   ],
-  "Verified heater calculation mapping": [
-    "Geprüfte Zuordnung zur Heizungsberechnung",
-    "Ìbámu ìṣírò ohun ìgbóná tí a fìdí múlẹ̀",
-    "Verified heater calculation mapping",
+  "Resistance as temperature changes": [
+    "Widerstand in Abhängigkeit von der Temperatur",
+    "Bí ìdènà iná ṣe ń yí padà pẹ̀lú ìwọ̀n otútù",
+    "How resistance change with temperature",
+  ],
+  "Ideal resistive nameplate model": [
+    "Ideales Widerstandsmodell aus Nenndaten",
+    "Àwòṣe ìdènà tó dá lórí iye tí olùṣe kọ",
+    "Ideal resistance model from nameplate",
+  ],
+  "Hold resistance constant and vary the simulated RMS voltage. The model omits temperature and installation effects.":
+    [
+      "Halten Sie den Widerstand konstant und ändern Sie den simulierten Spannungseffektivwert. Das Modell lässt Temperatur- und Installationseinflüsse aus.",
+      "Jẹ́ kí ìdènà dúró ṣinṣin, kí o sì yí fólítéèjì RMS inú àwòṣe padà. Àwòṣe kò ka ipa ìwọ̀n otútù àti bí a ṣe fi ẹ̀rọ sílẹ̀.",
+      "Keep resistance constant and change di simulated RMS voltage. Di model leave out temperature and installation effects.",
+    ],
+  "Simulated voltage percentage": [
+    "Simulierte Spannung in Prozent",
+    "Ìdá ọgọ́rùn-ún fólítéèjì inú àwòṣe",
+    "Simulated voltage percentage",
   ],
   "Motors and motor-driven equipment": [
     "Motoren und motorbetriebene Geräte",

@@ -607,6 +607,26 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   await expect(model).toHaveValue("chromalox:165850");
   await expect(catalogue.getByText("3,000 W", { exact: true })).toBeVisible();
   await expect(catalogue.getByText("240 V", { exact: true })).toBeVisible();
+  await catalogue
+    .getByText("Source, terminals and model readiness", { exact: true })
+    .click();
+  await expect(
+    catalogue.getByText("240 V · 12.5 A · 3,000 W", { exact: true }),
+  ).toBeVisible();
+  const simulatedVoltage = catalogue.getByRole("slider", {
+    name: "Simulated voltage percentage",
+  });
+  await simulatedVoltage.press("ArrowLeft");
+  await expect(
+    catalogue.getByText("237.6 V · 12.375 A · 2,940.3 W", { exact: true }),
+  ).toBeVisible();
+  await simulatedVoltage.press("Home");
+  await expect(
+    catalogue.getByText("0 V · 0 A · 0 W", { exact: true }),
+  ).toBeVisible();
+  await catalogue
+    .getByText("Source, terminals and model readiness", { exact: true })
+    .click();
   const heaterDownload = page.waitForEvent("download");
   await catalogue.getByRole("button", { name: "Export record JSON" }).click();
   const heater = JSON.parse(

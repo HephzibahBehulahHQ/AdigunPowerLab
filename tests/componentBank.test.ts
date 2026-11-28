@@ -75,6 +75,13 @@ test("Chromalox exports preserve distinct voltage PCNs and connector styles", ()
   expect(highVoltage).toMatchObject({
     model: "NSL-5403",
     ratings: { powerW: 3000, ratedVoltageV: 480 },
+    modelMapping: {
+      ratedVoltageV: 480,
+      ratedPowerW: 3000,
+      ratedCurrentA: 6.25,
+      ratedResistanceOhm: 76.8,
+    },
+    readiness: "ideal-resistive-nameplate-only",
   });
   expect(highVoltage?.terminals.map(({ connector }) => connector)).toEqual([
     "wire lead",
