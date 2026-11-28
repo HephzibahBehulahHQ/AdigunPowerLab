@@ -25,7 +25,14 @@ export function mountProductAccount() {
   const accountButton = document.createElement("button");
   accountButton.type = "button";
   accountButton.className = "powerlab-account-launch";
-  accountButton.textContent = "Account";
+  accountButton.setAttribute("aria-haspopup", "dialog");
+  accountButton.innerHTML = `
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="8" r="3" />
+      <path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" />
+    </svg>
+    <span>Account</span>`;
   document.body.append(accountButton);
 
   const dialog = document.createElement("dialog");

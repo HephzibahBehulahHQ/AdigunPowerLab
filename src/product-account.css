@@ -33,6 +33,9 @@
   min-height: 1.5em;
 }
 .powerlab-account-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   position: fixed;
   inset: auto 1rem 1rem auto;
   z-index: 20;

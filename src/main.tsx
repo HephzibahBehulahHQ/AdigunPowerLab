@@ -38,7 +38,12 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </Boundary>,
 );
-if (import.meta.env.VITE_PRODUCT_ACCOUNTS === "true") mountProductAccount();
+if (
+  location.hostname === "adigunpowerlab.hephzibahbehulah.com" ||
+  import.meta.env.VITE_PRODUCT_ACCOUNTS === "true"
+) {
+  mountProductAccount();
+}
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
