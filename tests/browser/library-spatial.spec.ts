@@ -485,6 +485,13 @@ test("manufacturer catalogue searches and exports the exact model", async ({
     catalogue.getByText("Core-to-shield test voltage"),
   ).toBeVisible();
   await expect(catalogue.getByText("2,000 V", { exact: true })).toBeVisible();
+  await search.fill("0012816");
+  await expect(model).toHaveValue("lapp:0012816");
+  await expect(
+    catalogue.getByText("Cable test voltage", { exact: true }),
+  ).toBeVisible();
+  await expect(catalogue.getByText("3,000 V", { exact: true })).toBeVisible();
+  await expect(catalogue.getByText("300/500 V", { exact: true })).toBeVisible();
   await search.fill("1123115");
   await expect(model).toHaveValue("lapp:1123115");
   await expect(catalogue.getByText("9 mm", { exact: true })).toBeVisible();

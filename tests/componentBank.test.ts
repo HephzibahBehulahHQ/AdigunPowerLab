@@ -41,6 +41,7 @@ import {
   olflexClassic130HCables,
   olflexClassic400PCables,
   olflexClassic415CpCables,
+  olflex440PCables,
   philipsDn145bDownlights,
   philipsDn145bPsuDownlights,
   chromaloxStripHeaters,
@@ -643,6 +644,37 @@ test("both ends of an AC cable core share the same phase or neutral assignment",
       instances,
     ),
   ).toEqual([]);
+});
+
+test("LAPP 440 P preserves leading-zero codes and the distinct 3 kV test rating", () => {
+  expect(olflex440PCables).toHaveLength(40);
+  expect(
+    olflex440PCables.every(({ orderCode }) => /^00\d{5}$/.test(orderCode)),
+  ).toBe(true);
+  expect(
+    olflex440PCables.find(({ orderCode }) => orderCode === "0012816"),
+  ).toMatchObject({
+    ratings: {
+      coreCount: 5,
+      hasPe: true,
+      crossSectionMm2: 0.75,
+      outerDiameterMm: 8,
+      nominalU0V: 300,
+      nominalUV: 500,
+      testVoltageV: 3000,
+    },
+    source: { page: 4, supplemental: [expect.objectContaining({ page: 2 })] },
+  });
+  const noPe = olflex440PCables.find(
+    ({ orderCode }) => orderCode === "0012800",
+  );
+  expect(noPe?.terminals.map(({ id }) => id)).toEqual([
+    "a-1",
+    "b-1",
+    "a-2",
+    "b-2",
+  ]);
+  expect(olflex440PCables.at(-1)?.source.page).toBe(5);
 });
 
 test("LAPP 415 CP records distinguish dielectric tests and braid ends", () => {

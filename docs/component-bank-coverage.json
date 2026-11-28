@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "distinctRecords": 2099,
+  "distinctRecords": 2139,
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 1988,
+    "inventory-and-diagram-only": 2028,
     "storage-series-nameplate-only": 7,
     "ideal-resistive-nameplate-only": 90
   },
@@ -66,7 +66,7 @@
     {
       "category": "cables-and-conductors",
       "target": 1000,
-      "records": 1010,
+      "records": 1050,
       "remaining": 0
     },
     {
