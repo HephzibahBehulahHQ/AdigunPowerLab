@@ -33,12 +33,19 @@ class Boundary extends React.Component<
     );
   }
 }
+const productAccountsEnabled =
+  location.hostname === "adigunpowerlab.hephzibahbehulah.com" ||
+  import.meta.env.VITE_PRODUCT_ACCOUNTS === "true";
+
 createRoot(document.getElementById("root")!).render(
   <Boundary>
-    <App />
+    <App
+      accountLauncherRef={
+        productAccountsEnabled ? mountProductAccount : undefined
+      }
+    />
   </Boundary>,
 );
-if (import.meta.env.VITE_PRODUCT_ACCOUNTS === "true") mountProductAccount();
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }

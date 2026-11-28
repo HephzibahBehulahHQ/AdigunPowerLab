@@ -1,4 +1,4 @@
-name: Publish PowerLab to GitHub Pages
+name: Publish verified PowerLab
 on:
   workflow_run:
     workflows: [Validate PowerLab]
@@ -23,6 +23,7 @@ jobs:
     outputs:
       sha: ${{ steps.validation.outputs.sha }}
       run_id: ${{ steps.validation.outputs.run_id }}
+      artifact_id: ${{ steps.validation.outputs.artifact_id }}
     steps:
       - name: Select the successful main validation and its immutable artifact
         id: validation
@@ -138,3 +139,52 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  deploy-cloudflare:
+    needs: prepare
+    runs-on: ubuntu-latest
+    concurrency:
+      group: adigunpowerlab-cloudflare-production
+      cancel-in-progress: false
+    environment:
+      name: cloudflare-production
+      url: https://adigunpowerlab.hephzibahbehulah.com/
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download validated Worker assets
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+          merge-multiple: true
+      - name: Deploy the validated Worker
+        env:
+          VALIDATED_SHA: ${{ needs.prepare.outputs.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$VALIDATED_SHA" ] ||
+             [ "$(git ls-remote origin refs/heads/main | cut -f 1)" != "$VALIDATED_SHA" ]; then
+            echo "::error::The validated revision is no longer the main revision."
+            exit 1
+          fi
+          node -e 'if (require("./dist/release.json").commit !== process.env.VALIDATED_SHA) process.exit(1)'
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Configure the Cloudflare API token and account ID in cloudflare-production."
+            exit 1
+          fi
+          npm exec --yes --package=wrangler@4.169.0 -- wrangler deploy --config wrangler.toml --env production --keep-vars --message "$VALIDATED_SHA"
+      - name: Verify the public Worker release
+        env:
+          VALIDATED_SHA: ${{ needs.prepare.outputs.sha }}
+        run: node scripts/verify-cloudflare-release.mjs
