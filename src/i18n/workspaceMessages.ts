@@ -1,5 +1,15 @@
 /** Exact interface strings; entered project names and source quotations are never translated. */
 export const workspaceMessages: Record<string, [string, string, string]> = {
+  "Core-to-core test voltage": [
+    "Prüfspannung Ader gegen Ader",
+    "Fóltéèjì ìdánwò láàárín àwọn okùn",
+    "Core-to-core test voltage",
+  ],
+  "Core-to-shield test voltage": [
+    "Prüfspannung Ader gegen Schirm",
+    "Fóltéèjì ìdánwò láàárín okùn àti ààbò rẹ̀",
+    "Core-to-shield test voltage",
+  ],
   "Prime movers and generation auxiliaries": [
     "Antriebsmaschinen und Generatorhilfseinrichtungen",
     "Ẹ̀rọ amúṣiṣẹ́ àti ohun èlò àfikún amúnáwá",

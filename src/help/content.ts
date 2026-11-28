@@ -434,6 +434,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Compare LAPP CLASSIC 115 CY articles 1136003 and 1136753 to find the shared braid and the protective-earth core on the G article.",
       "Compare CLASSIC 130 H articles 1123114 and 1123115 in the terminal list to see how the protective-earth core changes the seven-core cable.",
       "Compare CLASSIC 400 P articles 1312004 and 1312804 to find the protective-earth core on the G variant.",
+      "Open CLASSIC 415 CP article 1314001 to compare the core-to-core and core-to-shield test voltages.",
       "Open a Chromalox heater and move the voltage slider to compare simulated voltage, current and power at constant resistance.",
       "Select Linergy LGY410028 and use the terminal list to count seven connections in each of its four pole groups.",
       "Export Linergy LGYN12515 as JSON and find all 15 screw connections in its single neutral group.",

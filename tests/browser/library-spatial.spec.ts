@@ -477,6 +477,16 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   ]);
   await search.fill("1123115");
   await expect(model).toHaveValue("lapp:1123115");
+  await search.fill("1314001");
+  await expect(model).toHaveValue("lapp:1314001");
+  await expect(catalogue.getByText("Core-to-core test voltage")).toBeVisible();
+  await expect(catalogue.getByText("4,000 V", { exact: true })).toBeVisible();
+  await expect(
+    catalogue.getByText("Core-to-shield test voltage"),
+  ).toBeVisible();
+  await expect(catalogue.getByText("2,000 V", { exact: true })).toBeVisible();
+  await search.fill("1123115");
+  await expect(model).toHaveValue("lapp:1123115");
   await expect(catalogue.getByText("9 mm", { exact: true })).toBeVisible();
   const classic130Download = page.waitForEvent("download");
   await catalogue.getByRole("button", { name: "Export record JSON" }).click();

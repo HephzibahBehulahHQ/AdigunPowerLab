@@ -2023,7 +2023,8 @@ type MetricLappRow =
   | (typeof olflexClassic115CyRows)[number]
   | (typeof olflexClassic130HRows)[number]
   | (typeof olflexClassic400PRows)[number]
-  | (typeof olflexClassic400PDesinaRows)[number];
+  | (typeof olflexClassic400PDesinaRows)[number]
+  | (typeof olflexClassic415CpRows)[number];
 
 function metricLappCables(
   rows: readonly MetricLappRow[],
@@ -2036,6 +2037,7 @@ function metricLappCables(
     shielded: boolean;
     numberedCores?: boolean;
     technicalPages?: readonly number[];
+    coreToShieldTestVoltageV?: number;
   },
 ) {
   const revision = family.revision ?? "LAPP PN 0456 / 02_03.16 (2025-07-14)";
@@ -2092,6 +2094,11 @@ function metricLappCables(
           nominalU0V: family.nominalU0V,
           nominalUV: family.nominalUV,
           testVoltageV: 4000,
+          ...(family.coreToShieldTestVoltageV === undefined
+            ? {}
+            : {
+                coreToShieldTestVoltageV: family.coreToShieldTestVoltageV,
+              }),
         },
         conditions: family.shielded
           ? { shield: "tinned-copper braid" }
@@ -3655,6 +3662,90 @@ export const olflexClassic400PCables = [
   }),
 ];
 
+const olflexClassic415CpRows = [
+  ["1314000", 2, "X", 0.5, 5.8, 36, 45, 3],
+  ["1314001", 3, "G", 0.5, 6.1, 43, 59, 3],
+  ["1314002", 3, "X", 0.5, 6.1, 43, 59, 3],
+  ["1314003", 4, "G", 0.5, 6.5, 49, 83, 3],
+  ["1314004", 4, "X", 0.5, 6.5, 49, 83, 3],
+  ["1314005", 5, "G", 0.5, 7, 57, 96, 3],
+  ["1314006", 5, "X", 0.5, 7, 57, 96, 3],
+  ["1314007", 7, "G", 0.5, 7.5, 69, 136, 3],
+  ["1314008", 7, "X", 0.5, 7.5, 69, 136, 3],
+  ["1314010", 12, "G", 0.5, 9.9, 104, 200, 3],
+  ["1314011", 12, "X", 0.5, 9.9, 104, 200, 3],
+  ["1314012", 18, "G", 0.5, 11.5, 141, 275, 3],
+  ["1314013", 18, "X", 0.5, 11.5, 141, 275, 3],
+  ["1314014", 25, "G", 0.5, 13.4, 211, 350, 3],
+  ["1314015", 25, "X", 0.5, 13.4, 211, 350, 3],
+  ["1314017", 2, "X", 0.75, 6.2, 43, 56, 3],
+  ["1314018", 3, "G", 0.75, 6.5, 52, 70, 3],
+  ["1314019", 3, "X", 0.75, 6.5, 52, 70, 3],
+  ["1314020", 4, "G", 0.75, 7, 61, 95, 3],
+  ["1314021", 4, "X", 0.75, 7, 61, 95, 3],
+  ["1314022", 5, "G", 0.75, 7.7, 72, 130, 3],
+  ["1314023", 5, "X", 0.75, 7.7, 72, 130, 3],
+  ["1314024", 7, "G", 0.75, 8.3, 89, 168, 3],
+  ["1314025", 7, "X", 0.75, 8.3, 89, 168, 3],
+  ["1314026", 12, "G", 0.75, 10.9, 138, 232, 3],
+  ["1314027", 18, "G", 0.75, 12.7, 211, 315, 3],
+  ["1314028", 25, "G", 0.75, 14.8, 280, 435, 3],
+  ["1314029", 25, "X", 0.75, 14.8, 280, 435, 3],
+  ["1314032", 2, "X", 1, 6.5, 51, 84, 3],
+  ["1314033", 3, "G", 1, 6.8, 62, 110, 3],
+  ["1314034", 3, "X", 1, 6.8, 62, 110, 3],
+  ["1314035", 4, "G", 1, 7.3, 74, 130, 3],
+  ["1314036", 4, "X", 1, 7.3, 74, 130, 3],
+  ["1314037", 5, "G", 1, 8.1, 88, 156, 4],
+  ["1314038", 5, "X", 1, 8.1, 88, 156, 4],
+  ["1314039", 7, "G", 1, 8.8, 112, 192, 4],
+  ["1314040", 7, "X", 1, 8.8, 112, 192, 4],
+  ["1314041", 12, "G", 1, 11.5, 185, 285, 4],
+  ["1314042", 18, "G", 1, 13.9, 268, 395, 4],
+  ["1314043", 25, "G", 1, 15.9, 354, 656, 4],
+  ["1314046", 2, "X", 1.5, 7.1, 65, 97, 4],
+  ["1314047", 3, "G", 1.5, 7.5, 82, 125, 4],
+  ["1314048", 3, "X", 1.5, 7.5, 82, 125, 4],
+  ["1314049", 4, "G", 1.5, 8.2, 100, 165, 4],
+  ["1314050", 4, "X", 1.5, 8.2, 100, 165, 4],
+  ["1314051", 5, "G", 1.5, 8.9, 119, 193, 4],
+  ["1314052", 5, "X", 1.5, 8.9, 119, 193, 4],
+  ["1314053", 7, "G", 1.5, 9.9, 154, 245, 4],
+  ["1314054", 7, "X", 1.5, 9.9, 154, 245, 4],
+  ["1314055", 12, "G", 1.5, 13, 268, 365, 4],
+  ["1314056", 18, "G", 1.5, 15.6, 373, 553, 4],
+  ["1314057", 25, "G", 1.5, 17.9, 530, 734, 4],
+  ["1314058", 34, "G", 1.5, 20.8, 683, 944, 4],
+  ["1314061", 3, "G", 2.5, 8.9, 118, 188, 4],
+  ["1314062", 4, "G", 2.5, 9.9, 147, 236, 4],
+  ["1314063", 5, "G", 2.5, 11, 176, 270, 4],
+  ["1314064", 7, "G", 2.5, 11.9, 253, 340, 4],
+  ["1314065", 12, "G", 2.5, 16, 355, 589, 4],
+  ["1314066", 18, "G", 2.5, 19, 569, 978, 4],
+  ["1314067", 25, "G", 2.5, 22.2, 827, 1358, 4],
+  ["1314068", 4, "G", 4, 11.6, 248, 305, 4],
+  ["1314070", 7, "G", 4, 14.4, 355, 500, 4],
+  ["1314071", 4, "G", 6, 14.2, 343, 440, 4],
+  ["1314073", 7, "G", 6, 17, 505, 672, 4],
+  ["1314074", 4, "G", 10, 17.2, 535, 710, 4],
+  ["1314075", 4, "G", 16, 20.2, 800, 1050, 4],
+  ["1314076", 4, "G", 25, 25.1, 1075, 1570, 4],
+  ["1314077", 4, "G", 35, 28, 1576, 2070, 5],
+] as const;
+
+export const olflexClassic415CpCables = metricLappCables(
+  olflexClassic415CpRows,
+  {
+    family: "ÖLFLEX CLASSIC 415 CP",
+    url: "https://products.lappgroup.com/online-catalogue/power-and-control-cables/harsh-conditions/high-mechanical-and-chemical-resistance/oelflex-classic-415-cp.html?type=1664268841",
+    revision: "LAPP PN 0456 / 02_03.16 (2026-01-25)",
+    nominalU0V: 300,
+    nominalUV: 500,
+    shielded: true,
+    coreToShieldTestVoltageV: 2000,
+  },
+);
+
 export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
@@ -3694,6 +3785,7 @@ export const componentBank = [
   ...olflexClassic135ChBlackCables,
   ...olflexClassic130HCables,
   ...olflexClassic400PCables,
+  ...olflexClassic415CpCables,
   ...stamfordWinding311Alternators,
   ...spacialS3hdEnclosures,
   ...philipsDn145bDownlights,
