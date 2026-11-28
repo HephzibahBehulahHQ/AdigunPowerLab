@@ -535,6 +535,50 @@ test.each([
   },
 );
 
+test("cable PE and shield links stay in separate wiring domains", () => {
+  const cable = olflexClassic415CpCables.find(
+    ({ orderCode }) => orderCode === "1314001",
+  )!;
+  const instances = [cable, linergyEarthBars[0]].map((model, index) => ({
+    id: index === 0 ? "cable" : "earth",
+    name: model.model,
+    catalogueId: model.id,
+    manufacturer: model.manufacturer,
+    model: model.model,
+    sourceUrl: model.source.url,
+    sourceRevision: model.source.revision,
+    quantity: 2,
+  }));
+  const earth = { instanceId: "earth", unit: 1, terminalId: "main" };
+  const pe = { instanceId: "cable", unit: 1, terminalId: "a-pe" };
+  const shield = { ...pe, terminalId: "a-shield" };
+  const wires = [
+    { id: "bond", from: pe, to: earth },
+    {
+      id: "shield",
+      from: shield,
+      to: { ...shield, unit: 2, terminalId: "b-shield" },
+    },
+  ];
+  expect(equipmentConnectionErrors(wires, instances)).toEqual([]);
+  expect(
+    equipmentConnectionErrors(
+      [{ id: "cross", from: shield, to: earth }],
+      instances,
+    ),
+  ).toEqual([
+    "Equipment terminal connection 1: missing or incompatible endpoints.",
+  ]);
+  expect(
+    equipmentConnectionErrors(
+      [{ id: "core", from: { ...pe, terminalId: "a-1" }, to: earth }],
+      instances,
+    ),
+  ).toEqual([
+    "Equipment terminal connection 1: missing or incompatible endpoints.",
+  ]);
+});
+
 test("LAPP 415 CP records distinguish dielectric tests and braid ends", () => {
   expect(olflexClassic415CpCables).toHaveLength(68);
   for (const [orderCode, hasPe, page] of [

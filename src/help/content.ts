@@ -166,6 +166,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "For an AC line link, choose L1, L2 or L3. Both terminals of a breaker pole must use the same phase.",
       "For an iID neutral link, select N and choose a neutral terminal at both ends.",
       "Choose protective bonding terminals at both ends to link a catalogue earth bar to a PV frame.",
+      "In the diagram, link a cable PE end to a protective bonding terminal. Cable shield ends connect to other shield ends.",
       "Battery links use the catalogue battery terminals. The editor rejects a wire that would put both terminals of one battery on the same conductor node.",
       "An isolated series chain of identical supported AGM or GEL batteries shows nominal voltage, C20 capacity and nominal energy in the inspector.",
       "The editor rejects a PV wire when it would join one module’s positive and negative terminals through the saved wires.",
