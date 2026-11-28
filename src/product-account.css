@@ -32,13 +32,3 @@
 .product-account [role="status"] {
   min-height: 1.5em;
 }
-.powerlab-account-launch {
-  position: fixed;
-  inset: auto 1rem 1rem auto;
-  z-index: 20;
-  padding: 0.65rem 1rem;
-  background: #13283a;
-  color: #e9f4fb;
-  border: 1px solid #55cade;
-  border-radius: 0.5rem;
-}
