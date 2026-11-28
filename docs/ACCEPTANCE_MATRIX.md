@@ -462,6 +462,8 @@ The topology editor supports cable PE links to bonding hardware, shield links be
 
 LAPP ÖLFLEX 440 P covers 40 order codes from pages 4–5 of its datasheet. The 300/500 V operating rating and 3,000 V test rating are reported separately.
 
+Hammond Imperator Groups E and F cover 19 order codes from printed catalogue page 38. The records retain primary and secondary voltage pairs and separate numbered HV and LV terminals, with supplemental schematics on printed pages 67–68. Transformer calculations and link configurations remain open.
+
 Linergy LGY410028 preserves four separate pole groups with seven terminals each in CSV and JSON. Chromium verified the withstand display and all 28 exported terminals. Phase and neutral assignments and the calculation mapping remain pending.
 
 Linergy LGY412548, LGY412560 and LGY416048 preserve four groups of 12, 15 and 12 terminals respectively. Unit tests cover the terminal counts, diameters and rated currents. Phase assignment and calculation mapping remain pending.

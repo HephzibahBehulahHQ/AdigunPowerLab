@@ -700,6 +700,14 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   await expect(catalogue.getByText("52 / 56 / 60 Ah")).toBeVisible();
   await search.fill("ABT7PDU004B");
   await expect(catalogue.getByText("2 × 24 V AC")).toBeVisible();
+  await search.fill("PH100SP");
+  await expect(model).toHaveValue("hammond-power-solutions:ph100sp");
+  await expect(
+    catalogue.getByText("208/416 · 200/400 · 190/380 V AC"),
+  ).toBeVisible();
+  await expect(
+    catalogue.getByText("120/240 · 115/230 · 110/220 V AC"),
+  ).toBeVisible();
   await search.fill("ABL6TS25B");
   await expect(catalogue.getByText("250 VA")).toBeVisible();
   await expect(catalogue.getByText("24 V AC", { exact: true })).toBeVisible();

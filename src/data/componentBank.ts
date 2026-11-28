@@ -3802,6 +3802,105 @@ export const olflex440PCables = metricLappCables(olflex440PRows, {
   numberedCores: true,
 });
 
+const hpsImperatorSource = {
+  url: "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Product-documents/Product-Catalogs/HPSStandardProductCatalogHTP16.pdf",
+  revision: "HPS Transformer Product Catalog HTP-16",
+};
+
+export const hpsImperatorEfTransformers = (
+  [
+    {
+      group: "E",
+      primaryVoltagePairsV: [
+        [208, 416],
+        [200, 400],
+        [190, 380],
+      ],
+      schematicPage: 67,
+      rows: [
+        ["PH50SP", 50, 0.42, 0.21],
+        ["PH75SP", 75, 0.63, 0.31],
+        ["PH100SP", 100, 0.83, 0.42],
+        ["PH150SP", 150, 1.25, 0.63],
+        ["PH250SP", 250, 2.08, 1.04],
+        ["PH350SP", 350, 2.92, 1.46],
+        ["PH500SP", 500, 4.17, 2.08],
+        ["PH750SP", 750, 6.25, 3.13],
+        ["PH1000SP", 1000, 8.33, 4.17],
+      ],
+    },
+    {
+      group: "F",
+      primaryVoltagePairsV: [
+        [120, 240],
+        [115, 230],
+        [110, 220],
+      ],
+      schematicPage: 68,
+      rows: [
+        ["PH50PP", 50, 0.42, 0.21],
+        ["PH75PP", 75, 0.63, 0.31],
+        ["PH100PP", 100, 0.83, 0.42],
+        ["PH150PP", 150, 1.25, 0.63],
+        ["PH250PP", 250, 2.08, 1.04],
+        ["PH350PP", 350, 2.92, 1.46],
+        ["PH500PP", 500, 4.17, 2.08],
+        ["PH750PP", 750, 6.25, 3.13],
+        ["PH1000PP", 1000, 8.33, 4.17],
+        ["PH1500PP", 1500, 12.5, 6.25],
+      ],
+    },
+  ] as const
+).flatMap(({ group, primaryVoltagePairsV, schematicPage, rows }) =>
+  rows.map(([model, apparentVA, outputAt120V, outputAt240V]) => ({
+    id: `hammond-power-solutions:${model.toLowerCase()}`,
+    manufacturer: "Hammond Power Solutions",
+    model,
+    orderCode: model,
+    category: "transformers" as const,
+    function: "dual-voltage-control-transformer" as const,
+    connection: "passive" as const,
+    terminals: (
+      [
+        ["HV", 8, "transformer-primary-terminal"],
+        ["LV", apparentVA <= 100 ? 6 : 7, "transformer-secondary-terminal"],
+      ] as const
+    ).flatMap(([side, count, terminalInterface]) =>
+      Array.from({ length: count }, (_, index) => ({
+        id: `${side.toLowerCase()}-${index + 1}`,
+        group: `${side} ${index + 1}`,
+        interface: terminalInterface,
+        connector: "numbered terminal",
+      })),
+    ),
+    ratings: {
+      apparentVA,
+      primaryVoltagePairsV,
+      secondaryVoltagePairsV: [
+        [120, 240],
+        [115, 230],
+        [110, 220],
+      ],
+      outputAt120V,
+      outputAt240V,
+      frequencyHz: [50, 60],
+    },
+    conditions: {
+      catalogueGroup: group,
+      wiringConfiguration: "source schematic required",
+    },
+    modelMapping: null,
+    source: {
+      ...hpsImperatorSource,
+      page: 38,
+      pageLabel: "38",
+      supplemental: [{ ...hpsImperatorSource, page: schematicPage }],
+    },
+    missingFields: ["verified-transformer-model-mapping"],
+    readiness: "inventory-and-diagram-only",
+  })),
+);
+
 export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
@@ -3821,6 +3920,7 @@ export const componentBank = [
   ...phoenixPtPeTerminals,
   ...abl6Transformers,
   ...abt7pduTransformers,
+  ...hpsImperatorEfTransformers,
   ...victronAgmSuperCycle,
   ...victronGelDeepCycle,
   ...apcSmvUps,

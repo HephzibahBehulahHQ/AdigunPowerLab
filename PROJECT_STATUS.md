@@ -565,3 +565,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Cable PE and shield ends are selectable in the diagram inspector. The validator accepts compatible bonding and shield links separately. Line and neutral core wiring remains open for cables.
 - Cable cores support L1, L2, L3 and neutral assignments in the same topology editor. The two ends of each core share an assignment, and the validator rejects phase or line-to-neutral conflicts.
 - LAPP ÖLFLEX 440 P adds 40 articles with exact leading-zero codes, G/X terminal variants and a 3,000 V test rating. The stacked catalogue contains 2,139 distinct records.
+- Hammond Imperator Groups E and F add 19 control-transformer records. The stacked catalogue contains 2,158 distinct records. Ratings and numbered HV and LV terminals link to the manufacturer tables and schematics. Calculation mapping remains open.

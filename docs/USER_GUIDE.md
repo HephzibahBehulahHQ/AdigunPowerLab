@@ -488,6 +488,8 @@ Filter **Transformers** to inspect Phaseo winding voltages, primary taps and nam
 
 ABT7PDU catalogue records show the two secondary windings separately and retain internal versus external jumper placement in their export.
 
+Compare Hammond **PH100SP** and **PH100PP** in the transformer catalogue. Both list the same secondary voltage pairs, and the primary pairs differ. Open the supplemental schematic from the source details to inspect the documented HV and LV terminals.
+
 Filter **Batteries and storage systems** to compare Victron AGM capacity at the three documented discharge periods and inspect the terminal insert type. These records currently support inventory and diagram inspection.
 
 Select two battery units and their positive or negative terminals to record a battery wire. A wire that puts both terminals of one battery on the same conductor node is rejected.
