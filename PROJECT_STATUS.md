@@ -2,7 +2,7 @@
 
 ## Public account launcher release
 
-The Account icon fix merged in PR #270. The public hostname still served the older Cloudflare Worker build after GitHub Pages published the fix. A separate Cloudflare job now stages the validated main artifact for publication and verifies the exact public release. Live confirmation is pending.
+The Account icon fix merged in PR #270. The public hostname still served the older Cloudflare Worker build after GitHub Pages published the fix. PR #279 restored the Worker release path. Cloudflare run 46190506997 verified public revision `c3e380883c3d1e46d036eeada953cdd46b691b81`, and Chrome confirmed the top-bar icon and sign-in form.
 
 ## Backup restore acceptance correction
 
