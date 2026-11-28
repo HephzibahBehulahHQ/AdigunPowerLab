@@ -874,6 +874,60 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   ).toHaveCount(1);
 });
 
+test("cable PE links persist and appear in the wiring schedule", async ({
+  page,
+}) => {
+  await page.goto("/#/library");
+  const catalogue = page.getByRole("region", {
+    name: "Manufacturer equipment",
+  });
+  for (const orderCode of ["1314001", "LVS04200"]) {
+    await catalogue.getByRole("searchbox").fill(orderCode);
+    await catalogue
+      .getByRole("button", { name: "Add to project equipment" })
+      .click();
+  }
+  const save = page
+    .locator(".workspace-toolbar")
+    .getByRole("button", { name: "Save", exact: true });
+  await save.click();
+  await expect(page.locator(".save-badge")).toContainText("Saved locally");
+  await page.goto("/#/diagram");
+  const cable = page.getByRole("button", {
+    name: /equipment: .*CLASSIC 415 CP/,
+  });
+  await cable.click();
+  const inspector = page.getByRole("complementary", {
+    name: "Topology object inspector",
+  });
+  await inspector.getByLabel("From terminal").selectOption("a-shield");
+  await inspector
+    .getByLabel("Target equipment")
+    .selectOption({ label: "LVS04200" });
+  await inspector.getByLabel("To terminal").selectOption("main");
+  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
+  await expect(inspector.getByRole("alert")).toBeVisible();
+  await inspector.getByLabel("From terminal").selectOption("b-pe");
+  await inspector.getByRole("button", { name: "Connect", exact: true }).click();
+  await save.click();
+  await expect(page.locator(".save-badge")).toContainText("Saved locally");
+  await page.reload();
+  await cable.click();
+  await expect(inspector).toContainText("b-pe ↔ LVS04200 [1] · main");
+  await page.goto("/#/reports");
+  await page
+    .getByRole("checkbox", { name: "Model-derived bill of materials" })
+    .check();
+  await page.getByRole("button", { name: "Freeze report preview" }).click();
+  const wiring = page
+    .locator("#engineering-report-preview")
+    .getByRole("row")
+    .filter({ hasText: "b-pe" });
+  await expect(wiring.getByRole("cell").nth(1)).toHaveText(
+    "LVS04200 [1] · main",
+  );
+});
+
 test("sourced equipment keeps its edited quantity in the saved project BOM", async ({
   page,
 }) => {

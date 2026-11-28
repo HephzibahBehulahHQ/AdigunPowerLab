@@ -7,7 +7,12 @@ import type {
 
 const recordsById = new Map(componentBank.map((entry) => [entry.id, entry]));
 
+export const isProtectiveBondTerminal = (terminal: { interface: string }) =>
+  terminal.interface === "protective-bond" ||
+  terminal.interface === "cable-pe-core";
+
 export const isWireTerminal = (terminal: { interface: string }) =>
+  isProtectiveBondTerminal(terminal) ||
   [
     "ac-line",
     "ac-neutral",
@@ -15,7 +20,7 @@ export const isWireTerminal = (terminal: { interface: string }) =>
     "dc-negative",
     "battery-positive",
     "battery-negative",
-    "protective-bond",
+    "cable-shield",
   ].includes(terminal.interface);
 
 export function catalogueRecord(instance: CatalogueEquipmentInstance) {
@@ -68,11 +73,13 @@ export function equipmentConnectionErrors(
       device: JSON.stringify([instanceId, unit]),
       label: `${instance.name} [${unit}]`,
       polarity: terminal.interface,
-      domain: terminal.interface.startsWith("dc-")
-        ? "dc"
-        : terminal.interface.startsWith("battery-")
-          ? "dc-storage"
-          : terminal.interface,
+      domain: isProtectiveBondTerminal(terminal)
+        ? "protective-bond"
+        : terminal.interface.startsWith("dc-")
+          ? "dc"
+          : terminal.interface.startsWith("battery-")
+            ? "dc-storage"
+            : terminal.interface,
       pole: JSON.stringify([
         instanceId,
         unit,

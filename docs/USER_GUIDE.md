@@ -480,6 +480,8 @@ Filter **Busbars and distribution systems** for Linergy DS. Select the terminal 
 
 Filter **Earthing and bonding equipment** for Linergy TB bars. Select the protective bonding terminal at each end to record a PV frame connection.
 
+From a cable in the diagram inspector, choose **a-pe** or **b-pe** and link it to a compatible bonding terminal. Shield ends use their own connection type and accept other shield ends. The frozen wiring schedule lists saved endpoint IDs.
+
 Filter **Transformers** to inspect Phaseo winding voltages, primary taps and nameplate VA by exact order code.
 
 ABT7PDU catalogue records show the two secondary windings separately and retain internal versus external jumper placement in their export.

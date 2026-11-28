@@ -3,6 +3,7 @@ import type { ProjectChange } from "../commands/projectCommands";
 import {
   catalogueRecord,
   equipmentConnectionErrors,
+  isProtectiveBondTerminal,
   isWireTerminal,
 } from "../domain/equipmentConnections";
 import { newId } from "../domain/project";
@@ -38,12 +39,8 @@ export function EquipmentWiring({
     const candidate = catalogueRecord(item);
     return (
       (candidate?.connection === domain ||
-        (model?.terminals.some(
-          ({ interface: kind }) => kind === "protective-bond",
-        ) &&
-          candidate?.terminals.some(
-            ({ interface: kind }) => kind === "protective-bond",
-          ))) &&
+        (model?.terminals.some(isProtectiveBondTerminal) &&
+          candidate?.terminals.some(isProtectiveBondTerminal))) &&
       candidate?.terminals.some(isWireTerminal)
     );
   });
@@ -138,6 +135,7 @@ export function EquipmentWiring({
               {model?.terminals.filter(isWireTerminal).map((terminal) => (
                 <option key={terminal.id} value={terminal.id}>
                   {terminal.group === "pe" ||
+                  terminal.interface.startsWith("cable-") ||
                   model?.function === "single-pole-distribution-block"
                     ? terminal.id
                     : terminal.group}
@@ -178,6 +176,7 @@ export function EquipmentWiring({
                 .map((terminal) => (
                   <option key={terminal.id} value={terminal.id}>
                     {terminal.group === "pe" ||
+                    terminal.interface.startsWith("cable-") ||
                     catalogueRecord(target)?.function ===
                       "single-pole-distribution-block"
                       ? terminal.id

@@ -562,3 +562,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - The stacked candidate maps 90 Chromalox strip heaters to an ideal fixed-resistance nameplate model. The catalogue voltage comparison uses the model to show simulated current and power. Temperature-dependent resistance remains unverified.
 - The stacked candidate calculates nameplate estimates for identical Victron GEL units wired in series. The seven models link both the C20 capacity table and the 10.8 V per-unit C20 test cutoff source.
 - LAPP CLASSIC 415 CP adds 68 shielded cable articles. The stacked candidate contains 2,099 distinct records. The records preserve the separate PE and braid ends and the two published dielectric test voltages.
+- Cable PE and shield ends are selectable in the diagram inspector. The validator accepts compatible bonding and shield links separately. Line and neutral core wiring remains open for cables.

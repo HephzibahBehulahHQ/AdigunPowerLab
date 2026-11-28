@@ -1132,6 +1132,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ìsopọ̀ bátìrì lo ebute inú katalogi. Olootu kọ waya tí yóò fi ebute méjèèjì bátìrì kan sí node kan náà.",
       "Battery links use catalogue battery terminals. Di editor rejects wire wey go put both terminals for one battery on di same conductor node.",
     ],
+  "In the diagram, link a cable PE end to a protective bonding terminal. Cable shield ends connect to other shield ends.":
+    [
+      "Verbinden Sie im Schaltbild ein PE-Kabelende mit einem Schutzpotentialausgleichsanschluss. Schirmenden werden mit anderen Schirmenden verbunden.",
+      "Nínú àwòrán, so ìpẹ̀kun PE kéébù mọ́ ebute ìsopọ̀ ààbò. So ìpẹ̀kun ààbò kéébù mọ́ ìpẹ̀kun ààbò kéébù míì.",
+      "For di diagram, connect one cable PE end to protective bonding terminal. Cable shield ends connect to other shield ends.",
+    ],
   "Choose protective bonding terminals at both ends to link a catalogue earth bar to a PV frame.":
     [
       "Wählen Sie an beiden Enden Schutzpotentialausgleichsanschlüsse, um eine Katalog-Erdungsschiene mit einem PV-Rahmen zu verbinden.",
