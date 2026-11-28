@@ -1,5 +1,9 @@
 # Test evidence
 
+### Cloudflare publication
+
+The workflow YAML parsed successfully. TypeScript and the production build passed locally. A mocked production response verified the commit marker, homepage and bundle byte checks, and guest account status request. GitHub validation and live Worker publication are pending.
+
 ### Combined-cycle release browser gate correction
 
 Exact main cd84e34 stopped in [run 44941752932](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/44941752932) with the Settings restore region already unmounted. The restore workflow opens the restored active project and routes to Overview. The corrected case waits for a saved initial project and for Overview after restore, then verifies the saved transmission case and its separate recovered copy. TypeScript and three consecutive focused Windows Chromium assertions passed. The local runner stalled during teardown.
