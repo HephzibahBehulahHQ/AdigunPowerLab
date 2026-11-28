@@ -21,7 +21,10 @@ test("the production account icon opens sign-in during a guest trial", async ({
   });
 
   await page.goto(production);
-  const account = page.getByRole("button", { name: "Account", exact: true });
+  const account = page.getByRole("banner").getByRole("button", {
+    name: "Account",
+    exact: true,
+  });
   await expect(account.locator("svg")).toBeVisible();
   await account.click();
   const dialog = page.getByRole("dialog", { name: "AdigunPowerLab account" });
