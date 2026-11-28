@@ -2120,6 +2120,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí ohun ìgbóná Chromalox, kí o sì rọ ìṣàkóso fólítéèjì láti fi fólítéèjì, ìṣàn àti agbára inú àwòṣe wé ara wọn ní ìdènà kan náà.",
       "Open one Chromalox heater and move di voltage slider to compare voltage, current and power when resistance stay di same.",
     ],
+  "Open CLASSIC 415 CP article 1314001 to compare the core-to-core and core-to-shield test voltages.":
+    [
+      "Öffnen Sie CLASSIC 415 CP Artikel 1314001, um die Prüfspannungen Ader gegen Ader und Ader gegen Schirm zu vergleichen.",
+      "Ṣí CLASSIC 415 CP 1314001 láti fi fóltéèjì ìdánwò láàárín àwọn okùn àti láàárín okùn àti ààbò rẹ̀ wé ara wọn.",
+      "Open CLASSIC 415 CP article 1314001 to compare di core-to-core and core-to-shield test voltages.",
+    ],
   "Compare CLASSIC 400 P articles 1312004 and 1312804 to find the protective-earth core on the G variant.":
     [
       "Vergleichen Sie die CLASSIC 400 P Artikel 1312004 und 1312804, um den Schutzleiter der G-Ausführung zu finden.",

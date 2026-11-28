@@ -40,6 +40,7 @@ import {
   olflexClassic135ChBlackCables,
   olflexClassic130HCables,
   olflexClassic400PCables,
+  olflexClassic415CpCables,
   philipsDn145bDownlights,
   philipsDn145bPsuDownlights,
   chromaloxStripHeaters,
@@ -533,6 +534,39 @@ test.each([
     );
   },
 );
+
+test("LAPP 415 CP records distinguish dielectric tests and braid ends", () => {
+  expect(olflexClassic415CpCables).toHaveLength(68);
+  for (const [orderCode, hasPe, page] of [
+    ["1314001", true, 3],
+    ["1314002", false, 3],
+    ["1314077", true, 5],
+  ] as const) {
+    const cable = olflexClassic415CpCables.find(
+      (item) => item.orderCode === orderCode,
+    );
+    expect(cable).toMatchObject({
+      ratings: {
+        hasPe,
+        nominalU0V: 300,
+        nominalUV: 500,
+        testVoltageV: 4000,
+        coreToShieldTestVoltageV: 2000,
+      },
+      source: { page, supplemental: [expect.objectContaining({ page: 2 })] },
+    });
+    expect(
+      cable?.terminals
+        .filter(({ group }) => group === "Shield")
+        .map(({ id }) => id),
+    ).toEqual(["a-shield", "b-shield"]);
+    expect(
+      cable?.terminals
+        .filter(({ group }) => group === "PE")
+        .map(({ id }) => id),
+    ).toEqual(hasPe ? ["a-pe", "b-pe"] : []);
+  }
+});
 
 test("LAPP 400 P exports preserve G/X conductor groups and DESINA provenance", () => {
   expect(olflexClassic400PCables).toHaveLength(81);

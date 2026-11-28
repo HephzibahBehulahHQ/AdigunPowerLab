@@ -456,6 +456,8 @@ Chromalox mappings expose rated current and ideal resistance derived from namepl
 
 Identical Victron GEL units in an isolated series chain show nominal voltage, C20 capacity and nominal energy in the diagram inspector. The frozen bill of materials also shows the summed C20 test cutoff. Usable energy and mixed-model chains remain outside this mapping.
 
+LAPP CLASSIC 415 CP covers 68 manufacturer article codes with page-specific provenance, separate G/X and braid terminals, and distinct core-to-core and core-to-shield test ratings. Cable calculation mapping remains open.
+
 Linergy LGY410028 preserves four separate pole groups with seven terminals each in CSV and JSON. Chromium verified the withstand display and all 28 exported terminals. Phase and neutral assignments and the calculation mapping remain pending.
 
 Linergy LGY412548, LGY412560 and LGY416048 preserve four groups of 12, 15 and 12 terminals respectively. Unit tests cover the terminal counts, diameters and rated currents. Phase assignment and calculation mapping remain pending.
