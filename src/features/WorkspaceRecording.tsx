@@ -324,7 +324,35 @@ const tools = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const renewables = {
+  en: [
+    "Watch a solar and storage dispatch study",
+    "Open the Solar · storage and backup reference case",
+    "Run the simulation and check PV generation and energy balance",
+    "Export the dispatch series to inspect the 15-minute intervals",
+  ],
+  de: [
+    "Einsatz von Photovoltaik und Speicher ansehen",
+    "Den Referenzfall mit Photovoltaik, Speicher und Ersatzversorgung öffnen",
+    "Simulation starten und PV-Erzeugung und Energiebilanz prüfen",
+    "Zeitreihe exportieren und die 15-Minuten-Intervalle prüfen",
+  ],
+  yo: [
+    "Wo simulation fún solar àti storage",
+    "Ṣí àpẹẹrẹ Solar · storage and backup",
+    "Ṣe simulation kí o sì ṣàyẹ̀wò PV generation àti energy balance",
+    "Gbé dispatch series jáde láti ṣàyẹ̀wò àkókò ìṣẹ́jú mẹ́ẹ̀ẹ́dógún",
+  ],
+  pcm: [
+    "Watch solar and storage dispatch study",
+    "Open di Solar · storage and backup example",
+    "Run di simulation and check PV generation and energy balance",
+    "Export di dispatch series to check di 15-minute intervals",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  renewables: { asset: "renewables-storage", steps: renewables },
   tools: { asset: "engineering-toolbox", steps: tools },
   quality: { asset: "power-quality", steps: quality },
   motors: { asset: "motors-supply", steps: motors },

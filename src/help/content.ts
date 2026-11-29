@@ -331,6 +331,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Model generation and battery dispatch using a real chronological profile and explicit limits.",
     steps: [
+      "Play the walkthrough below the simulator to run the solar and storage reference case, check the energy balance and export the dispatch series.",
       "Enter PV or wind generation profiles, grid/inverter limits, battery capacity, reserve and the chosen dispatch strategy.",
       "Run the study and inspect import, export, curtailment, losses and unmet demand. For an outage, enter its actual time range and check source, transfer and islanding evidence.",
     ],

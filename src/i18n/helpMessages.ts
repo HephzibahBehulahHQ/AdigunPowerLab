@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the simulator to run the solar and storage reference case, check the energy balance and export the dispatch series.":
+    [
+      "Das Video unter der Simulation zeigt den Referenzfall mit PV und Speicher, die Energiebilanz und den Zeitreihenexport.",
+      "Wo fídíò lábẹ́ simulator láti ṣe àpẹẹrẹ solar àti storage, ṣàyẹ̀wò energy balance, kí o sì gbé dispatch series jáde.",
+      "Play di video under di simulator to run di solar and storage example, check energy balance and export di dispatch series.",
+    ],
   "Play the walkthrough below the toolbox to find T03 and compare current at power factors of 1 and 0.8.":
     [
       "Das Video unter dem Werkzeugkasten zeigt, wie Sie T03 finden und den Strom bei Leistungsfaktoren von 1 und 0,8 vergleichen.",
