@@ -359,7 +359,7 @@ In **Renewables & Storage**, watch the solar and battery microgrid footage, then
 
 In **EV & Flexible Loads**, watch a fleet charging demonstration. In the planner, move departure earlier with the same charger limit and compare unmet energy.
 
-In **Power Quality**, watch the capacitor bank demonstration, open **Power-factor correction**, and compare kvar requirements at displacement power factor targets of 0.95 and 0.98.
+In **Power Quality**, play the walkthrough below the worksheets. In **Power-factor correction**, keep the worked example at 10 kW and compare compensation and line current at displacement power factor targets of 0.95 and 0.98.
 
 In **Single-Line Studio**, play the walkthrough below the studio. Open the Workshop motor and lighting reference case, choose **Fit view**, trace the board and circuits, then select **Export SVG** to open the downloaded diagram. In **Schedules & Simulation**, play the local walkthrough below the workspace. Run one day for a 2.3 kW heater scheduled for eight hours, compare peak demand and daily energy, and export the series as CSV.
 

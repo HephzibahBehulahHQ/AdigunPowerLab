@@ -1882,18 +1882,13 @@ export default function App({
                   )}
                   {["cables", "motors", "quality", "tools"].includes(route) && (
                     <>
-                      {(route === "quality" || route === "tools") && (
+                      {route === "tools" && (
                         <EngineeringFieldGuide
                           key={route}
                           route={route}
                           locale={locale}
                           onOpenCalculator={() => {
-                            setToolId(
-                              {
-                                quality: "T33",
-                                tools: "T03",
-                              }[route],
-                            );
+                            setToolId("T03");
                             setToolRequest((request) => request + 1);
                           }}
                         />
@@ -1911,7 +1906,9 @@ export default function App({
                               ? "T16"
                               : route === "motors"
                                 ? "T14"
-                                : undefined)
+                                : route === "quality"
+                                  ? "T33"
+                                  : undefined)
                           }
                           category={
                             route === "cables"
@@ -1938,6 +1935,9 @@ export default function App({
                   )}
                   {route === "motors" && (
                     <WorkspaceRecording locale={locale} recording="motors" />
+                  )}
+                  {route === "quality" && (
+                    <WorkspaceRecording locale={locale} recording="quality" />
                   )}
                   {route === "renewables" && (
                     <>

@@ -169,35 +169,6 @@ const cases = {
       pcm: "Open di equipment library",
     },
   },
-  quality: {
-    clip: "-Cp9guj0B_M",
-    slug: "",
-    youtube: true,
-    image: "electrical-test-tools.png",
-    credit: "Schneider Electric",
-    copy: {
-      en: [
-        "Compare capacitor bank demand",
-        "Watch a capacitor bank demonstration",
-        "Open Power-factor correction. Raise target displacement power factor from 0.95 to 0.98 and compare the required correction in kvar.",
-      ],
-      de: [
-        "Kondensatorbedarf vergleichen",
-        "Vorführung einer Kondensatoranlage ansehen",
-        "Öffnen Sie die Leistungsfaktorkorrektur. Erhöhen Sie den Zielwert von 0,95 auf 0,98 und vergleichen Sie den Bedarf in kvar.",
-      ],
-      yo: [
-        "Wé iye capacitor tí a nílò",
-        "Wo àfihàn àkójọpọ̀ capacitor",
-        "Ṣí ìṣírò àtúnṣe power factor. Gbé àfojúsùn sókè láti 0.95 sí 0.98, kí o sì wé iye kvar tí a nílò.",
-      ],
-      pcm: [
-        "Compare capacitor bank demand",
-        "Watch di capacitor bank demo",
-        "Open Power-factor correction. Raise target power factor from 0.95 to 0.98 and compare di kvar wey e need.",
-      ],
-    },
-  },
   ev: {
     clip: "373814",
     slug: "us-air-force-tests-first-all-electric-vehicle-fleet-california",
