@@ -8,6 +8,7 @@ import {
   Suspense,
 } from "react";
 import type { RefCallback } from "react";
+import calculationMethodsUrl from "../docs/CALCULATION_METHODS.md?url";
 import {
   Activity,
   Zap,
@@ -1200,10 +1201,7 @@ export default function App({
               "Schneider Electric · cable sizing",
               "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
             ],
-            [
-              "Project calculation methods",
-              "https://github.com/HephzibahBehulahHQ/AdigunPowerLab/blob/main/docs/CALCULATION_METHODS.md",
-            ],
+            ["Project calculation methods", calculationMethodsUrl],
           ].map(([label, url]) => (
             <a
               className="reference-link"

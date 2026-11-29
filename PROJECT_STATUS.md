@@ -1,5 +1,7 @@
 # AdigunPowerLab — current status
 
+The production workspace has 20 menu destinations, 7 opt-in reference projects, 51 engineering worksheets and 1,925 distinct Component Bank records across 20 represented categories. The generated coverage manifest records supported mappings and the remaining gap to the 10,000-record target. Revision History was published at `285e26c` and verified in Chrome at 390 px. Release validation: 46281466398.
+
 ## Overview source-to-socket walkthrough
 
 PR #295 added a locally hosted walkthrough and an exercise linking the model to the credited equipment photos. The player waits for Play to avoid requests during offline navigation. Merged revision `13a478d` passed validation run 46244657124 and publication run 46245394129. The public release marker matched the merged revision and Chrome confirmed playback at 390 px.
@@ -62,7 +64,11 @@ The equations come first and link directly to T04. The local recording compares 
 
 ## Revision History walkthrough
 
-The comparison and saved revisions come first. When there is no earlier revision, the page explains how to create one. The refresh action reloads revisions for the active project. Revision History keeps the full viewport when a load is selected elsewhere. The bundled walkthrough remains below the list. Publication is pending.
+The comparison and saved revisions come first. When there is no earlier revision, the page explains how to create one. The refresh action reloads revisions for the active project. Revision History keeps the full viewport when a load is selected elsewhere. The bundled walkthrough remains below the list. PR #310 published revision `285e26c`.
+
+## Repository cleanup
+
+Removed eight unreferenced images and checked tracked source and documentation for common credential patterns and personal-data indicators. The account test uses reserved example.com addresses. A pattern scan of all 6,149 textual blobs in the local Git object database found no matching credential formats. The catalogue export check, TypeScript, production build, 507 unit tests and both offline smoke paths passed locally. Cloudflare publication runs independently of GitHub Pages.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

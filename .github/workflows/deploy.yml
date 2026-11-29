@@ -32,10 +32,6 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const repository = `${owner}/${repo}`;
-            const { data: pages } = await github.rest.repos.getPages({ owner, repo });
-            if (pages.build_type !== 'workflow') {
-              throw new Error('GitHub Pages must publish through GitHub Actions. In repository Settings > Pages > Build and deployment, set Source to GitHub Actions and keep the existing custom domain. Branch publication can serve uncompiled source.');
-            }
             const { data: workflow } = await github.rest.actions.getWorkflow({
               owner, repo, workflow_id: 'ci.yml'
             });
@@ -100,11 +96,8 @@ jobs:
         run: |
           test -s "$SITE_PATH/index.html"
           test -s "$SITE_PATH/sw.js"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ runner.temp }}/powerlab-site
   deploy:
+    if: ${{ !github.event.repository.private }}
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -119,6 +112,26 @@ jobs:
       pages: write
       id-token: write
     steps:
+      - name: Require GitHub Actions as the Pages source
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: pages } = await github.rest.repos.getPages({ owner, repo });
+            if (pages.build_type !== 'workflow') {
+              throw new Error('GitHub Pages must publish through GitHub Actions.');
+            }
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          run-id: ${{ needs.prepare.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/powerlab-site
+          merge-multiple: true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/powerlab-site
       - name: Reject a superseded source immediately before publication
         uses: actions/github-script@v8
         env:

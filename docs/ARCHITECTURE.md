@@ -48,7 +48,7 @@ The report workspace exposes 16 sections and freezes a project/result/evidence s
 
 ## Assistant, translations and deployment boundary
 
-Adigun BOT is local deterministic help, not an imitation generative provider. Changes are typed proposals bound to project ID and revision; application requires confirmation and stale proposals are rejected. Provider credentials, remote accounts, cloud project storage and equipment control are not implemented by the static shell.
+Adigun BOT is local deterministic help, not an imitation generative provider. Changes are typed proposals bound to project ID and revision; application requires confirmation and stale proposals are rejected. The Cloudflare Worker handles production account requests through Supabase. Project storage and calculation remain in the browser. The static shell does not control equipment or hold provider credentials.
 
 Language, currency and engineering jurisdiction remain independent. Navigation, all 51 toolbox titles/categories, common controls, billing and PDF headings have explicit EN/DE/YO/PCM messages. Untranslated technical prose remains visible in English instead of being hidden or misrepresented as reviewed translation. Native-language review is a separate release requirement.
 
