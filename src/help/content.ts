@@ -439,6 +439,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Export Linergy LGYN12515 as JSON and find all 15 screw connections in its single neutral group.",
       "Add a Phoenix Contact PT 2,5 feed-through block and wire both clamps on the same phase.",
       "Compare the AC inlet and outlets on APC SRV1KI and SRV3KI in the equipment catalogue.",
+      "Find TeSys GV2ME14 and compare its thermal setting range with the three line and load terminal pairs.",
       "For Phoenix Contact PT-PE blocks, the terminal list shows the wire clamps and the DIN-rail foot in one protective-earth group.",
       "Filter manufacturer equipment by category and use Previous records or Next records to browse large result sets.",
       "Search for an iC60N order code to inspect the breaker ratings and terminal groups. Breaker records are available for inventories and diagrams.",

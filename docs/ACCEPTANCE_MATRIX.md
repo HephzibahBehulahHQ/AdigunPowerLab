@@ -460,6 +460,8 @@ Five Phoenix Contact PT feed-through articles preserve two individually selectab
 
 Five APC Easy UPS SRV tower records distinguish IEC inlet and outlet configurations from hardwired terminal blocks. Pinouts and calculation mapping remain pending.
 
+Fourteen TeSys GV2ME references preserve the thermal adjustment ranges and labelled line/load terminal pairs. Article-specific magnetic trip verification and calculation mapping remain pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.

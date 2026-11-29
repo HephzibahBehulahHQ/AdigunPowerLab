@@ -564,3 +564,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Linergy LGYN1007, LGYN12512 and LGYN12515 add three neutral strips, each with a single neutral node and its own documented screw connections. The stacked catalogue has 1,788 records.
 - Five Phoenix Contact PT feed-through articles add individually selectable clamps on one node per unit. The release candidate contains 1,793 records.
 - Five APC Easy UPS SRV towers add manufacturer-rated VA/W and separate AC connector entries. The next candidate contains 1,798 records.
+- Fourteen TeSys GV2ME motor-protection breakers add documented thermal setting ranges and three pairs of labelled screw terminals. The candidate contains 1,812 records.

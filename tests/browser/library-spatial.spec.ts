@@ -1,6 +1,7 @@
 import { test, expect } from "./fixtures";
 import type { Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { componentBank } from "../../src/data/componentBank";
 import type { Project } from "../../src/domain/types";
 import {
   createProject,
@@ -307,7 +308,12 @@ test("manufacturer catalogue searches and exports the exact model", async ({
     .selectOption("protection-devices");
   await expect(model.getByRole("option")).toHaveCount(50);
   await catalogue.getByRole("button", { name: "Next records" }).click();
-  await expect(catalogue.getByText("51–100 / 673")).toBeVisible();
+  const protectionCount = componentBank.filter(
+    ({ category }) => category === "protection-devices",
+  ).length;
+  await expect(
+    catalogue.getByText(`51–100 / ${protectionCount}`),
+  ).toBeVisible();
   await search.fill("A9F95472");
   await expect(catalogue.getByText("15 kA · 400 V AC")).toBeVisible();
   await search.fill("A9F85463");

@@ -380,6 +380,16 @@ export function ManufacturerEquipmentCatalogue({
                 <dd>{format.format(record.ratings.icwKA)} kA · 1 s</dd>
               </div>
             </dl>
+          ) : record.function === "motor-protection-circuit-breaker" ? (
+            <dl className="pg-metrics">
+              <div>
+                <dt>Iᵣ</dt>
+                <dd>
+                  {format.format(record.ratings.thermalMinA)}–
+                  {format.format(record.ratings.thermalMaxA)} A
+                </dd>
+              </div>
+            </dl>
           ) : record.function === "feed-through-terminal-block" ? (
             <dl className="pg-metrics">
               <div>
