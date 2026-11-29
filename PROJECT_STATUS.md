@@ -26,7 +26,11 @@ The worksheets and feeder assessment come first. The local walkthrough compares 
 
 ## Motors & Supply walkthrough
 
-The motor worksheets open with the start sequence example available. The local walkthrough compares two identical motors starting together and one at a time. Publication is pending.
+The motor worksheets open with the start sequence example available. The local walkthrough compares two identical motors starting together and one at a time. PR #301 published revision `ae3496d`. Main validation run 46258366739 passed, and Chrome confirmed live playback at 390 px.
+
+## Power Quality walkthrough
+
+Power-factor correction opens first. The local walkthrough compares compensation and line current for two displacement power factor targets with the same 10 kW load. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

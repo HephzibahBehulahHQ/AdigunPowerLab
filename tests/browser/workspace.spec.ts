@@ -1032,12 +1032,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to the equipment library",
     },
     {
-      route: "quality",
-      title: "Compare capacitor bank demand",
-      clip: "-Cp9guj0B_M",
-      input: "Target displacement PF",
-    },
-    {
       route: "renewables",
       title: "Store solar energy for later",
       clip: "937640",
@@ -1079,6 +1073,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "quality", title: "Watch a power-factor correction comparison" },
     { route: "motors", title: "Watch two motor start sequences" },
     {
       route: "cables",

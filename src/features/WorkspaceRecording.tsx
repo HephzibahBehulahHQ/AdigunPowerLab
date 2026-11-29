@@ -270,7 +270,35 @@ const motors = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const quality = {
+  en: [
+    "Watch a power-factor correction comparison",
+    "Load the 10 kW example in Power-factor correction",
+    "Calculate at a target displacement power factor of 0.95, then repeat at 0.98",
+    "Compare the required kvar and corrected line current",
+  ],
+  de: [
+    "Blindleistungskompensation im Vergleich ansehen",
+    "Das 10-kW-Beispiel im Kompensationsrechner laden",
+    "Zuerst mit dem Verschiebungsfaktor 0,95 und dann mit 0,98 rechnen",
+    "Benötigte kvar und Leiterstrom nach der Kompensation vergleichen",
+  ],
+  yo: [
+    "Wo àfiwé power-factor correction",
+    "Mú àpẹẹrẹ 10 kW wọlé nínú Power-factor correction",
+    "Ṣírò pẹ̀lú displacement power factor 0.95, kí o sì tún ṣírò ní 0.98",
+    "Wé kvar tí a nílò àti line current lẹ́yìn correction",
+  ],
+  pcm: [
+    "Watch how power-factor correction compare",
+    "Load di 10 kW example for Power-factor correction",
+    "Calculate for displacement power factor 0.95, then try 0.98",
+    "Compare di kvar wey e need and di corrected line current",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  quality: { asset: "power-quality", steps: quality },
   motors: { asset: "motors-supply", steps: motors },
   cables: { asset: "cables-protection", steps: cables },
   simulation: { asset: "schedules-simulation", steps: simulation },

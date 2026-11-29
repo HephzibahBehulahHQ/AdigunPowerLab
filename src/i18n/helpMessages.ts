@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the worksheets to compare compensation and line current at displacement power factor targets of 0.95 and 0.98.":
+    [
+      "Das Video unter den Rechnern vergleicht Kompensation und Leiterstrom für die Verschiebungsfaktor-Zielwerte 0,95 und 0,98.",
+      "Wo fídíò lábẹ́ worksheets láti fi compensation àti line current wé ara wọn ní displacement PF 0.95 àti 0.98.",
+      "Play di video under di worksheets to compare compensation and line current for displacement PF targets 0.95 and 0.98.",
+    ],
   "Below the hydro cutaway, select the combined-cycle gas, utility solar PV or wind study. Choose each equipment control to read its purpose and representative process or electrical interface. Terminal markings, ratings, protection and arrangement vary by manufacturer and site; confirm them from approved drawings. The custom plant images are teaching illustrations, not photographs of an identified operating facility.":
     [
       "Wählen Sie unterhalb des Wasserkraft-Schnitts das Gas-und-Dampf-Kombikraftwerk, den Solarpark oder die Windanlage. Über die Betriebsmittel-Steuerungen erfahren Sie Zweck und typische Prozess- oder elektrische Schnittstellen. Klemmen, Bemessungswerte, Schutz und Anordnung hängen von Hersteller und Standort ab; maßgeblich sind freigegebene Pläne. Die eigenen Anlagenbilder sind Lehrillustrationen, keine Fotos eines bestimmten Betriebsstandorts.",

@@ -283,6 +283,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Study power factor, capacitor sizing and supplied harmonic data within each stated model.",
     steps: [
+      "Play the walkthrough below the worksheets to compare compensation and line current at displacement power factor targets of 0.95 and 0.98.",
       "Select a worksheet and read its description. Enter the actual P, Q, power-factor or harmonic values it requires, including leading/lagging direction where requested.",
       "Calculate, then review assumptions and warnings. Do not infer a harmonic spectrum from one power-factor value or assume a simple sinusoidal model fits distorted waveforms.",
     ],
