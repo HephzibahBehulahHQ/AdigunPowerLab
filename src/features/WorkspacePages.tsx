@@ -74,10 +74,6 @@ export function Overview({
     <>
       <div className="overview-banner">
         <div>
-          <div className="eyebrow">
-            <span className="live-dot" /> {t("Local workspace")} /{" "}
-            {project.loads.length} {t("Load Schedule")}
-          </div>
           <h2>{project.name}</h2>
           <p>{t("All results use entered assumptions.")}</p>
         </div>
@@ -127,7 +123,7 @@ export function Overview({
             label: "Daily cost",
             value: money(result.dailyCost, project.currency, locale),
             unit: "",
-            note: t("All results use entered assumptions."),
+            note: t("24-hour estimate"),
             icon: ArrowUpRight,
             color: "gold",
           },
@@ -160,7 +156,6 @@ export function Overview({
           </button>
         ))}
       </div>
-      <PowerGridHomeFeature locale={locale} onRoute={onRoute} />
       {detailMode === "simple" && (
         <p className="detail-help">
           {t(
@@ -368,7 +363,6 @@ export function Overview({
           </p>
         </section>
         <section className="panel quick-actions">
-          <span className="eyebrow">{t("Workspace")}</span>
           <h3>{t("Continue")}</h3>
           {[
             ["diagram", "Single-Line Studio", Network],
@@ -386,6 +380,7 @@ export function Overview({
           })}
         </section>
       </div>
+      <PowerGridHomeFeature locale={locale} onRoute={onRoute} />
     </>
   );
 }

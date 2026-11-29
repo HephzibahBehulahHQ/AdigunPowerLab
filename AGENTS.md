@@ -1,5 +1,12 @@
 # AdigunPowerLab agent instructions
 
+## Website cleanup and client delivery
+
+- Work on one menu destination or page at a time. Complete its layout, content, actions, media and verification before moving to the next destination.
+- Remove generic copy, decorative tags and redundant labels. Keep actionable labels, units, safety information, source credits and accessible names.
+- Add relevant images or videos where they help users complete a task or understand equipment. Test playback or its fallback and verify desktop and mobile layouts.
+- Merge and verify each finished release before moving on when deployment is authorized.
+
 ## URGENT owner directive — POWERGRID LAB (14 November 2026)
 
 **The owner has requested that the Codex engineer currently working on AdigunPowerLab start this new urgent project now.**

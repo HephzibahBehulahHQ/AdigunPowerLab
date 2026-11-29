@@ -1649,9 +1649,11 @@ export default function App({
             <main id="workspace" className="main-content">
               <div className="page-heading">
                 <div>
-                  <span className="eyebrow">
-                    ELECTRICAL & ENGINEERING POWER STUDIO
-                  </span>
+                  {route !== "overview" && (
+                    <span className="eyebrow">
+                      ELECTRICAL & ENGINEERING POWER STUDIO
+                    </span>
+                  )}
                   <h2>{t(current?.label || "Overview")}</h2>
                 </div>
                 <DetailModeControl

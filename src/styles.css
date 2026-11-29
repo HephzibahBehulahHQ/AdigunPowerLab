@@ -4794,25 +4794,13 @@ details p {
   margin: 0.25rem 0;
   color: var(--text);
 }
-.pg-home-feature-heading p,
-.pg-home-tools p,
 .pg-home-video p {
   color: var(--muted);
 }
-.pg-home-tools {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.pg-home-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.65rem;
-}
-.pg-home-tools article {
-  min-width: 0;
-  padding: 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-}
-.pg-home-tools p {
-  margin: 0.4rem 0;
 }
 .pg-home-feature > h4 {
   margin: 0.25rem 0 0;
@@ -4925,9 +4913,6 @@ details p {
   }
   .pg-home-feature-heading {
     flex-direction: column;
-  }
-  .pg-home-tools {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 560px) {
