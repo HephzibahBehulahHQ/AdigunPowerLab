@@ -68,6 +68,7 @@ const words: Record<string, [string, string, string]> = {
     "Scenarios & Optimization",
   ],
   "Costs & Carbon": ["Kosten & CO₂", "Owó àti erogba", "Cost & Carbon"],
+  "Component Bank": ["Komponentenbank", "Àkójọ ẹ̀yà", "Component Bank"],
   "Equipment Library": [
     "Gerätebibliothek",
     "Àkójọpọ̀ ohun èlò",

@@ -949,6 +949,7 @@ test("Overview's visual menu covers every workspace destination", async ({
   const groups = {
     Workspace: [
       "#/overview",
+      "#/library",
       "#/loads",
       "#/boards",
       "#/diagram",
@@ -956,13 +957,7 @@ test("Overview's visual menu covers every workspace destination", async ({
     ],
     Engineering: ["#POWERGRID", "#/cables", "#/motors", "#/quality", "#/tools"],
     "Energy & Planning": ["#/renewables", "#/ev", "#/scenarios", "#/costs"],
-    Resources: [
-      "#/library",
-      "#/reports",
-      "#/reference",
-      "#/history",
-      "#/settings",
-    ],
+    Resources: ["#/reports", "#/reference", "#/history", "#/settings"],
   };
   for (const [group, destinations] of Object.entries(groups)) {
     await menu.getByRole("button", { name: group, exact: true }).click();

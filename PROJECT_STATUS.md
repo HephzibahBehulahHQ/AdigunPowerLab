@@ -1,5 +1,7 @@
 # AdigunPowerLab — current status
 
+The Component Bank shortcut is listed under Workspace. It opens the existing equipment page with the manufacturer catalogue and reusable project templates.
+
 ## Public account launcher release
 
 The Account icon fix merged in PR #270. The public hostname still served the older Cloudflare Worker build after GitHub Pages published the fix. PR #279 restored the Worker release path. Cloudflare run 46190506997 verified public revision `c3e380883c3d1e46d036eeada953cdd46b691b81`, and Chrome confirmed the top-bar icon and sign-in form.
