@@ -1,0 +1,905 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "eaton:pv-50a-01xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-50A-01XL-15",
+      "orderCode": "PV-50A-01XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 50,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 175,
+        "totalI2tA2s": 1000,
+        "lossAt70PercentW": 10,
+        "lossAtRatedCurrentW": 25
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-50a-01xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-50A-01XL-B-15",
+      "orderCode": "PV-50A-01XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 50,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 175,
+        "totalI2tA2s": 1000,
+        "lossAt70PercentW": 10,
+        "lossAtRatedCurrentW": 25
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-63a-01xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-63A-01XL-15",
+      "orderCode": "PV-63A-01XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 63,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 362,
+        "totalI2tA2s": 2250,
+        "lossAt70PercentW": 10,
+        "lossAtRatedCurrentW": 26
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-63a-01xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-63A-01XL-B-15",
+      "orderCode": "PV-63A-01XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 63,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 362,
+        "totalI2tA2s": 2250,
+        "lossAt70PercentW": 10,
+        "lossAtRatedCurrentW": 26
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-80a-01xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-80A-01XL-15",
+      "orderCode": "PV-80A-01XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 80,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 565,
+        "totalI2tA2s": 3300,
+        "lossAt70PercentW": 14,
+        "lossAtRatedCurrentW": 35
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-80a-01xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-80A-01XL-B-15",
+      "orderCode": "PV-80A-01XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 80,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 565,
+        "totalI2tA2s": 3300,
+        "lossAt70PercentW": 14,
+        "lossAtRatedCurrentW": 35
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-100a-01xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-100A-01XL-15",
+      "orderCode": "PV-100A-01XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 100,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 1100,
+        "totalI2tA2s": 6600,
+        "lossAt70PercentW": 16,
+        "lossAtRatedCurrentW": 40
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-100a-01xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-100A-01XL-B-15",
+      "orderCode": "PV-100A-01XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 100,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 1100,
+        "totalI2tA2s": 6600,
+        "lossAt70PercentW": 16,
+        "lossAtRatedCurrentW": 40
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-125a-01xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-125A-01XL-15",
+      "orderCode": "PV-125A-01XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 125,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 2200,
+        "totalI2tA2s": 10500,
+        "lossAt70PercentW": 18,
+        "lossAtRatedCurrentW": 44
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-125a-01xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-125A-01XL-B-15",
+      "orderCode": "PV-125A-01XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 125,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 2200,
+        "totalI2tA2s": 10500,
+        "lossAt70PercentW": 18,
+        "lossAtRatedCurrentW": 44
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "01XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-100a-1xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-100A-1XL-15",
+      "orderCode": "PV-100A-1XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 100,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 1250,
+        "totalI2tA2s": 6000,
+        "lossAt70PercentW": 24,
+        "lossAtRatedCurrentW": 43
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-100a-1xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-100A-1XL-B-15",
+      "orderCode": "PV-100A-1XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 100,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 1250,
+        "totalI2tA2s": 6000,
+        "lossAt70PercentW": 24,
+        "lossAtRatedCurrentW": 43
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-125a-1xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-125A-1XL-15",
+      "orderCode": "PV-125A-1XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 125,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 1950,
+        "totalI2tA2s": 9360,
+        "lossAt70PercentW": 25,
+        "lossAtRatedCurrentW": 52
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-125a-1xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-125A-1XL-B-15",
+      "orderCode": "PV-125A-1XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 125,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 1950,
+        "totalI2tA2s": 9360,
+        "lossAt70PercentW": 25,
+        "lossAtRatedCurrentW": 52
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-160a-1xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-160A-1XL-15",
+      "orderCode": "PV-160A-1XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 160,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 4200,
+        "totalI2tA2s": 20160,
+        "lossAt70PercentW": 26,
+        "lossAtRatedCurrentW": 54
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-160a-1xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-160A-1XL-B-15",
+      "orderCode": "PV-160A-1XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 160,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 4200,
+        "totalI2tA2s": 20160,
+        "lossAt70PercentW": 26,
+        "lossAtRatedCurrentW": 54
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-200a-1xl-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-200A-1XL-15",
+      "orderCode": "PV-200A-1XL-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "blade terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 200,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 9400,
+        "totalI2tA2s": 45120,
+        "lossAt70PercentW": 31,
+        "lossAtRatedCurrentW": 60
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "top"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-200a-1xl-b-15",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-200A-1XL-B-15",
+      "orderCode": "PV-200A-1XL-B-15",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolted terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 200,
+        "voltageV": 1500,
+        "breakingCapacityKA": 30,
+        "preArcingI2tA2s": 9400,
+        "totalI2tA2s": 45120,
+        "lossAt70PercentW": 31,
+        "lossAtRatedCurrentW": 60
+      },
+      "conditions": {
+        "currentType": "DC",
+        "totalI2tTestVoltageV": 1500,
+        "frameSize": "1XL",
+        "indicatorPosition": "side"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+        "revision": "Eaton DC Fuses catalog CA135009EN",
+        "page": 167,
+        "pageLabel": "167"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}

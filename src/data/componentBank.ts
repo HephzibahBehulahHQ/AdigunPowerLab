@@ -350,6 +350,79 @@ export const eatonPvA22F65LFuses = (
   },
 );
 
+export const eatonPvXlFuses = (
+  [
+    ["01", 50, 175, 1000, 10, 25],
+    ["01", 63, 362, 2250, 10, 26],
+    ["01", 80, 565, 3300, 14, 35],
+    ["01", 100, 1100, 6600, 16, 40],
+    ["01", 125, 2200, 10500, 18, 44],
+    ["1", 100, 1250, 6000, 24, 43],
+    ["1", 125, 1950, 9360, 25, 52],
+    ["1", 160, 4200, 20160, 26, 54],
+    ["1", 200, 9400, 45120, 31, 60],
+  ] as const
+).flatMap(
+  ([
+    size,
+    ratedCurrentA,
+    preArcingI2tA2s,
+    totalI2tA2s,
+    lossAt70PercentW,
+    lossAtRatedCurrentW,
+  ]) =>
+    (
+      [
+        ["-15", "blade terminal", "top"],
+        ["-B-15", "bolted terminal", "side"],
+      ] as const
+    ).map(([suffix, connector, indicatorPosition]) => {
+      const orderCode = `PV-${ratedCurrentA}A-${size}XL${suffix}`;
+      return {
+        id: `eaton:${orderCode.toLowerCase()}`,
+        manufacturer: "Eaton Bussmann",
+        model: orderCode,
+        orderCode,
+        category: "protection-devices" as const,
+        function: "photovoltaic-fuse-link" as const,
+        connection: "dc" as const,
+        terminals: [1, 2].map((end) => ({
+          id: `end-${end}`,
+          group: `end-${end}`,
+          interface: "fuse-end",
+          connector,
+        })),
+        ratings: {
+          ratedCurrentA,
+          voltageV: 1500,
+          breakingCapacityKA: 30,
+          preArcingI2tA2s,
+          totalI2tA2s,
+          lossAt70PercentW,
+          lossAtRatedCurrentW,
+        },
+        conditions: {
+          currentType: "DC",
+          totalI2tTestVoltageV: 1500,
+          frameSize: `${size}XL`,
+          indicatorPosition,
+        },
+        modelMapping: null,
+        source: {
+          url: "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-square-body-fuses/marketing-assets/eaton-bussmann-series-dc-fuses-catalog-ca135009en-us.pdf",
+          revision: "Eaton DC Fuses catalog CA135009EN",
+          page: 167,
+          pageLabel: "167",
+        },
+        missingFields: [
+          "verified-protection-model-mapping",
+          "breaking-capacity-test-time-constant",
+        ],
+        readiness: "inventory-and-diagram-only",
+      };
+    }),
+);
+
 export const ic60nBreakers = acti9Breakers("iC60N");
 
 // Screw-clamp GV2ME references in the TeSys enclosed starters selection table.
@@ -3777,6 +3850,7 @@ export const componentBank = [
   ...eatonPvA10Fuses,
   ...eatonPvA10F85LFuses,
   ...eatonPvA22F65LFuses,
+  ...eatonPvXlFuses,
   ...tesysGv2meBreakers,
   ...tesysGv3pBreakers,
   ...iidRccbs,
