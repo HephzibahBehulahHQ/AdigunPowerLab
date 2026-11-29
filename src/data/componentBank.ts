@@ -3179,14 +3179,7 @@ export const innomoticsSdMotors = (
     category: "motors-and-motor-driven-equipment" as const,
     function: "three-phase-induction-motor" as const,
     connection: "ac" as const,
-    terminals: ["U", "V", "W"].flatMap((winding) =>
-      [1, 2].map((end) => ({
-        id: `${winding.toLowerCase()}${end}`,
-        group: winding,
-        interface: "motor-winding-lead",
-        connector: `${winding}${end} winding terminal`,
-      })),
-    ),
+    terminals: [],
     ratings: {
       shaftOutputKW,
       poles,

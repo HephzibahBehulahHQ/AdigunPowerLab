@@ -9,44 +9,7 @@
       "category": "motors-and-motor-driven-equipment",
       "function": "three-phase-induction-motor",
       "connection": "ac",
-      "terminals": [
-        {
-          "id": "u1",
-          "group": "U",
-          "interface": "motor-winding-lead",
-          "connector": "U1 winding terminal"
-        },
-        {
-          "id": "u2",
-          "group": "U",
-          "interface": "motor-winding-lead",
-          "connector": "U2 winding terminal"
-        },
-        {
-          "id": "v1",
-          "group": "V",
-          "interface": "motor-winding-lead",
-          "connector": "V1 winding terminal"
-        },
-        {
-          "id": "v2",
-          "group": "V",
-          "interface": "motor-winding-lead",
-          "connector": "V2 winding terminal"
-        },
-        {
-          "id": "w1",
-          "group": "W",
-          "interface": "motor-winding-lead",
-          "connector": "W1 winding terminal"
-        },
-        {
-          "id": "w2",
-          "group": "W",
-          "interface": "motor-winding-lead",
-          "connector": "W2 winding terminal"
-        }
-      ],
+      "terminals": [],
       "ratings": {
         "shaftOutputKW": 0.25,
         "poles": 6,
@@ -92,44 +55,7 @@
       "category": "motors-and-motor-driven-equipment",
       "function": "three-phase-induction-motor",
       "connection": "ac",
-      "terminals": [
-        {
-          "id": "u1",
-          "group": "U",
-          "interface": "motor-winding-lead",
-          "connector": "U1 winding terminal"
-        },
-        {
-          "id": "u2",
-          "group": "U",
-          "interface": "motor-winding-lead",
-          "connector": "U2 winding terminal"
-        },
-        {
-          "id": "v1",
-          "group": "V",
-          "interface": "motor-winding-lead",
-          "connector": "V1 winding terminal"
-        },
-        {
-          "id": "v2",
-          "group": "V",
-          "interface": "motor-winding-lead",
-          "connector": "V2 winding terminal"
-        },
-        {
-          "id": "w1",
-          "group": "W",
-          "interface": "motor-winding-lead",
-          "connector": "W1 winding terminal"
-        },
-        {
-          "id": "w2",
-          "group": "W",
-          "interface": "motor-winding-lead",
-          "connector": "W2 winding terminal"
-        }
-      ],
+      "terminals": [],
       "ratings": {
         "shaftOutputKW": 0.75,
         "poles": 6,
@@ -175,44 +101,7 @@
       "category": "motors-and-motor-driven-equipment",
       "function": "three-phase-induction-motor",
       "connection": "ac",
-      "terminals": [
-        {
-          "id": "u1",
-          "group": "U",
-          "interface": "motor-winding-lead",
-          "connector": "U1 winding terminal"
-        },
-        {
-          "id": "u2",
-          "group": "U",
-          "interface": "motor-winding-lead",
-          "connector": "U2 winding terminal"
-        },
-        {
-          "id": "v1",
-          "group": "V",
-          "interface": "motor-winding-lead",
-          "connector": "V1 winding terminal"
-        },
-        {
-          "id": "v2",
-          "group": "V",
-          "interface": "motor-winding-lead",
-          "connector": "V2 winding terminal"
-        },
-        {
-          "id": "w1",
-          "group": "W",
-          "interface": "motor-winding-lead",
-          "connector": "W1 winding terminal"
-        },
-        {
-          "id": "w2",
-          "group": "W",
-          "interface": "motor-winding-lead",
-          "connector": "W2 winding terminal"
-        }
-      ],
+      "terminals": [],
       "ratings": {
         "shaftOutputKW": 110,
         "poles": 2,

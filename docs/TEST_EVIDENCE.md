@@ -908,3 +908,5 @@ TeSys GV2ME candidate: TypeScript, 70 focused catalogue and Help tests, and expo
 TeSys PR #285 first CI run failed on a hard-coded protection catalogue total. The browser test now derives the total from the catalogue while checking the second-page range independently. Full CI is required on the updated head.
 
 TeSys GV3P candidate: TypeScript, 70 focused component-bank and Help tests, and export parity for 1,821 records passed.
+
+Innomotics SD candidate: TypeScript, 71 focused catalogue and Help tests, and export parity for 1,824 records passed. The regression checks exact article codes, output ratings, and explicit terminal gaps.

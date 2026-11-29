@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Compare rated efficiency and power factor for the Innomotics SD motor articles.":
+    [
+      "Vergleichen Sie den Bemessungswirkungsgrad und den Leistungsfaktor der Innomotics-SD-Motoren.",
+      "Fi ìmúṣẹ́ àti power factor àwọn mọ́tò Innomotics SD ní agbára àkọsílẹ̀ wé ara wọn.",
+      "Compare di rated efficiency and power factor for di Innomotics SD motors.",
+    ],
   "Compare the thermal settings and EverLink terminals of TeSys GV3P65 and GV3P80.":
     [
       "Vergleichen Sie die thermischen Einstellbereiche und EverLink-Anschlüsse von TeSys GV3P65 und GV3P80.",
