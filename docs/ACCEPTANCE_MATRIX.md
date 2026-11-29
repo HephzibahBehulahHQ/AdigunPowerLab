@@ -470,6 +470,8 @@ Forty-two Eaton PV-A10 records preserve exact article codes, IEC/UL rated curren
 
 Twelve Eaton PV-A10F85L records preserve distinct article codes, 1,500 V DC ratings, two ferrule ends, and the 30 kA breaking capacity at a 1 ms time constant. Calculation mapping remains pending.
 
+Five Eaton PV-A22F65L records preserve the 1,500 V DC ratings, ferrule ends, and power-loss values at 70% and 100% of rated current. The breaking-capacity test time constant and calculation mapping remain pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.
