@@ -142,6 +142,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Create a board, add its circuits and assign the appropriate loads. Use site, building and zone groups to organize the project without inventing electrical connections.",
       "Review phase loading and phase-balancing proposals before applying them. A circuit phase change moves its associated single-phase loads; locked loads stay protected.",
       "Check issues after editing assignments. Supply topology, load connections and dependent objects must remain compatible.",
+      "Play the walkthrough below Boards & Circuits to create a circuit, assign a heater from Unassigned and check the resulting circuit current.",
     ],
     example:
       "Put workshop lighting on its actual lighting circuit and assign that circuit to the workshop board. A zone name alone does not connect the circuit.",

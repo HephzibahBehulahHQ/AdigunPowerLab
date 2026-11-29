@@ -135,7 +135,35 @@ const loads = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const boards = {
+  en: [
+    "Watch how to assign a load to a circuit",
+    "Create a Workshop circuit on the main board",
+    "In Unassigned, assign the 2.3 kW heater to Workshop",
+    "Read the circuit phase and the calculated 10 A at 230 V",
+  ],
+  de: [
+    "Zuordnung eines Verbrauchers zu einem Stromkreis ansehen",
+    "Den Stromkreis Werkstatt im Hauptverteiler anlegen",
+    "Die 2,3-kW-Heizung unter Nicht zugeordnet dem Stromkreis Werkstatt zuweisen",
+    "Phase und berechnete 10 A bei 230 V ablesen",
+  ],
+  yo: [
+    "Wo bí a ṣe ń so ẹrù mọ́ circuit",
+    "Ṣẹ̀dá circuit Workshop lórí main board",
+    "So heater 2.3 kW tí a kò tíì yàn mọ́ circuit Workshop",
+    "Ka phase àti current 10 A tí a ṣírò ní 230 V",
+  ],
+  pcm: [
+    "Watch how to assign load to circuit",
+    "Create Workshop circuit for di main board",
+    "For Unassigned, put di 2.3 kW heater for Workshop",
+    "Read di circuit phase and di calculated 10 A for 230 V",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  boards: { asset: "boards-circuits", steps: boards },
   loads: { asset: "load-schedule", steps: loads },
   report: { asset: "engineering-report", steps: report },
   backup: { asset: "workspace-backup", steps: backup },

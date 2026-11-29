@@ -6,7 +6,11 @@ PR #295 added a locally hosted walkthrough and an exercise linking the model to 
 
 ## Load Schedule walkthrough
 
-The schedule opens with its working controls and table. The exercise below it uses actual app captures and a 2.3 kW heater to compare 18.4 kWh at full duty with 9.2 kWh at half duty. Both calculations show 10 A while the load is on. Publication is pending.
+The schedule opens with its working controls and table. The exercise below it uses actual app captures and a 2.3 kW heater to compare 18.4 kWh at full duty with 9.2 kWh at half duty. Both calculations show 10 A while the load is on. PR #296 published revision `4a4b4b8` in run 46247548089. Chrome confirmed live playback at 390 px.
+
+## Boards & Circuits walkthrough
+
+Board and circuit controls come first. The walkthrough below the workspace shows how to add a circuit, assign the heater and read the computed 10 A on L1. The recording uses actual browser captures. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

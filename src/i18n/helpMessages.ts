@@ -1067,6 +1067,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
     "Pín àwọn ẹrù sí pánẹ́lì ìpín iná àti àyíká iná wọn gidi.",
     "Group loads under their actual distribution boards and circuits.",
   ],
+  "Play the walkthrough below Boards & Circuits to create a circuit, assign a heater from Unassigned and check the resulting circuit current.":
+    [
+      "Sehen Sie das Video unter Verteiler und Stromkreise an. Legen Sie einen Stromkreis an, weisen Sie eine Heizung zu und prüfen Sie den berechneten Strom.",
+      "Wo fídíò lábẹ́ Boards & Circuits láti ṣẹ̀dá circuit, so heater tí a kò tíì yàn mọ́ ọn, kí o sì ka current circuit.",
+      "Play di video under Boards & Circuits. Create circuit, assign heater from Unassigned and check di circuit current.",
+    ],
   "Create a board, add its circuits and assign the appropriate loads. Use site, building and zone groups to organize the project without inventing electrical connections.":
     [
       "Erstellen Sie einen Verteiler, ergänzen Sie Stromkreise und ordnen Sie passende Lasten zu. Standort-, Gebäude- und Zonengruppen strukturieren das Projekt, ohne elektrische Verbindungen zu erfinden.",
