@@ -24,6 +24,7 @@ import {
   victronAgmSuperCycle,
   apcSmvUps,
   apcSrvTowerUps,
+  tesysGv2meBreakers,
   victronVeDirect230,
   victronVeDirect120,
   evlinkHomeStations,
@@ -925,6 +926,25 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("TeSys GV2ME references preserve the thermal adjustment and terminal pairs", () => {
+  expect(tesysGv2meBreakers).toHaveLength(14);
+  const model = tesysGv2meBreakers.find(
+    ({ orderCode }) => orderCode === "GV2ME14",
+  );
+  expect(model?.ratings).toEqual({ thermalMinA: 6, thermalMaxA: 10, poles: 3 });
+  expect(
+    model?.terminals.map(({ group, connector }) => [group, connector]),
+  ).toEqual([
+    ["pole-1", "1/L1 screw clamp"],
+    ["pole-1", "2/T1 screw clamp"],
+    ["pole-2", "3/L2 screw clamp"],
+    ["pole-2", "4/T2 screw clamp"],
+    ["pole-3", "5/L3 screw clamp"],
+    ["pole-3", "6/T3 screw clamp"],
+  ]);
+  expect(model?.modelMapping).toBeNull();
 });
 
 test("APC SRV towers preserve their rated power and AC connector layouts", () => {

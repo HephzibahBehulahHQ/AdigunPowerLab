@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Find TeSys GV2ME14 and compare its thermal setting range with the three line and load terminal pairs.":
+    [
+      "Suchen Sie TeSys GV2ME14 und vergleichen Sie den thermischen Einstellbereich mit den drei Paaren aus Netz- und Lastanschlüssen.",
+      "Wa TeSys GV2ME14 kí o sì fi ìwọ̀n ìṣètò ooru rẹ̀ wé àwọn tọkọtaya mẹ́ta ti ojú ìsopọ̀ ìwọlé àti ẹrù.",
+      "Find TeSys GV2ME14 and check di thermal setting range and di three pairs of line and load terminals.",
+    ],
   "Compare the AC inlet and outlets on APC SRV1KI and SRV3KI in the equipment catalogue.":
     [
       "Vergleichen Sie den AC-Eingang und die AC-Ausgänge von APC SRV1KI und SRV3KI im Gerätekatalog.",

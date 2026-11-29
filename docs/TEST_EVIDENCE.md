@@ -902,3 +902,5 @@ TypeScript, 24 catalogue tests and Chromium 24 V DC to 120 V AC lookup passed.
 Phoenix Contact PT feed-through candidate: TypeScript, 68 component-bank and Help tests, and export parity for 1,793 records passed. The wiring regression accepts matching phases and rejects conflicts across the two clamps.
 
 APC SRV tower candidate: TypeScript, 69 focused catalogue and Help tests, and export parity for 1,798 records passed. The regression verifies five VA/W pairs, inlet types, output counts, and the SRV3KI C19 outlet.
+
+TeSys GV2ME candidate: TypeScript, 70 focused catalogue and Help tests, and export parity for 1,812 records passed. The regression checks the family count and the GV2ME14 thermal range and three line/load pairs.
