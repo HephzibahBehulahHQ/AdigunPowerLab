@@ -46,6 +46,7 @@ import {
   eatonPvA10Fuses,
   eatonPvA10F85LFuses,
   eatonPvA22F65LFuses,
+  eatonPvXlFuses,
   pvModules,
 } from "../src/data/componentBank";
 import { createProject, validateProjectImport } from "../src/domain/project";
@@ -930,6 +931,35 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("Eaton XL exports preserve the blade and bolted article distinction", () => {
+  expect(eatonPvXlFuses).toHaveLength(18);
+  const variants = eatonPvXlFuses.filter(({ orderCode }) =>
+    orderCode.startsWith("PV-160A-"),
+  );
+  expect(
+    variants.map(({ orderCode, terminals, conditions }) => [
+      orderCode,
+      terminals.map(({ connector }) => connector),
+      conditions.indicatorPosition,
+    ]),
+  ).toEqual([
+    ["PV-160A-1XL-15", ["blade terminal", "blade terminal"], "top"],
+    ["PV-160A-1XL-B-15", ["bolted terminal", "bolted terminal"], "side"],
+  ]);
+  expect(variants[0].ratings).toMatchObject({
+    voltageV: 1500,
+    breakingCapacityKA: 30,
+    totalI2tA2s: 20160,
+  });
+  const batch = JSON.parse(
+    readFileSync(
+      new URL("../docs/component-bank-eaton-pv-xl.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  expect(batch.entries).toEqual(eatonPvXlFuses);
 });
 
 test("Eaton PV-A22F65L exports the published 70 percent power-loss value", () => {
