@@ -388,6 +388,11 @@ const words: Record<string, [string, string, string]> = {
     "Àpẹẹrẹ ìṣírò",
     "Analytical profile",
   ],
+  "Edit session": [
+    "Ladevorgang bearbeiten",
+    "Ṣàtúnṣe àkókò charging",
+    "Edit charging session",
+  ],
   "Add session": [
     "Ladevorgang hinzufügen",
     "Fi ìgbà gbígba kún",

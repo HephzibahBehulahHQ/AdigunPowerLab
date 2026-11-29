@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the planner to compare the overnight reference session with a one-hour charging window.":
+    [
+      "Das Video unter dem Planer vergleicht den Referenz-Ladevorgang über Nacht mit einem einstündigen Ladefenster.",
+      "Wo fídíò lábẹ́ planner láti fi àpẹẹrẹ charge òru wé àkókò charge wákàtí kan.",
+      "Play di video under di planner to compare di overnight example with one hour for charging.",
+    ],
   "Play the walkthrough below the simulator to run the solar and storage reference case, check the energy balance and export the dispatch series.":
     [
       "Das Video unter der Simulation zeigt den Referenzfall mit PV und Speicher, die Energiebilanz und den Zeitreihenexport.",

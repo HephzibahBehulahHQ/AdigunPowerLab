@@ -357,7 +357,7 @@ On Overview, **Explore the workspace** groups illustrated links by menu section.
 
 In **Renewables & Storage**, play the walkthrough below the simulator. Open **Solar · storage and backup**, run the simulation, check the 16.64 kWh PV generation and zero displayed energy balance error, then export the dispatch series.
 
-In **EV & Flexible Loads**, watch a fleet charging demonstration. In the planner, move departure earlier with the same charger limit and compare unmet energy.
+In **EV & Flexible Loads**, play the walkthrough below the planner. Open **EV · deadline-aware charging**, then move departure from 07:00 the next morning to 19:00 the same evening. Compare delivered and unmet energy while keeping the charger limit and target fixed.
 
 In **Power Quality**, play the walkthrough below the worksheets. In **Power-factor correction**, keep the worked example at 10 kW and compare compensation and line current at displacement power factor targets of 0.95 and 0.98.
 

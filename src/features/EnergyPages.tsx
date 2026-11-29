@@ -1081,7 +1081,14 @@ export function EVPlanner({
         </section>
       ))}
       {editing && (
-        <Modal title={t("Add session")} onClose={() => setEditing(null)}>
+        <Modal
+          title={t(
+            project.evSessions.some((session) => session.id === editing.id)
+              ? "Edit session"
+              : "Add session",
+          )}
+          onClose={() => setEditing(null)}
+        >
           <form
             onSubmit={(e) => {
               e.preventDefault();
