@@ -243,7 +243,35 @@ const cables = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const motors = {
+  en: [
+    "Watch two motor start sequences",
+    "Load the worked example in Motor start sequence",
+    "Calculate with One start at a time, then calculate with Start together",
+    "Compare maximum line current and the total start period",
+  ],
+  de: [
+    "Zwei Motorstartfolgen ansehen",
+    "Im Rechner für Motorstartfolgen das Beispiel laden",
+    "Den nacheinander und den gleichzeitig ausgeführten Start berechnen",
+    "Maximalen Leiterstrom und die gesamte Startdauer vergleichen",
+  ],
+  yo: [
+    "Wo ọ̀nà méjì láti bẹ̀rẹ̀ mọ́tò",
+    "Mú àpẹẹrẹ wọlé nínú Motor start sequence",
+    "Ṣírò One start at a time, lẹ́yìn náà ṣírò Start together",
+    "Wé current tó ga jù lọ àti gbogbo àkókò ìbẹ̀rẹ̀",
+  ],
+  pcm: [
+    "Watch two ways to start motors",
+    "Load di worked example for Motor start sequence",
+    "Calculate One start at a time, then calculate Start together",
+    "Compare highest line current and total start time",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  motors: { asset: "motors-supply", steps: motors },
   cables: { asset: "cables-protection", steps: cables },
   simulation: { asset: "schedules-simulation", steps: simulation },
   diagram: { asset: "single-line-studio", steps: diagram },
