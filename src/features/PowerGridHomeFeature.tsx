@@ -202,7 +202,7 @@ export function PowerGridHomeFeature({
           aria-labelledby="pg-home-walkthrough-title"
           controls
           playsInline
-          preload="metadata"
+          preload="none"
           poster={photos[0].image}
           src="./assets/powergrid/source-to-socket.webm"
         />
