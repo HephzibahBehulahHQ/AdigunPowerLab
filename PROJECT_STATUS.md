@@ -34,7 +34,11 @@ Power-factor correction opens first. The local walkthrough compares compensation
 
 ## Engineering Toolbox walkthrough
 
-The searchable worksheets come first. A local recording shows how to find T03 and compare calculated current for two displacement power factors. Publication is pending.
+The searchable worksheets come first. The local recording shows how to find T03 and compare calculated current for two displacement power factors. PR #303 published revision `fa2fc3e`. Main validation run 46262858384 passed, and Chrome confirmed live playback at 390 px. The signed-out Account prompt gated live interaction with the search form.
+
+## Renewables & Storage walkthrough
+
+The simulator comes first. The local video uses the Solar storage and backup reference case to illustrate PV production, energy balance and dispatch CSV export. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

@@ -355,7 +355,7 @@ In **Community supply design**, load the worked 30 kW backup case and pin it. Te
 
 On Overview, **Explore the workspace** groups illustrated links by menu section. In **Cables & Protection**, play the local walkthrough below the worksheets and feeder assessment. Load the DC complete-loop example, then raise return resistance from 0.4 to 0.8 Ω at the same 10 A. Compare the change from 8 to 12 V of drop and from 80 to 120 W of conductor loss. In **Motors & Supply**, play the local walkthrough and load the **Motor start sequence** example. Calculate with **One start at a time**, then switch to **Start together** and compare maximum line current and total start time.
 
-In **Renewables & Storage**, watch the solar and battery microgrid footage, then compare two battery capacities using the same solar and load profiles.
+In **Renewables & Storage**, play the walkthrough below the simulator. Open **Solar · storage and backup**, run the simulation, check the 16.64 kWh PV generation and zero displayed energy balance error, then export the dispatch series.
 
 In **EV & Flexible Loads**, watch a fleet charging demonstration. In the planner, move departure earlier with the same charger limit and compare unmet energy.
 

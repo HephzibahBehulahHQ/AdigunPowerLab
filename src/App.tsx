@@ -1933,11 +1933,6 @@ export default function App({
                   )}
                   {route === "renewables" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
                       <div id="engineering-calculator" tabIndex={-1}>
                         <Renewables
                           key={project.id}
@@ -1960,6 +1955,10 @@ export default function App({
                           }
                         />
                       </div>
+                      <WorkspaceRecording
+                        locale={locale}
+                        recording="renewables"
+                      />
                     </>
                   )}
                   {route === "ev" && (

@@ -1026,11 +1026,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to the equipment library",
     },
     {
-      route: "renewables",
-      title: "Store solar energy for later",
-      clip: "937640",
-    },
-    {
       route: "ev",
       title: "Fit charging into the parking window",
       clip: "373814",
@@ -1062,6 +1057,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "renewables", title: "Watch a solar and storage dispatch study" },
     { route: "tools", title: "Watch how power factor changes current" },
     { route: "quality", title: "Watch a power-factor correction comparison" },
     { route: "motors", title: "Watch two motor start sequences" },
