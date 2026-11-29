@@ -18,6 +18,7 @@ import {
   linergyEarthBars,
   linergyNeutralBars,
   phoenixPtPeTerminals,
+  phoenixPtFeedThroughTerminals,
   abl6Transformers,
   abt7pduTransformers,
   victronAgmSuperCycle,
@@ -921,6 +922,57 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
     },
   ];
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
+    "conflicting phases",
+  );
+});
+
+test("Phoenix PT feed-through clamps share one phase per unit", () => {
+  expect(
+    phoenixPtFeedThroughTerminals.map(({ orderCode, ratings }) => [
+      orderCode,
+      ratings.ratedCurrentA,
+      ratings.voltageV,
+    ]),
+  ).toEqual([
+    ["3208100", 17.5, 500],
+    ["3209510", 24, 800],
+    ["3209523", 24, 800],
+    ["3209513", 24, 800],
+    ["3211757", 32, 800],
+  ]);
+  const model = phoenixPtFeedThroughTerminals[1];
+  const instance = {
+    id: "pt",
+    name: "Terminal blocks",
+    catalogueId: model.id,
+    manufacturer: model.manufacturer,
+    model: model.model,
+    quantity: 3,
+    sourceUrl: model.source.url,
+    sourceRevision: model.source.revision,
+  };
+  const endpoint = (unit: number, terminalId: string) => ({
+    instanceId: instance.id,
+    unit,
+    terminalId,
+  });
+  const wires = [
+    {
+      id: "first",
+      from: endpoint(1, "clamp-1"),
+      to: endpoint(2, "clamp-1"),
+      phase: "L1",
+    },
+    {
+      id: "second",
+      from: endpoint(1, "clamp-2"),
+      to: endpoint(3, "clamp-1"),
+      phase: "L1",
+    },
+  ];
+  expect(equipmentConnectionErrors(wires, [instance])).toEqual([]);
+  wires[1].phase = "L2";
+  expect(equipmentConnectionErrors(wires, [instance])[0]).toContain(
     "conflicting phases",
   );
 });

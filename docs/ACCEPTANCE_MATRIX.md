@@ -456,6 +456,8 @@ Linergy LGY412548, LGY412560 and LGY416048 preserve four groups of 12, 15 and 12
 
 Linergy LGYN1007, LGYN12512 and LGYN12515 preserve 7, 12 and 15 screw connections on a single neutral node per strip in CSV and JSON. Project validation accepts links to other AC neutral terminals and rejects phase-to-neutral links. Calculation mapping remains pending.
 
+Five Phoenix Contact PT feed-through articles preserve two individually selectable clamps on one node per unit. The phase regression checks matching and conflicting phase assignments. Calculation mapping remains pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.

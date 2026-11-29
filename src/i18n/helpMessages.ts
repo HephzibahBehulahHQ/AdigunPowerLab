@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Add a Phoenix Contact PT 2,5 feed-through block and wire both clamps on the same phase.":
+    [
+      "Fügen Sie eine Phoenix Contact PT 2,5 Durchgangsklemme hinzu und verdrahten Sie beide Klemmstellen auf derselben Phase.",
+      "Fi Phoenix Contact PT 2,5 kún un kí o sì so àwọn ibi ìdìmọ́ méjèèjì mọ́ fésì kan náà.",
+      "Add Phoenix Contact PT 2,5 feed-through block and wire both clamps for di same phase.",
+    ],
   "Export Linergy LGYN12515 as JSON and find all 15 screw connections in its single neutral group.":
     [
       "Exportieren Sie Linergy LGYN12515 als JSON und suchen Sie alle 15 Schraubanschlüsse in der gemeinsamen Neutralleitergruppe.",
