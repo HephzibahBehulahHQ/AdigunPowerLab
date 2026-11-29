@@ -1768,12 +1768,6 @@ export default function App({
                   )}
                   {route === "boards" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
-                      <ProjectOrganization project={project} change={change} />
                       <div id="engineering-calculator" tabIndex={-1}>
                         <Boards
                           project={project}
@@ -1783,6 +1777,8 @@ export default function App({
                           onSelect={setSelected}
                         />
                       </div>
+                      <ProjectOrganization project={project} change={change} />
+                      <WorkspaceRecording locale={locale} recording="boards" />
                     </>
                   )}
                   {route === "diagram" && (
