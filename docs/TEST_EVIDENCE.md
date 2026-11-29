@@ -916,3 +916,5 @@ Eaton PV-A10 candidate: TypeScript, 72 focused catalogue and Help tests, and exp
 Eaton PV-A10F85L candidate: TypeScript, 73 focused catalogue and Help tests, and export parity for 1,878 records passed.
 
 Eaton PV-A22F65L candidate: TypeScript, 74 focused catalogue and Help tests, and export parity for 1,883 records passed.
+
+Eaton 01XL and 1XL candidate: TypeScript, 75 focused catalogue and Help tests, and export parity for 1,901 records passed.

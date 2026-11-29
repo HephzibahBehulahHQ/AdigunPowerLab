@@ -531,6 +531,7 @@ VE.Direct 120 V records show their own temperature-conditioned power ratings and
 - In **Protection devices**, compare **PV-10A10F**, **PV-10A10-T**, and **PV-10A10F-CT**. All three show 10 A and 1,000 V DC. Use the terminal list to identify the ferrule, bolt-fixing, and crimp variants.
 - Export **PV-30A10F85L** as JSON and find the 30 kA breaking capacity, 1 ms test time constant, and CHPV15H85 fuse holder reference.
 - Export **PV-50A22F65L** as JSON and compare 3.8 W at 70% of rated current with 9.3 W at rated current. The record also lists the CHPV22-65 holder reference.
+- Compare **PV-160A-1XL-15** and **PV-160A-1XL-B-15**. Identify the blade or bolted terminals, then export each record to locate its indicator position.
 - Select **Generators** in the manufacturer catalogue to compare STAMFORD alternator continuous kVA by published temperature class. The source panel links the winding reference.
 - Select **Enclosures and installation hardware** to compare Schneider S3HD wall enclosures by external dimensions, ingress protection and impact protection.
 - Select **Lighting equipment** to inspect the Philips DN145B wattage, luminous flux, colour temperature and documented driver terminals.

@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Compare the terminals and indicator positions on Eaton PV-160A-1XL-15 and PV-160A-1XL-B-15.":
+    [
+      "Vergleichen Sie die Anschlüsse und Anzeigepositionen von Eaton PV-160A-1XL-15 und PV-160A-1XL-B-15.",
+      "Fi àwọn ojú ìsopọ̀ àti ipò àmì Eaton PV-160A-1XL-15 àti PV-160A-1XL-B-15 wé ara wọn.",
+      "Compare di terminals and indicator positions for Eaton PV-160A-1XL-15 and PV-160A-1XL-B-15.",
+    ],
   "Export Eaton PV-50A22F65L and compare its losses at 70% and 100% of rated current.":
     [
       "Exportieren Sie Eaton PV-50A22F65L und vergleichen Sie die Verlustleistung bei 70 % und 100 % des Bemessungsstroms.",

@@ -445,6 +445,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Compare the ferrule, bolt-fixing and crimp terminals on Eaton PV-A10 fuses with the same current rating.",
       "Export Eaton PV-30A10F85L and find the breaking capacity and its test time constant.",
       "Export Eaton PV-50A22F65L and compare its losses at 70% and 100% of rated current.",
+      "Compare the terminals and indicator positions on Eaton PV-160A-1XL-15 and PV-160A-1XL-B-15.",
       "For Phoenix Contact PT-PE blocks, the terminal list shows the wire clamps and the DIN-rail foot in one protective-earth group.",
       "Filter manufacturer equipment by category and use Previous records or Next records to browse large result sets.",
       "Search for an iC60N order code to inspect the breaker ratings and terminal groups. Breaker records are available for inventories and diagrams.",
