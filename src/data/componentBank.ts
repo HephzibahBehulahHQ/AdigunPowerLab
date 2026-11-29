@@ -1048,6 +1048,51 @@ export const linergyEarthBars = (
   readiness: "inventory-and-diagram-only",
 }));
 
+export const phoenixPtFeedThroughTerminals = (
+  [
+    ["PT 1,5/S", "3208100", "pt-15s", 1.5, 17.5, 500, "gray"],
+    ["PT 2,5", "3209510", "pt-25", 2.5, 24, 800, "gray"],
+    ["PT 2,5 BU", "3209523", "pt-25-bu", 2.5, 24, 800, "blue"],
+    ["PT 2,5 GN", "3209513", "pt-25-gn", 2.5, 24, 800, "green"],
+    ["PT 4", "3211757", "pt-4", 4, 32, 800, "gray"],
+  ] as const
+).map(
+  ([
+    model,
+    orderCode,
+    slug,
+    crossSectionMm2,
+    ratedCurrentA,
+    voltageV,
+    color,
+  ]) => ({
+    id: `phoenix-contact:${orderCode}`,
+    manufacturer: "Phoenix Contact",
+    model,
+    orderCode,
+    category: "busbars-and-distribution-systems" as const,
+    function: "feed-through-terminal-block" as const,
+    connection: "ac" as const,
+    terminals: [1, 2].map((position) => ({
+      id: `clamp-${position}`,
+      group: "pole-1",
+      interface: "ac-line",
+      connector: "push-in clamp",
+    })),
+    ratings: { crossSectionMm2, ratedCurrentA, voltageV },
+    conditions: { connectionStandard: "IEC 60947-7-1", color },
+    modelMapping: null,
+    source: {
+      url: `https://www.phoenixcontact.com/en-us/products/feed-through-terminal-block-${slug}-${orderCode}`,
+      revision: "Phoenix Contact online article data",
+      page: 1,
+      pageLabel: "Technical data",
+    },
+    missingFields: ["verified-distribution-model-mapping"],
+    readiness: "inventory-and-diagram-only",
+  }),
+);
+
 export const phoenixPtPeTerminals = (
   [
     [
@@ -3284,6 +3329,7 @@ export const componentBank = [
   ...linergyNeutralBars,
   ...linergyEarthBars,
   ...phoenixPtPeTerminals,
+  ...phoenixPtFeedThroughTerminals,
   ...abl6Transformers,
   ...abt7pduTransformers,
   ...victronAgmSuperCycle,

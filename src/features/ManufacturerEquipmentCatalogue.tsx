@@ -380,6 +380,21 @@ export function ManufacturerEquipmentCatalogue({
                 <dd>{format.format(record.ratings.icwKA)} kA · 1 s</dd>
               </div>
             </dl>
+          ) : record.function === "feed-through-terminal-block" ? (
+            <dl className="pg-metrics">
+              <div>
+                <dt>Iₙ</dt>
+                <dd>{format.format(record.ratings.ratedCurrentA)} A</dd>
+              </div>
+              <div>
+                <dt>Uₙ</dt>
+                <dd>{format.format(record.ratings.voltageV)} V</dd>
+              </div>
+              <div>
+                <dt>S</dt>
+                <dd>{format.format(record.ratings.crossSectionMm2)} mm²</dd>
+              </div>
+            </dl>
           ) : record.function === "neutral-terminal-strip" ? (
             <dl className="pg-metrics">
               <div>

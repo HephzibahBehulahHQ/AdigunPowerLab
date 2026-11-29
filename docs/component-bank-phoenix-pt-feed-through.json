@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "phoenix-contact:3208100",
+      "manufacturer": "Phoenix Contact",
+      "model": "PT 1,5/S",
+      "orderCode": "3208100",
+      "category": "busbars-and-distribution-systems",
+      "function": "feed-through-terminal-block",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "clamp-1",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        },
+        {
+          "id": "clamp-2",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        }
+      ],
+      "ratings": {
+        "crossSectionMm2": 1.5,
+        "ratedCurrentA": 17.5,
+        "voltageV": 500
+      },
+      "conditions": {
+        "connectionStandard": "IEC 60947-7-1",
+        "color": "gray"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/feed-through-terminal-block-pt-15s-3208100",
+        "revision": "Phoenix Contact online article data",
+        "page": 1,
+        "pageLabel": "Technical data"
+      },
+      "missingFields": [
+        "verified-distribution-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "phoenix-contact:3209510",
+      "manufacturer": "Phoenix Contact",
+      "model": "PT 2,5",
+      "orderCode": "3209510",
+      "category": "busbars-and-distribution-systems",
+      "function": "feed-through-terminal-block",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "clamp-1",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        },
+        {
+          "id": "clamp-2",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        }
+      ],
+      "ratings": {
+        "crossSectionMm2": 2.5,
+        "ratedCurrentA": 24,
+        "voltageV": 800
+      },
+      "conditions": {
+        "connectionStandard": "IEC 60947-7-1",
+        "color": "gray"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/feed-through-terminal-block-pt-25-3209510",
+        "revision": "Phoenix Contact online article data",
+        "page": 1,
+        "pageLabel": "Technical data"
+      },
+      "missingFields": [
+        "verified-distribution-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "phoenix-contact:3209523",
+      "manufacturer": "Phoenix Contact",
+      "model": "PT 2,5 BU",
+      "orderCode": "3209523",
+      "category": "busbars-and-distribution-systems",
+      "function": "feed-through-terminal-block",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "clamp-1",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        },
+        {
+          "id": "clamp-2",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        }
+      ],
+      "ratings": {
+        "crossSectionMm2": 2.5,
+        "ratedCurrentA": 24,
+        "voltageV": 800
+      },
+      "conditions": {
+        "connectionStandard": "IEC 60947-7-1",
+        "color": "blue"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/feed-through-terminal-block-pt-25-bu-3209523",
+        "revision": "Phoenix Contact online article data",
+        "page": 1,
+        "pageLabel": "Technical data"
+      },
+      "missingFields": [
+        "verified-distribution-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "phoenix-contact:3209513",
+      "manufacturer": "Phoenix Contact",
+      "model": "PT 2,5 GN",
+      "orderCode": "3209513",
+      "category": "busbars-and-distribution-systems",
+      "function": "feed-through-terminal-block",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "clamp-1",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        },
+        {
+          "id": "clamp-2",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        }
+      ],
+      "ratings": {
+        "crossSectionMm2": 2.5,
+        "ratedCurrentA": 24,
+        "voltageV": 800
+      },
+      "conditions": {
+        "connectionStandard": "IEC 60947-7-1",
+        "color": "green"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/feed-through-terminal-block-pt-25-gn-3209513",
+        "revision": "Phoenix Contact online article data",
+        "page": 1,
+        "pageLabel": "Technical data"
+      },
+      "missingFields": [
+        "verified-distribution-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "phoenix-contact:3211757",
+      "manufacturer": "Phoenix Contact",
+      "model": "PT 4",
+      "orderCode": "3211757",
+      "category": "busbars-and-distribution-systems",
+      "function": "feed-through-terminal-block",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "clamp-1",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        },
+        {
+          "id": "clamp-2",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "push-in clamp"
+        }
+      ],
+      "ratings": {
+        "crossSectionMm2": 4,
+        "ratedCurrentA": 32,
+        "voltageV": 800
+      },
+      "conditions": {
+        "connectionStandard": "IEC 60947-7-1",
+        "color": "gray"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/feed-through-terminal-block-pt-4-3211757",
+        "revision": "Phoenix Contact online article data",
+        "page": 1,
+        "pageLabel": "Technical data"
+      },
+      "missingFields": [
+        "verified-distribution-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}

@@ -76,7 +76,8 @@ export function equipmentConnectionErrors(
       pole: JSON.stringify([
         instanceId,
         unit,
-        model?.function === "single-pole-distribution-block"
+        model?.function === "single-pole-distribution-block" ||
+        model?.function === "feed-through-terminal-block"
           ? terminal.group
           : terminal.id.replace(/-(top|bottom)$/, ""),
       ]),

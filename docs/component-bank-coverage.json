@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "distinctRecords": 1788,
+  "distinctRecords": 1793,
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 1774
+    "inventory-and-diagram-only": 1779
   },
   "categories": [
     {
@@ -70,8 +70,8 @@
     {
       "category": "busbars-and-distribution-systems",
       "target": 400,
-      "records": 10,
-      "remaining": 390
+      "records": 15,
+      "remaining": 385
     },
     {
       "category": "motors-and-motor-driven-equipment",
