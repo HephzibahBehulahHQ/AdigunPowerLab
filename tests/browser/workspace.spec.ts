@@ -1139,7 +1139,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   }
 });
 
-test("Overview pairs credited facility photos and documentary video with working calculations", async ({
+test("Overview pairs credited facility photos and playable video with working calculations", async ({
   page,
 }) => {
   await ready(page);
@@ -1157,6 +1157,20 @@ test("Overview pairs credited facility photos and documentary video with working
       .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
   }
+  const walkthrough = feature.locator("video");
+  await expect(walkthrough).toHaveAccessibleName(
+    "Source-to-socket walkthrough",
+  );
+  await walkthrough.evaluate((video: HTMLVideoElement) => {
+    video.muted = true;
+    return video.play();
+  });
+  await expect
+    .poll(() =>
+      walkthrough.evaluate((video: HTMLVideoElement) => video.currentTime),
+    )
+    .toBeGreaterThan(0);
+  await walkthrough.evaluate((video: HTMLVideoElement) => video.pause());
   await expect(
     feature.getByRole("link", { name: "Watch on DVIDS" }),
   ).toHaveAttribute(

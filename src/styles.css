@@ -4805,6 +4805,16 @@ details p {
 .pg-home-feature > h4 {
   margin: 0.25rem 0 0;
 }
+.pg-home-walkthrough video {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: #0d1828;
+}
+
 .pg-home-photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

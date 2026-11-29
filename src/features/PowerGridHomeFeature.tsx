@@ -5,6 +5,8 @@ type Copy = {
   transmission: string;
   feeder: string;
   photos: string;
+  walkthrough: string;
+  exercise: string;
   video: string;
   play: string;
   producer: string;
@@ -18,6 +20,9 @@ const copy: Record<Locale, Copy> = {
     transmission: "Open POWERGRID LAB",
     feeder: "Feeder voltage drop",
     photos: "Inside real power facilities",
+    walkthrough: "Source-to-socket walkthrough",
+    exercise:
+      "In POWERGRID LAB, compare 132 kV and 330 kV at 100 MW. Read the line current and power loss at each voltage.",
     video: "Powerhouse and river context",
     play: "Watch on DVIDS",
     producer: "U.S. Army Corps of Engineers · DVIDS",
@@ -30,6 +35,9 @@ const copy: Record<Locale, Copy> = {
     transmission: "POWERGRID LAB öffnen",
     feeder: "Spannungsfall im Abzweig",
     photos: "Einblick in reale Energieanlagen",
+    walkthrough: "Vom Kraftwerk bis zur Steckdose im Video",
+    exercise:
+      "Vergleichen Sie im POWERGRID LAB 132 kV und 330 kV bei 100 MW. Lesen Sie Leitungsstrom und Verlustleistung für beide Spannungen ab.",
     video: "Kraftwerk und Fluss",
     play: "Auf DVIDS ansehen",
     producer: "U.S. Army Corps of Engineers · DVIDS",
@@ -42,6 +50,9 @@ const copy: Record<Locale, Copy> = {
     transmission: "Ṣí POWERGRID LAB",
     feeder: "Voltage drop feeder",
     photos: "Wo inú àwọn ibùdó agbára gidi",
+    walkthrough: "Fídíò láti ibùdó agbára dé ilé",
+    exercise:
+      "Nínú POWERGRID LAB, fi 132 kV wé 330 kV ní 100 MW. Ka current àti power loss fún voltage méjèèjì.",
     video: "Àwòrán powerhouse àti odò",
     play: "Wo fídíò lórí DVIDS",
     producer: "U.S. Army Corps of Engineers · DVIDS",
@@ -54,6 +65,9 @@ const copy: Record<Locale, Copy> = {
     transmission: "Open POWERGRID LAB",
     feeder: "Feeder voltage drop",
     photos: "Inside real power facilities",
+    walkthrough: "Video from power station reach socket",
+    exercise:
+      "For POWERGRID LAB, compare 132 kV and 330 kV at 100 MW. Read line current and power loss for each voltage.",
     video: "Powerhouse and river context",
     play: "Watch for DVIDS",
     producer: "U.S. Army Corps of Engineers · DVIDS",
@@ -181,6 +195,19 @@ export function PowerGridHomeFeature({
           </article>
         ))}
       </div>
+
+      <article className="pg-home-walkthrough">
+        <h4 id="pg-home-walkthrough-title">{text.walkthrough}</h4>
+        <video
+          aria-labelledby="pg-home-walkthrough-title"
+          controls
+          playsInline
+          preload="none"
+          poster={photos[0].image}
+          src="./assets/powergrid/source-to-socket.webm"
+        />
+        <p>{text.exercise}</p>
+      </article>
 
       <article>
         <div>

@@ -1,5 +1,9 @@
 # AdigunPowerLab — current status
 
+## Overview source-to-socket walkthrough
+
+PR #295 adds a locally hosted walkthrough and an exercise linking the model to the credited equipment photos. The candidate passed both GitHub browser suites. The offline smoke initially caught an abandoned media preload during navigation. The player now waits for Play. Local production smoke passed at both the root and GitHub Pages base path with zero network failures. Final validation and publication are pending.
+
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 
 The Component Bank shortcut is listed under Workspace. It opens the existing equipment page with the manufacturer catalogue and reusable project templates.
