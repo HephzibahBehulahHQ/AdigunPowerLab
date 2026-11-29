@@ -357,6 +357,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Check whether charging or flexible work can finish within its allowed window.",
     steps: [
+      "Play the walkthrough below the planner to compare the overnight reference session with a one-hour charging window.",
       "Enter charging arrival and departure, required energy or SOC, charger/vehicle limits and one/three-phase constraints.",
       "Run the planner and inspect delivered energy, unmet energy and deadline feasibility. Review any generation-following or price priority, then preview before applying dated load schedules.",
     ],

@@ -38,7 +38,11 @@ The searchable worksheets come first. The local recording shows how to find T03 
 
 ## Renewables & Storage walkthrough
 
-The simulator comes first. The local video uses the Solar storage and backup reference case to illustrate PV production, energy balance and dispatch CSV export. Publication is pending.
+The simulator comes first. The local video uses the Solar storage and backup reference case to illustrate PV production, energy balance and dispatch CSV export. PR #304 published revision `031cce7`. Main validation run 46264909915 passed, and Chrome confirmed live playback at 390 px.
+
+## EV & Flexible Loads walkthrough
+
+The planner comes first. The local video uses the EV reference project to compare overnight charging with a one-hour window. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

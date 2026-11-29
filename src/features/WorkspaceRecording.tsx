@@ -351,7 +351,35 @@ const renewables = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const ev = {
+  en: [
+    "Watch how departure time affects charging",
+    "Open the EV · deadline-aware charging reference case",
+    "Change the planned departure from 07:00 the next day to 19:00 the same day",
+    "Compare delivered and unmet energy at the same charging limits",
+  ],
+  de: [
+    "Einfluss der Abfahrtszeit auf das Laden ansehen",
+    "Den Referenzfall für zeitgebundenes Laden öffnen",
+    "Die Abfahrt von 07:00 Uhr am Folgetag auf 19:00 Uhr am selben Tag vorziehen",
+    "Gelieferte und fehlende Energie bei gleichen Leistungsgrenzen vergleichen",
+  ],
+  yo: [
+    "Wo bí àkókò ìlọ ṣe ní ipa lórí charging",
+    "Ṣí àpẹẹrẹ EV · deadline-aware charging",
+    "Yí àkókò ìlọ láti 07:00 ọjọ́ kejì sí 19:00 ọjọ́ kan náà",
+    "Wé energy tí ó dé àti èyí tí kò pé ní charging limit kan náà",
+  ],
+  pcm: [
+    "Watch how departure time affect charging",
+    "Open di EV · deadline-aware charging example",
+    "Change departure from 07:00 next day to 19:00 di same day",
+    "Compare energy wey enter and energy wey remain with di same charging limits",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  ev: { asset: "ev-flexible-loads", steps: ev },
   renewables: { asset: "renewables-storage", steps: renewables },
   tools: { asset: "engineering-toolbox", steps: tools },
   quality: { asset: "power-quality", steps: quality },
