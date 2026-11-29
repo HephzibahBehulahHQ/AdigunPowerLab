@@ -1032,12 +1032,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to the equipment library",
     },
     {
-      route: "loads",
-      title: "Build a load list for backup power",
-      clip: "939154",
-      action: "Go to the load list",
-    },
-    {
       route: "boards",
       title: "Compare circuit demand and protection",
       clip: "1007562",
@@ -1114,6 +1108,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "loads", title: "Watch how energy duty changes a load schedule" },
     { route: "reports", title: "Watch the report workflow" },
     { route: "settings", title: "Watch the workspace backup workflow" },
     { route: "history", title: "Watch how to compare revisions" },

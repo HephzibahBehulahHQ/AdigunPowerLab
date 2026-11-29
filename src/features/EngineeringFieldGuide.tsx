@@ -169,40 +169,6 @@ const cases = {
       pcm: "Open di equipment library",
     },
   },
-  loads: {
-    clip: "939154",
-    slug: "usace-completes-installation-two-emergency-generators-hendersonville-nc",
-    image: "distribution-consumers.png",
-    credit: "Charles Delano · USACE, Wilmington District",
-    copy: {
-      en: [
-        "Build a load list for backup power",
-        "Watch backup generators arrive at a treatment plant",
-        "In a reference project, double the quantity of one load. Compare installed power and daily energy before and after.",
-      ],
-      de: [
-        "Lastliste für die Ersatzstromversorgung erstellen",
-        "Ersatzgeneratoren an einer Kläranlage ansehen",
-        "Verdoppeln Sie in einem Referenzprojekt die Stückzahl eines Verbrauchers. Vergleichen Sie installierte Leistung und Tagesenergie.",
-      ],
-      yo: [
-        "Ṣe àkójọ ẹrù fún agbára àfẹ́yinti",
-        "Wo bí wọ́n ṣe mú generator dé ilé ìtọ́jú omi",
-        "Nínú iṣẹ́ àpẹẹrẹ, ṣe iye ẹrù kan lẹ́ẹ̀mejì. Wé agbára tí a fi sílẹ̀ àti agbára ojoojúmọ́.",
-      ],
-      pcm: [
-        "Build load list for backup power",
-        "Watch backup generators reach treatment plant",
-        "For reference project, double quantity of one load. Compare installed power and daily energy before and after.",
-      ],
-    },
-    action: {
-      en: "Go to the load list",
-      de: "Zur Lastliste",
-      yo: "Lọ sí àkójọ ẹrù",
-      pcm: "Open di load list",
-    },
-  },
   boards: {
     clip: "1007562",
     slug: "powering-ohio-river-black-lions-mission",

@@ -1724,19 +1724,11 @@ export default function App({
                   )}
                   {route === "loads" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
                       <LoadOperations
                         project={project}
                         change={change}
                         detailMode={detailMode}
                       />
-                      <button className="button" onClick={() => go("library")}>
-                        {t("Add from library")}
-                      </button>
                       <div id="engineering-calculator" tabIndex={-1}>
                         <Loads
                           project={project}
@@ -1771,6 +1763,7 @@ export default function App({
                           onLibrary={() => go("library")}
                         />
                       </div>
+                      <WorkspaceRecording locale={locale} recording="loads" />
                     </>
                   )}
                   {route === "boards" && (
