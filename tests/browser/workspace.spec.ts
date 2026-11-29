@@ -196,16 +196,17 @@ test("local BOT proposes a real load, requires confirmation, and supports undo",
     .click();
   const bot = page.locator(".local-bot");
   await expect(bot).toBeVisible();
+  const installedLoad = page.getByRole("button", { name: /^Installed load/ });
   await bot
     .locator("textarea")
     .fill("load: BOT heater; 2.3 kW; 230 V; PF 1; 8 h");
   await bot.getByRole("button", { name: "Send", exact: true }).click();
   await expect(bot).toContainText("BOT heater");
-  await expect(page.locator(".overview-banner")).toContainText("0");
+  await expect(installedLoad).toContainText("0 Load Schedule");
   await bot
     .getByRole("button", { name: "Apply confirmed changes", exact: true })
     .click();
-  await expect(page.locator(".overview-banner")).toContainText("1");
+  await expect(installedLoad).toContainText("1 Load Schedule");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   await expect(page.getByText("Build your first power study")).toBeVisible();
 });
