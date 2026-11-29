@@ -225,6 +225,72 @@ export const eatonPvA10Fuses = (
     }),
 );
 
+export const eatonPvA10F85LFuses = (
+  [
+    [2.25, 3, 10, 1.4, 2.4],
+    [2.5, 4, 10, 1.3, 2.1],
+    [3, 7, 20, 1.3, 2.2],
+    [3.5, 10, 20, 1.6, 2.6],
+    [4, 15, 30, 1.7, 2.8],
+    [5, 33, 60, 1.7, 2.8],
+    [12, 19, 240, 2.1, 3.5],
+    [15, 42, 300, 2.2, 3.6],
+    [16, 48, 350, 2.1, 3.5],
+    [20, 108, 800, 2.7, 4.5],
+    [25, 190, 1400, 3.4, 5.6],
+    [30, 485, 3500, 4, 6.6],
+  ] as const
+).map(
+  ([
+    ratedCurrentA,
+    preArcingI2tA2s,
+    totalI2tA2s,
+    lossAt80PercentW,
+    lossAtRatedCurrentW,
+  ]) => {
+    const orderCode = `PV-${ratedCurrentA}A10F85L`;
+    return {
+      id: `eaton:${orderCode.toLowerCase()}`,
+      manufacturer: "Eaton Bussmann",
+      model: orderCode,
+      orderCode,
+      category: "protection-devices" as const,
+      function: "photovoltaic-fuse-link" as const,
+      connection: "dc" as const,
+      terminals: [1, 2].map((end) => ({
+        id: `end-${end}`,
+        group: `end-${end}`,
+        interface: "fuse-end",
+        connector: "ferrule end",
+      })),
+      ratings: {
+        ratedCurrentA,
+        voltageV: 1500,
+        preArcingI2tA2s,
+        totalI2tA2s,
+        lossAt80PercentW,
+        lossAtRatedCurrentW,
+        breakingCapacityKA: 30,
+      },
+      conditions: {
+        totalI2tTestVoltageV: 1500,
+        breakingCapacityTimeConstantMs: 1,
+        currentType: "DC",
+        operatingClass: "gPV",
+        compatibleFuseHolder: "CHPV15H85",
+      },
+      modelMapping: null,
+      source: {
+        ...eatonPvA10Fuses[0].source,
+        page: 44,
+        pageLabel: "44",
+      },
+      missingFields: ["verified-protection-model-mapping"],
+      readiness: "inventory-and-diagram-only",
+    };
+  },
+);
+
 export const ic60nBreakers = acti9Breakers("iC60N");
 
 // Screw-clamp GV2ME references in the TeSys enclosed starters selection table.
@@ -3650,6 +3716,7 @@ export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
   ...eatonPvA10Fuses,
+  ...eatonPvA10F85LFuses,
   ...tesysGv2meBreakers,
   ...tesysGv3pBreakers,
   ...iidRccbs,
