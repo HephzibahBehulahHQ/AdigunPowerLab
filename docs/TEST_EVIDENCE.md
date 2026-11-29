@@ -906,3 +906,5 @@ APC SRV tower candidate: TypeScript, 69 focused catalogue and Help tests, and ex
 TeSys GV2ME candidate: TypeScript, 70 focused catalogue and Help tests, and export parity for 1,812 records passed. The regression checks the family count and the GV2ME14 thermal range and three line/load pairs.
 
 TeSys PR #285 first CI run failed on a hard-coded protection catalogue total. The browser test now derives the total from the catalogue while checking the second-page range independently. Full CI is required on the updated head.
+
+TeSys GV3P candidate: TypeScript, 70 focused component-bank and Help tests, and export parity for 1,821 records passed.

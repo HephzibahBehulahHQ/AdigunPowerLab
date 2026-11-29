@@ -565,3 +565,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Five Phoenix Contact PT feed-through articles add individually selectable clamps on one node per unit. The release candidate contains 1,793 records.
 - Five APC Easy UPS SRV towers add manufacturer-rated VA/W and separate AC connector entries. The next candidate contains 1,798 records.
 - Fourteen TeSys GV2ME motor-protection breakers add documented thermal setting ranges and three pairs of labelled screw terminals. The candidate contains 1,812 records.
+- Nine TeSys GV3P breakers add documented thermal adjustment ranges and three pairs of EverLink terminals. The candidate contains 1,821 records.
