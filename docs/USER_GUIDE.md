@@ -363,7 +363,7 @@ In **Power Quality**, watch the capacitor bank demonstration, open **Power-facto
 
 In **Single-Line Studio**, watch a transformer installation and trace a supply node through the project diagram. In **Schedules & Simulation**, watch a winter demand response and find the peak on a simulated demand curve.
 
-In **Load Schedule**, watch a backup generator installation and compare load quantity with installed power and daily energy. In **Boards & Circuits**, watch a breaker inspection and compare design current with the entered breaker rating in a reference circuit.
+In **Load Schedule**, play **Watch how energy duty changes a load schedule** below the table. Add the illustrated 2.3 kW, 230 V heater with 8 operating hours. Change duty from 100% to 50%, and compare 18.4 kWh with 9.2 kWh while the on-state current stays at 10 A. In **Boards & Circuits**, watch a breaker inspection and compare design current with the entered breaker rating in a reference circuit.
 
 In **Scenarios & Optimization**, watch a hybrid microgrid case study and compare a changed load schedule with a saved baseline. In **Equipment Library**, watch a generator inspection and compare an equipment record's ratings with the resulting project load.
 

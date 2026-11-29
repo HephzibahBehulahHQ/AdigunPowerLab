@@ -108,7 +108,35 @@ const help = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const loads = {
+  en: [
+    "Watch how energy duty changes a load schedule",
+    "Add a 2.3 kW heater with 8 operating hours and full energy duty",
+    "Change energy duty to 50%. Daily energy drops from 18.4 to 9.2 kWh",
+    "Check that the on-state current stays at 10 A in the 230 V example",
+  ],
+  de: [
+    "Auswirkung der Einschaltdauer auf die Lastliste ansehen",
+    "Eine 2,3-kW-Heizung mit 8 Betriebsstunden und 100 % Einschaltdauer hinzufügen",
+    "Die Einschaltdauer auf 50 % senken. Die Tagesenergie fällt von 18,4 auf 9,2 kWh",
+    "Prüfen, dass der Strom im eingeschalteten Zustand im 230-V-Beispiel bei 10 A bleibt",
+  ],
+  yo: [
+    "Wo bí energy duty ṣe ń yí àkójọ ẹrù padà",
+    "Fi heater 2.3 kW kún un pẹ̀lú wákàtí 8 àti energy duty 100%",
+    "Yí energy duty sí 50%. Agbára ojoojúmọ́ dín kù láti 18.4 sí 9.2 kWh",
+    "Ṣàyẹ̀wò pé current nígbà tí heater bá ń ṣiṣẹ́ ṣì jẹ́ 10 A ní 230 V",
+  ],
+  pcm: [
+    "Watch how energy duty change load schedule",
+    "Add 2.3 kW heater with 8 operating hours and 100% energy duty",
+    "Change energy duty to 50%. Daily energy drop from 18.4 to 9.2 kWh",
+    "Check say current still be 10 A when di heater dey on for dis 230 V example",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  loads: { asset: "load-schedule", steps: loads },
   report: { asset: "engineering-report", steps: report },
   backup: { asset: "workspace-backup", steps: backup },
   history: { asset: "revision-comparison", steps: history },

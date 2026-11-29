@@ -1032,6 +1032,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
     "Ẹrù jẹ́ ẹ̀rọ tàbí ohun èlò tí ń lo iná mànàmáná.",
     "Load na appliance or equipment wey dey use electricity.",
   ],
+  "Open the walkthrough below the load table to follow the heater example and compare daily energy at 100% and 50% duty.":
+    [
+      "Öffnen Sie das Video unter der Lasttabelle und vergleichen Sie im Heizungsbeispiel den Tagesenergiebedarf bei 100 % und 50 % Einschaltdauer.",
+      "Ṣí fídíò tó wà ní ìsàlẹ̀ tábìlì ẹrù, kí o sì fi agbára ojoojúmọ́ heater wé ara wọn ní energy duty 100% àti 50%.",
+      "Open di video under di load table, follow di heater example and compare daily energy for 100% and 50% duty.",
+    ],
   "Choose Add load. Enter a name, quantity, rating, connection, voltage basis and power factor. Use shaft output only for a motor's mechanical rating, with its efficiency.":
     [
       "Wählen Sie Last hinzufügen. Geben Sie Name, Anzahl, Nennwert, Anschluss, Spannungsbezug und Leistungsfaktor ein. Wellenleistung verwenden Sie nur für die mechanische Motorleistung zusammen mit dem Wirkungsgrad.",

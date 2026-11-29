@@ -116,6 +116,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Choose Add load. Enter a name, quantity, rating, connection, voltage basis and power factor. Use shaft output only for a motor's mechanical rating, with its efficiency.",
       "Enter operating hours, start time, utilization and energy duty. Record the source of each rating, then save. Duty changes average energy; it does not reduce on-state current.",
       "Select rows to review Bulk operations. Filter by category, phase, board, source or issue. Right-click a load, or press Shift+F10 on its name, for Inspect, Edit, Duplicate or Delete.",
+      "Open the walkthrough below the load table to follow the heater example and compare daily energy at 100% and 50% duty.",
     ],
     example:
       "For a heater marked 2 kW electrical input, use electrical kW and its actual schedule. Do not enter the same rating as motor shaft output.",
