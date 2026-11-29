@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the comparison to change heater duty in a scenario and check its daily energy against the frozen baseline.":
+    [
+      "Das Video unter dem Vergleich zeigt, wie sich eine geänderte Einschaltdauer im Szenario auf den täglichen Energiebedarf gegenüber dem fixierten Ausgangsstand auswirkt.",
+      "Wo fídíò lábẹ́ àfiwé láti yí duty heater nínú scenario padà, kí o sì fi energy ojoojúmọ́ wé baseline.",
+      "Play di video under di comparison to change heater duty for a scenario and check daily energy against di frozen baseline.",
+    ],
   "Play the walkthrough below the planner to compare the overnight reference session with a one-hour charging window.":
     [
       "Das Video unter dem Planer vergleicht den Referenz-Ladevorgang über Nacht mit einem einstündigen Ladefenster.",

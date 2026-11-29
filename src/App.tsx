@@ -2020,11 +2020,6 @@ export default function App({
                   )}
                   {route === "scenarios" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
                       <div id="engineering-calculator" tabIndex={-1}>
                         <ScenarioWorkspace
                           key={project.id}
@@ -2041,6 +2036,10 @@ export default function App({
                           onOpen={(p) => void openProject(p)}
                         />
                       </div>
+                      <WorkspaceRecording
+                        locale={locale}
+                        recording="scenarios"
+                      />
                     </>
                   )}
                   {route === "library" && (

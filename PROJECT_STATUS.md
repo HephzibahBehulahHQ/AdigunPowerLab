@@ -42,7 +42,11 @@ The simulator comes first. The local video uses the Solar storage and backup ref
 
 ## EV & Flexible Loads walkthrough
 
-The planner comes first. The local video uses the EV reference project to compare overnight charging with a one-hour window. Publication is pending.
+The planner comes first. The local video uses the EV reference project to compare overnight charging with a one-hour window. PR #305 published revision `1c5d73e`. Main validation run 46267526759 passed on rerun, and Chrome confirmed live playback at 390 px.
+
+## Scenarios & Optimization walkthrough
+
+The comparison workspace comes first. The local walkthrough shows how changing heater duty in a separate scenario affects daily energy against the frozen baseline. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 
