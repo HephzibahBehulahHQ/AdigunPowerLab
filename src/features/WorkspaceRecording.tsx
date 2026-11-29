@@ -459,7 +459,35 @@ const billing = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const reference = {
+  en: [
+    "Watch the three-phase current calculation",
+    "Start with 12 kW, 400 V line-to-line and power factor 1",
+    "Divide real power in watts by √3 × line-to-line voltage × power factor",
+    "Open Three-phase AC current to check the result of about 17.32 A",
+  ],
+  de: [
+    "Berechnung des Drehstroms ansehen",
+    "Mit 12 kW, 400 V Leiterspannung und Leistungsfaktor 1 beginnen",
+    "Wirkleistung in Watt durch √3 × Leiterspannung × Leistungsfaktor teilen",
+    "Das Ergebnis von rund 17,32 A im Drehstromrechner prüfen",
+  ],
+  yo: [
+    "Wo ìṣírò current ìpele mẹ́ta",
+    "Bẹ̀rẹ̀ pẹ̀lú 12 kW, 400 V láàárín ìpele àti power factor 1",
+    "Pín real power ní watt pẹ̀lú √3 × line-to-line voltage × power factor",
+    "Ṣí Three-phase AC current láti ṣàyẹ̀wò èsì tó tó 17.32 A",
+  ],
+  pcm: [
+    "Watch how to calculate three-phase current",
+    "Start with 12 kW, 400 V line-to-line and power factor 1",
+    "Divide real power for watts by √3 × line-to-line voltage × power factor",
+    "Open Three-phase AC current to check di result of about 17.32 A",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  reference: { asset: "engineering-reference", steps: reference },
   billing: { asset: "customer-estimate", steps: billing },
   costs: { asset: "costs-carbon", steps: costs },
   scenarios: { asset: "scenario-comparison", steps: scenarios },

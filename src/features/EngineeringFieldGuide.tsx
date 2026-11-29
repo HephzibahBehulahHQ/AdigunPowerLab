@@ -2,41 +2,6 @@ import { useState } from "react";
 import type { Locale } from "../i18n";
 
 const cases = {
-  reference: {
-    clip: "hxQqrNV8l3c",
-    slug: "",
-    youtube: true,
-    image: "hydro-powerhouse-generator.png",
-    credit: "The Engineering Mindset",
-    copy: {
-      en: [
-        "Use the three-phase power equation",
-        "Watch how three-phase power works",
-        "Use the balanced three-phase equation to predict line current for 12 kW at 400 V line-to-line and power factor 1. Check your result with Three-phase AC current in the toolbox.",
-      ],
-      de: [
-        "Die Drehstromformel anwenden",
-        "Funktionsweise von Drehstrom ansehen",
-        "Berechnen Sie den Leiterstrom für 12 kW bei 400 V Leiterspannung und Leistungsfaktor 1. Prüfen Sie das Ergebnis im Drehstromrechner.",
-      ],
-      yo: [
-        "Lo àgbékalẹ̀ agbára ìpele mẹ́ta",
-        "Wo bí agbára ìpele mẹ́ta ṣe ń ṣiṣẹ́",
-        "Ṣírò ìṣàn iná ìlà fún 12 kW, 400 V láàárín ìpele àti power factor 1. Ṣàyẹ̀wò èsì rẹ nínú ẹ̀rọ ìṣírò.",
-      ],
-      pcm: [
-        "Use di three-phase power equation",
-        "Watch how three-phase power dey work",
-        "Predict line current for 12 kW, 400 V line-to-line and power factor 1. Check your answer with Three-phase AC current for di toolbox.",
-      ],
-    },
-    action: {
-      en: "Go to the equations",
-      de: "Zu den Gleichungen",
-      yo: "Lọ sí àwọn àgbékalẹ̀",
-      pcm: "Open di equations",
-    },
-  },
   library: {
     clip: "410589",
     slug: "guardsman-171st-perform-generator-maintenance",
@@ -78,7 +43,6 @@ const cases = {
     slug: string;
     image: string;
     credit: string;
-    youtube?: true;
     action?: Record<Locale, string>;
     copy: Record<Locale, [string, string, string]>;
   }
@@ -95,14 +59,8 @@ export function EngineeringFieldGuide({
   const study = cases[route];
   const action = "action" in study ? study.action[locale] : undefined;
   const [title, video, exercise] = study.copy[locale];
-  const embed =
-    "youtube" in study
-      ? `https://www.youtube-nocookie.com/embed/${study.clip}`
-      : `https://www.dvidshub.net/video/embed/${study.clip}`;
-  const source =
-    "youtube" in study
-      ? `https://www.youtube.com/watch?v=${study.clip}`
-      : `https://www.dvidshub.net/video/${study.clip}/${study.slug}`;
+  const embed = `https://www.dvidshub.net/video/embed/${study.clip}`;
+  const source = `https://www.dvidshub.net/video/${study.clip}/${study.slug}`;
   return (
     <section
       className="panel panel-pad"

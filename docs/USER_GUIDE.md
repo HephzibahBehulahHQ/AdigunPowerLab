@@ -377,7 +377,7 @@ In **History & Issues**, watch the revision comparison recording. Choose an earl
 
 In **Help and Guide**, the search recording shows how to find a matching guide and jump to its workspace.
 
-In **Engineering Toolbox**, play the walkthrough below the toolbox. Search for **T03**, load the worked example, then lower displacement power factor from 1 to 0.8. At the same 2.3 kW and 230 V, current rises from 10 to 12.5 A. In **Engineering Reference**, watch the three-phase explanation and use the balanced power equation to predict line current.
+In **Engineering Toolbox**, play the walkthrough below the toolbox. Search for **T03**, load the worked example, then lower displacement power factor from 1 to 0.8. At the same 2.3 kW and 230 V, current rises from 10 to 12.5 A. In **Engineering Reference**, play the walkthrough below the equations. Predict the current at 12 kW, 400 V line-to-line and power factor 1, then choose **Three-phase AC current** to check the result of about 17.32 A in T04.
 
 In **Adigun BOT · Transmission worksheet**, preview a 10% increase and inspect the before/after values. Confirm to apply it, or cancel to keep editing. A worksheet edit or undo invalidates the open preview. Use **Undo transmission edit** to revert an applied proposal. **Export current lab report** downloads the current worksheet results.
 

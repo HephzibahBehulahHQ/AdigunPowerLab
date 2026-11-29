@@ -1002,12 +1002,6 @@ test("engineering field guides link footage to the calculator", async ({
 }) => {
   for (const lesson of [
     {
-      route: "reference",
-      title: "Use the three-phase power equation",
-      clip: "hxQqrNV8l3c",
-      action: "Go to the equations",
-    },
-    {
       route: "library",
       title: "Match an equipment record to a real device",
       clip: "410589",
@@ -1040,6 +1034,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "reference", title: "Watch the three-phase current calculation" },
     {
       route: "costs",
       title: "Watch how a demand charge changes a cost estimate",
@@ -1086,6 +1081,18 @@ test("workspace walkthroughs play their bundled recordings", async ({
         video.evaluate((element: HTMLVideoElement) => element.currentTime),
       )
       .toBeGreaterThan(0);
+    if (route === "reference") {
+      await page
+        .getByRole("button", { name: "Three-phase AC current", exact: true })
+        .click();
+      await expect(page).toHaveURL(/#\/tools$/);
+      await expect(
+        page.getByRole("heading", {
+          name: "Three-phase AC current",
+          exact: true,
+        }),
+      ).toBeVisible();
+    }
   }
 });
 
