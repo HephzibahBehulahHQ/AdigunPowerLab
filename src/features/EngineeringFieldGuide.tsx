@@ -72,40 +72,6 @@ const cases = {
       pcm: "Open tariff settings",
     },
   },
-  scenarios: {
-    clip: "995797",
-    slug: "powering-mission-erdc-hydrogen-nanogrid-fort-bliss",
-    image: "solar-plant-illustration.jpg",
-    credit: "Crista V. Mack · Fort Bliss Public Affairs",
-    copy: {
-      en: [
-        "Compare a design change with its baseline",
-        "Watch a hybrid microgrid case study",
-        "Create a scenario from a reference project. Change the operating hours of one load in the copy, then compare its daily energy and cost with the baseline.",
-      ],
-      de: [
-        "Eine Planungsänderung mit dem Ausgangsfall vergleichen",
-        "Fallstudie zu einem Hybrid-Mikronetz ansehen",
-        "Erstellen Sie ein Szenario aus einem Referenzprojekt. Ändern Sie die Betriebszeit eines Verbrauchers und vergleichen Sie Tagesenergie und Kosten.",
-      ],
-      yo: [
-        "Wé àyípadà àpẹrẹ pẹ̀lú ìpìlẹ̀ rẹ̀",
-        "Wo àpẹẹrẹ microgrid adalu",
-        "Ṣẹ̀dá àpẹẹrẹ tuntun láti iṣẹ́ àpẹẹrẹ. Yí wákàtí ẹrù kan padà, kí o sì wé agbára àti iye owó ojoojúmọ́ pẹ̀lú ìpìlẹ̀.",
-      ],
-      pcm: [
-        "Compare design change with di baseline",
-        "Watch hybrid microgrid case study",
-        "Create scenario from reference project. Change how long one load dey run for di copy, then compare daily energy and cost with di baseline.",
-      ],
-    },
-    action: {
-      en: "Go to scenarios",
-      de: "Zu den Szenarien",
-      yo: "Lọ sí àwọn àpẹẹrẹ",
-      pcm: "Open di scenarios",
-    },
-  },
   library: {
     clip: "410589",
     slug: "guardsman-171st-perform-generator-maintenance",

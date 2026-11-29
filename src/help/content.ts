@@ -381,6 +381,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     title: "Scenarios & Optimization",
     summary: "Compare changes against a frozen baseline before applying them.",
     steps: [
+      "Play the walkthrough below the comparison to change heater duty in a scenario and check its daily energy against the frozen baseline.",
       "Create a scenario from the project. Change its inputs, then compare field-level differences and metrics with its saved baseline.",
       "For a dated engineering comparison, run both input sets over the same explicit period, up to 31 elapsed days. You can add a common outage and export CSV or JSON.",
       "Review selected differences before applying them. Undo restores the prior project. Missing evidence remains unavailable, and different currencies are not subtracted.",

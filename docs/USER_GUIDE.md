@@ -365,7 +365,7 @@ In **Single-Line Studio**, play the walkthrough below the studio. Open the Works
 
 In **Load Schedule**, play **Watch how energy duty changes a load schedule** below the table. Add the illustrated 2.3 kW, 230 V heater with 8 operating hours. Change duty from 100% to 50%, and compare 18.4 kWh with 9.2 kWh while the on-state current stays at 10 A. In **Boards & Circuits**, play the walkthrough below the workspace. Create a Workshop circuit, assign the 2.3 kW heater from Unassigned, and check the phase and 10 A calculated current at 230 V.
 
-In **Scenarios & Optimization**, watch a hybrid microgrid case study and compare a changed load schedule with a saved baseline. In **Equipment Library**, watch a generator inspection and compare an equipment record's ratings with the resulting project load.
+In **Scenarios & Optimization**, play the walkthrough below the comparison. Create a scenario from a 2.3 kW heater running eight hours at full duty, change the scenario duty to 50%, then compare daily energy against the frozen baseline. In **Equipment Library**, watch a generator inspection and compare an equipment record's ratings with the resulting project load.
 
 In **Costs & Carbon**, watch the utility explanation and compare estimates at two demand charges using the same energy price and schedule.
 

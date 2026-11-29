@@ -1014,12 +1014,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to tariff settings",
     },
     {
-      route: "scenarios",
-      title: "Compare a design change with its baseline",
-      clip: "995797",
-      action: "Go to scenarios",
-    },
-    {
       route: "library",
       title: "Match an equipment record to a real device",
       clip: "410589",
@@ -1052,6 +1046,10 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    {
+      route: "scenarios",
+      title: "Watch how to compare a scenario with its baseline",
+    },
     { route: "ev", title: "Watch how departure time affects charging" },
     { route: "renewables", title: "Watch a solar and storage dispatch study" },
     { route: "tools", title: "Watch how power factor changes current" },

@@ -378,7 +378,35 @@ const ev = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const scenarios = {
+  en: [
+    "Watch how to compare a scenario with its baseline",
+    "Create a scenario from a 2.3 kW heater scheduled for eight hours",
+    "In the scenario, change energy duty from 100% to 50%",
+    "Compare 18.4 kWh at baseline with 9.2 kWh in the scenario",
+  ],
+  de: [
+    "Szenario mit dem Ausgangsstand vergleichen",
+    "Ein Szenario mit einer 2,3-kW-Heizung und acht Betriebsstunden erstellen",
+    "Die Einschaltdauer im Szenario von 100 % auf 50 % ändern",
+    "18,4 kWh im Ausgangsstand mit 9,2 kWh im Szenario vergleichen",
+  ],
+  yo: [
+    "Wo bí a ṣe ń fi scenario wé baseline",
+    "Ṣẹ̀dá scenario fún heater 2.3 kW tí a ṣètò fún wákàtí mẹ́jọ",
+    "Yí energy duty láti 100% sí 50% nínú scenario",
+    "Wé 18.4 kWh nínú baseline àti 9.2 kWh nínú scenario",
+  ],
+  pcm: [
+    "Watch how to compare scenario with baseline",
+    "Create scenario from 2.3 kW heater wey get eight operating hours",
+    "Change energy duty from 100% to 50% for di scenario",
+    "Compare 18.4 kWh for baseline with 9.2 kWh for di scenario",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  scenarios: { asset: "scenario-comparison", steps: scenarios },
   ev: { asset: "ev-flexible-loads", steps: ev },
   renewables: { asset: "renewables-storage", steps: renewables },
   tools: { asset: "engineering-toolbox", steps: tools },
