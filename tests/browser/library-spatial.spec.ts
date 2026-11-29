@@ -62,7 +62,7 @@ test("library favorites, linked replacement review, version history and undo", a
 }) => {
   await seed(page);
   const initial = await exported(page);
-  await route(page, "Equipment Library");
+  await route(page, "Component Bank");
   const library = page.locator(".equipment-workspace");
   const history = library.locator("details").filter({
     has: page.getByText("Equipment version history", { exact: true }),
@@ -91,7 +91,7 @@ test("library favorites, linked replacement review, version history and undo", a
   await dialog.getByLabel("Name", { exact: true }).fill("Library heater");
   await dialog.locator(".modal-footer .primary").click();
   await expect(page.locator(".load-table")).toContainText("Library heater");
-  await route(page, "Equipment Library");
+  await route(page, "Component Bank");
   await library
     .getByRole("button", { name: "Edit Analytical heater", exact: true })
     .click();
@@ -293,7 +293,9 @@ test("diagram settings follow global detail mode without changing project data",
 test("manufacturer catalogue searches and exports the exact model", async ({
   page,
 }) => {
-  await page.goto("/#/library");
+  await page.goto("/");
+  await route(page, "Component Bank");
+  await expect(page).toHaveURL(/#\/library$/);
   const catalogue = page.getByRole("region", {
     name: "Manufacturer equipment",
   });

@@ -2078,6 +2078,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fi net output open cycle àti combined cycle wé pẹ̀lú epo àti rating kan náà. Lo open cycle nínú dispatch láti gbé àpẹẹrẹ turbine gaasi tí kò ní steam recovery lọ.",
       "Compare open-cycle and combined-cycle net power with di same fuel input and rating. Use open cycle for dispatch to copy di gas turbine case without steam recovery.",
     ],
+  "Open Component Bank under Workspace to browse manufacturer records or manage your equipment library.":
+    [
+      "Öffnen Sie die Komponentenbank unter Arbeitsbereich, um Herstellerdatensätze zu durchsuchen oder Ihre Gerätebibliothek zu verwalten.",
+      "Ṣí Àkójọ ẹ̀yà lábẹ́ Àyè iṣẹ́ láti wo àkọsílẹ̀ olùṣe tàbí ṣètò àkójọpọ̀ ohun èlò rẹ.",
+      "Open Component Bank under Workspace to browse manufacturer records or manage your equipment library.",
+    ],
   "In Manufacturer equipment, search by maker or model and review or export the sourced record. PV modules can be applied in the PV worksheet.":
     [
       "Suchen Sie unter Herstellergeräte nach Hersteller oder Modell, um den Quelldatensatz zu prüfen oder zu exportieren. PV-Module lassen sich im PV-Arbeitsblatt übernehmen.",

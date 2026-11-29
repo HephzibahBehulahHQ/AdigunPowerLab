@@ -185,6 +185,12 @@ const routes = [
     icon: LayoutDashboard,
     group: "Workspace",
   },
+  {
+    id: "library",
+    label: "Component Bank",
+    icon: Library,
+    group: "Workspace",
+  },
   { id: "loads", label: "Load Schedule", icon: Table2, group: "Workspace" },
   {
     id: "boards",
@@ -241,12 +247,6 @@ const routes = [
     label: "Costs & Carbon",
     icon: CircleDollarSign,
     group: "Energy & Planning",
-  },
-  {
-    id: "library",
-    label: "Equipment Library",
-    icon: Library,
-    group: "Resources",
   },
   {
     id: "reports",
