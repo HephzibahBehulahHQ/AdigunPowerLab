@@ -8,6 +8,7 @@ async function fixture(
 ) {
   await page.goto("/");
   await expect(page.locator(".overview-banner")).toBeVisible();
+  await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.evaluate(async (kind) => {
     const domainPath = "/src/domain/project.ts",
       storagePath = "/src/storage/projects.ts";
@@ -114,7 +115,9 @@ async function fixture(
     storage.writePreference("currentProject", project.id);
   }, kind);
   await page.reload();
-  await expect(page.locator(".overview-banner")).toBeVisible();
+  await expect(page.locator(".project-switch")).toContainText(
+    `Browser ${kind} fixture`,
+  );
 }
 async function route(page: Page, label: string) {
   await page
