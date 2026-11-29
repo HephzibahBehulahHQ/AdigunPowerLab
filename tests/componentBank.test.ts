@@ -43,6 +43,7 @@ import {
   chromaloxStripHeaters,
   wegW22NemaMotors,
   innomoticsSdMotors,
+  eatonPvA10Fuses,
   pvModules,
 } from "../src/data/componentBank";
 import { createProject, validateProjectImport } from "../src/domain/project";
@@ -927,6 +928,31 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("Eaton PV-A10 records preserve the three terminations and published ratings", () => {
+  expect(eatonPvA10Fuses).toHaveLength(42);
+  const variants = eatonPvA10Fuses.filter(
+    ({ ratings }) => ratings.ratedCurrentA === 2.5,
+  );
+  expect(
+    variants.map(({ orderCode, terminals }) => [
+      orderCode,
+      terminals.map(({ connector }) => connector),
+    ]),
+  ).toEqual([
+    ["PV-2-5A10F", ["ferrule end", "ferrule end"]],
+    ["PV-2-5A10-T", ["bolt fixing terminal", "bolt fixing terminal"]],
+    ["PV-2-5A10F-CT", ["in-line crimp terminal", "in-line crimp terminal"]],
+  ]);
+  for (const fuse of variants) {
+    expect(fuse.ratings).toMatchObject({
+      voltageV: 1000,
+      preArcingI2tA2s: 3,
+      totalI2tA2s: 9,
+    });
+    expect(fuse.modelMapping).toBeNull();
+  }
 });
 
 test("Innomotics SD ratings preserve exact articles and explicit terminal gaps", () => {
