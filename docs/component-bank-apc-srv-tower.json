@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "apc:srv1ki",
+      "manufacturer": "APC by Schneider Electric",
+      "model": "SRV1KI",
+      "orderCode": "SRV1KI",
+      "category": "ups-and-backup-systems",
+      "function": "online-ups",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "ac-input",
+          "group": "mains input",
+          "interface": "ups-ac-input",
+          "connector": "IEC C14"
+        },
+        {
+          "id": "outlet-1",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-2",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-3",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        }
+      ],
+      "ratings": {
+        "outputVA": 1000,
+        "outputW": 800,
+        "inputNominalV": 230,
+        "outputNominalV": 230
+      },
+      "conditions": {
+        "inputFrequencyHz": [
+          50,
+          60
+        ],
+        "selectableOutputV": [
+          220,
+          230,
+          240
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=EasyUPS1Ph_Brochure_EN",
+        "revision": "EasyUPS1Ph_Brochure_EN, 2019",
+        "page": 6,
+        "pageLabel": "Standard Models (Tower)"
+      },
+      "missingFields": [
+        "verified-ups-model-mapping",
+        "terminal-pinouts"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "apc:srv2ki",
+      "manufacturer": "APC by Schneider Electric",
+      "model": "SRV2KI",
+      "orderCode": "SRV2KI",
+      "category": "ups-and-backup-systems",
+      "function": "online-ups",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "ac-input",
+          "group": "mains input",
+          "interface": "ups-ac-input",
+          "connector": "IEC C14"
+        },
+        {
+          "id": "outlet-1",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-2",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-3",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-4",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        }
+      ],
+      "ratings": {
+        "outputVA": 2000,
+        "outputW": 1600,
+        "inputNominalV": 230,
+        "outputNominalV": 230
+      },
+      "conditions": {
+        "inputFrequencyHz": [
+          50,
+          60
+        ],
+        "selectableOutputV": [
+          220,
+          230,
+          240
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=EasyUPS1Ph_Brochure_EN",
+        "revision": "EasyUPS1Ph_Brochure_EN, 2019",
+        "page": 6,
+        "pageLabel": "Standard Models (Tower)"
+      },
+      "missingFields": [
+        "verified-ups-model-mapping",
+        "terminal-pinouts"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "apc:srv3ki",
+      "manufacturer": "APC by Schneider Electric",
+      "model": "SRV3KI",
+      "orderCode": "SRV3KI",
+      "category": "ups-and-backup-systems",
+      "function": "online-ups",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "ac-input",
+          "group": "mains input",
+          "interface": "ups-ac-input",
+          "connector": "IEC C20"
+        },
+        {
+          "id": "outlet-1",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-2",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-3",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-4",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-5",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-6",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C13"
+        },
+        {
+          "id": "outlet-7",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "IEC C19"
+        }
+      ],
+      "ratings": {
+        "outputVA": 3000,
+        "outputW": 2400,
+        "inputNominalV": 230,
+        "outputNominalV": 230
+      },
+      "conditions": {
+        "inputFrequencyHz": [
+          50,
+          60
+        ],
+        "selectableOutputV": [
+          220,
+          230,
+          240
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=EasyUPS1Ph_Brochure_EN",
+        "revision": "EasyUPS1Ph_Brochure_EN, 2019",
+        "page": 6,
+        "pageLabel": "Standard Models (Tower)"
+      },
+      "missingFields": [
+        "verified-ups-model-mapping",
+        "terminal-pinouts"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "apc:srv6ki",
+      "manufacturer": "APC by Schneider Electric",
+      "model": "SRV6KI",
+      "orderCode": "SRV6KI",
+      "category": "ups-and-backup-systems",
+      "function": "online-ups",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "ac-input",
+          "group": "mains input",
+          "interface": "ups-ac-input",
+          "connector": "terminal block"
+        },
+        {
+          "id": "outlet-1",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "terminal block"
+        }
+      ],
+      "ratings": {
+        "outputVA": 6000,
+        "outputW": 6000,
+        "inputNominalV": 230,
+        "outputNominalV": 230
+      },
+      "conditions": {
+        "inputFrequencyHz": [
+          50,
+          60
+        ],
+        "selectableOutputV": [
+          220,
+          230,
+          240
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=EasyUPS1Ph_Brochure_EN",
+        "revision": "EasyUPS1Ph_Brochure_EN, 2019",
+        "page": 6,
+        "pageLabel": "Standard Models (Tower)"
+      },
+      "missingFields": [
+        "verified-ups-model-mapping",
+        "terminal-pinouts"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "apc:srv10ki",
+      "manufacturer": "APC by Schneider Electric",
+      "model": "SRV10KI",
+      "orderCode": "SRV10KI",
+      "category": "ups-and-backup-systems",
+      "function": "online-ups",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "ac-input",
+          "group": "mains input",
+          "interface": "ups-ac-input",
+          "connector": "terminal block"
+        },
+        {
+          "id": "outlet-1",
+          "group": "battery-backed AC output",
+          "interface": "ups-ac-output",
+          "connector": "terminal block"
+        }
+      ],
+      "ratings": {
+        "outputVA": 10000,
+        "outputW": 10000,
+        "inputNominalV": 230,
+        "outputNominalV": 230
+      },
+      "conditions": {
+        "inputFrequencyHz": [
+          50,
+          60
+        ],
+        "selectableOutputV": [
+          220,
+          230,
+          240
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=EasyUPS1Ph_Brochure_EN",
+        "revision": "EasyUPS1Ph_Brochure_EN, 2019",
+        "page": 6,
+        "pageLabel": "Standard Models (Tower)"
+      },
+      "missingFields": [
+        "verified-ups-model-mapping",
+        "terminal-pinouts"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}
