@@ -254,7 +254,7 @@ export function ManufacturerEquipmentCatalogue({
               ))}
             </select>
           </label>
-          {record.connection === "dc" ? (
+          {record.function === "photovoltaic-module" ? (
             <dl className="pg-metrics">
               <div>
                 <dt>Pmax · STC</dt>
@@ -378,6 +378,17 @@ export function ManufacturerEquipmentCatalogue({
               <div>
                 <dt>Icw</dt>
                 <dd>{format.format(record.ratings.icwKA)} kA · 1 s</dd>
+              </div>
+            </dl>
+          ) : record.function === "photovoltaic-fuse-link" ? (
+            <dl className="pg-metrics">
+              <div>
+                <dt>Iₙ</dt>
+                <dd>{format.format(record.ratings.ratedCurrentA)} A</dd>
+              </div>
+              <div>
+                <dt>Uₙ</dt>
+                <dd>{format.format(record.ratings.voltageV)} V DC</dd>
               </div>
             </dl>
           ) : record.function === "motor-protection-circuit-breaker" ? (

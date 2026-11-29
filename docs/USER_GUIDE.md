@@ -528,6 +528,7 @@ VE.Direct 120 V records show their own temperature-conditioned power ratings and
 - Filter **Protection devices** and search for **GV2ME14**. Check the 6–10 A thermal setting range and identify the line and load terminal on each of its three poles.
 - Compare **GV3P65** and **GV3P80** in the same category. Look for the 48–65 A and 70–80 A setting ranges and the six labelled EverLink terminals on each model.
 - In **Motors and motor-driven equipment**, search for **Innomotics** and compare efficiency and power factor at 50 Hz. The source specifications give 400 V delta and 690 V star ratings. Article-specific terminals, rated current, and loaded speed await verification.
+- In **Protection devices**, compare **PV-10A10F**, **PV-10A10-T**, and **PV-10A10F-CT**. All three show 10 A and 1,000 V DC. Use the terminal list to identify the ferrule, bolt-fixing, and crimp variants.
 - Select **Generators** in the manufacturer catalogue to compare STAMFORD alternator continuous kVA by published temperature class. The source panel links the winding reference.
 - Select **Enclosures and installation hardware** to compare Schneider S3HD wall enclosures by external dimensions, ingress protection and impact protection.
 - Select **Lighting equipment** to inspect the Philips DN145B wattage, luminous flux, colour temperature and documented driver terminals.

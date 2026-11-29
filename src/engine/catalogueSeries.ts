@@ -89,7 +89,7 @@ function catalogueSeries(project: Project, domain: "dc" | "dc-storage") {
 
 export function cataloguePvStrings(project: Project) {
   return catalogueSeries(project, "dc").flatMap(({ key, units, model }) =>
-    model.connection === "dc"
+    model.function === "photovoltaic-module"
       ? [
           {
             key,

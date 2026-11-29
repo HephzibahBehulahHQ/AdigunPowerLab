@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Compare the ferrule, bolt-fixing and crimp terminals on Eaton PV-A10 fuses with the same current rating.":
+    [
+      "Vergleichen Sie die Hülsen-, Schraub- und Crimpanschlüsse von Eaton-PV-A10-Sicherungen mit gleichem Bemessungsstrom.",
+      "Fi àwọn ojú ìsopọ̀ ferrule, bolt àti crimp ti fíúsì Eaton PV-A10 tí wọ́n ní ìwọ̀n current kan náà wé ara wọn.",
+      "Compare di ferrule, bolt and crimp terminals for Eaton PV-A10 fuses wey get di same current rating.",
+    ],
   "Compare rated efficiency and power factor for the Innomotics SD motor articles.":
     [
       "Vergleichen Sie den Bemessungswirkungsgrad und den Leistungsfaktor der Innomotics-SD-Motoren.",

@@ -910,3 +910,5 @@ TeSys PR #285 first CI run failed on a hard-coded protection catalogue total. Th
 TeSys GV3P candidate: TypeScript, 70 focused component-bank and Help tests, and export parity for 1,821 records passed.
 
 Innomotics SD candidate: TypeScript, 71 focused catalogue and Help tests, and export parity for 1,824 records passed. The regression checks exact article codes, output ratings, and explicit terminal gaps.
+
+Eaton PV-A10 candidate: TypeScript, 72 focused catalogue and Help tests, and export parity for 1,866 records passed. Coverage includes the three termination variants and existing photovoltaic string calculations.

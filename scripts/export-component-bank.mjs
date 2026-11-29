@@ -12,6 +12,7 @@ import {
   componentBank,
   pvModules,
   ic60nBreakers,
+  eatonPvA10Fuses,
   tesysGv2meBreakers,
   tesysGv3pBreakers,
   ic60hBreakers,
@@ -80,6 +81,7 @@ function writeCatalogueDocument(path, contents) {
 const batches = {
   pv: pvModules,
   ic60n: ic60nBreakers,
+  "eaton-pv-a10": eatonPvA10Fuses,
   "tesys-gv2me": tesysGv2meBreakers,
   "tesys-gv3p": tesysGv3pBreakers,
   ic60h: ic60hBreakers,

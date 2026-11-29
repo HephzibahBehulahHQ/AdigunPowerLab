@@ -567,3 +567,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Fourteen TeSys GV2ME motor-protection breakers add documented thermal setting ranges and three pairs of labelled screw terminals. The candidate contains 1,812 records.
 - Nine TeSys GV3P breakers add documented thermal adjustment ranges and three pairs of EverLink terminals. The candidate contains 1,821 records.
 - Three Innomotics SD articles add 50 Hz shaft power, voltage, efficiency, and power factor ratings. The 1,824-record candidate leaves unverified terminal layouts, current, and loaded speed open.
+- Forty-two Eaton Bussmann PV-A10 fuse articles add 1,000 V DC ratings, published I²t and losses, and three terminal styles. The candidate contains 1,866 records.
