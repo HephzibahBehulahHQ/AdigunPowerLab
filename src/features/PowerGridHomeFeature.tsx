@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Locale } from "../i18n";
 
 type Copy = {
@@ -20,7 +19,7 @@ const copy: Record<Locale, Copy> = {
     feeder: "Feeder voltage drop",
     photos: "Inside real power facilities",
     video: "Powerhouse and river context",
-    play: "Play documentary video",
+    play: "Watch on DVIDS",
     producer: "U.S. Army Corps of Engineers · DVIDS",
     videoNote:
       "This time lapse shows the Garrison Dam powerhouse and Missouri River. It does not show turbine internals or measured generation.",
@@ -32,7 +31,7 @@ const copy: Record<Locale, Copy> = {
     feeder: "Spannungsfall im Abzweig",
     photos: "Einblick in reale Energieanlagen",
     video: "Kraftwerk und Fluss",
-    play: "Dokumentarfilm abspielen",
+    play: "Auf DVIDS ansehen",
     producer: "U.S. Army Corps of Engineers · DVIDS",
     videoNote:
       "Der Zeitraffer zeigt das Kraftwerk am Garrison Dam und den Missouri. Er zeigt weder das Turbineninnere noch gemessene Erzeugung.",
@@ -44,7 +43,7 @@ const copy: Record<Locale, Copy> = {
     feeder: "Voltage drop feeder",
     photos: "Wo inú àwọn ibùdó agbára gidi",
     video: "Àwòrán powerhouse àti odò",
-    play: "Ṣeré fídíò ìwé-àkọsílẹ̀",
+    play: "Wo fídíò lórí DVIDS",
     producer: "U.S. Army Corps of Engineers · DVIDS",
     videoNote:
       "Time-lapse yìí fi powerhouse Garrison Dam àti Odò Missouri hàn. Kò fi turbine inú hàn tàbí generation measurement.",
@@ -56,7 +55,7 @@ const copy: Record<Locale, Copy> = {
     feeder: "Feeder voltage drop",
     photos: "Inside real power facilities",
     video: "Powerhouse and river context",
-    play: "Play documentary video",
+    play: "Watch for DVIDS",
     producer: "U.S. Army Corps of Engineers · DVIDS",
     videoNote:
       "This time lapse shows Garrison Dam powerhouse and Missouri River. E no show turbine inside or measured generation.",
@@ -121,11 +120,8 @@ const photos = [
   },
 ] as const;
 
-const video = {
-  embed: "https://www.dvidshub.net/video/embed/1014627",
-  source:
-    "https://www.dvidshub.net/video/1014627/garrison-dam-powerhouse-time-lapse",
-};
+const videoSource =
+  "https://www.dvidshub.net/video/1014627/garrison-dam-powerhouse-time-lapse";
 
 export function PowerGridHomeFeature({
   locale,
@@ -135,7 +131,6 @@ export function PowerGridHomeFeature({
   onRoute: (route: string) => void;
 }) {
   const text = copy[locale];
-  const [playing, setPlaying] = useState(false);
 
   return (
     <section
@@ -187,34 +182,18 @@ export function PowerGridHomeFeature({
         ))}
       </div>
 
-      <article className="pg-home-video">
-        <div className="pg-home-video-frame">
-          {playing ? (
-            <iframe
-              src={video.embed}
-              title={text.video}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="fullscreen; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <button
-              type="button"
-              aria-label={text.play}
-              onClick={() => setPlaying(true)}
-            >
-              <span aria-hidden="true">▶</span>
-              {text.play}
-            </button>
-          )}
-        </div>
+      <article>
         <div>
           <h4>{text.video}</h4>
           <p>{text.videoNote}</p>
           <p>{text.producer}</p>
-          <a href={video.source} target="_blank" rel="noreferrer">
-            {text.sources}
+          <a
+            className="button"
+            href={videoSource}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {text.play}
           </a>
         </div>
       </article>
