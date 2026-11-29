@@ -1,5 +1,7 @@
 # AdigunPowerLab — current status
 
+The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
+
 The Component Bank shortcut is listed under Workspace. It opens the existing equipment page with the manufacturer catalogue and reusable project templates.
 
 ## Public account launcher release

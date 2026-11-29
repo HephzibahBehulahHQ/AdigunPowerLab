@@ -52,6 +52,9 @@ export function mountProductAccount(accountButton) {
       <button type="button" data-close hidden>Back to tools</button>
       <button type="button" data-signout hidden>Sign out</button>
     </div>`;
+  const profileIcon = accountButton.querySelector("svg");
+  if (profileIcon)
+    dialog.querySelector("h2").prepend(profileIcon.cloneNode(true));
   document.body.append(dialog);
 
   const find = (selector) => dialog.querySelector(selector);
