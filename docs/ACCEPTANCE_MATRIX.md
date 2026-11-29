@@ -468,6 +468,8 @@ Three Innomotics SD records preserve exact article codes and documented 50 Hz po
 
 Forty-two Eaton PV-A10 records preserve exact article codes, IEC/UL rated current and voltage, published I²t and losses, and two fuse ends per variant. Article-specific breaking capacity and calculation mapping remain pending.
 
+Twelve Eaton PV-A10F85L records preserve distinct article codes, 1,500 V DC ratings, two ferrule ends, and the 30 kA breaking capacity at a 1 ms time constant. Calculation mapping remains pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.

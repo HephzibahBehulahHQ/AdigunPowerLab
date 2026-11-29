@@ -44,6 +44,7 @@ import {
   wegW22NemaMotors,
   innomoticsSdMotors,
   eatonPvA10Fuses,
+  eatonPvA10F85LFuses,
   pvModules,
 } from "../src/data/componentBank";
 import { createProject, validateProjectImport } from "../src/domain/project";
@@ -928,6 +929,22 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("Eaton PV-A10F85L preserves exact identifiers and breaking conditions", () => {
+  expect(eatonPvA10F85LFuses).toHaveLength(12);
+  expect(eatonPvA10F85LFuses[0].orderCode).toBe("PV-2.25A10F85L");
+  const fuse = eatonPvA10F85LFuses.at(-1);
+  expect(fuse?.orderCode).toBe("PV-30A10F85L");
+  expect(fuse?.ratings).toMatchObject({
+    voltageV: 1500,
+    breakingCapacityKA: 30,
+    totalI2tA2s: 3500,
+  });
+  expect(fuse?.conditions).toMatchObject({
+    breakingCapacityTimeConstantMs: 1,
+    compatibleFuseHolder: "CHPV15H85",
+  });
 });
 
 test("Eaton PV-A10 records preserve the three terminations and published ratings", () => {
