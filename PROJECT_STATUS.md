@@ -68,7 +68,7 @@ The comparison and saved revisions come first. When there is no earlier revision
 
 ## Repository cleanup
 
-Removed eight unreferenced images and checked tracked source and documentation for common credential patterns and personal-data indicators. The account test uses reserved example.com addresses. A whole-history scan did not complete. The current catalogue export check, TypeScript, the production build, 507 unit tests and both offline smoke paths passed locally. The release workflow allows Cloudflare publication independently of GitHub Pages.
+Removed eight unreferenced images and checked tracked source and documentation for common credential patterns and personal-data indicators. The account test uses reserved example.com addresses. A pattern scan of all 6,149 textual blobs in the local Git object database found no matching credential formats. The catalogue export check, TypeScript, production build, 507 unit tests and both offline smoke paths passed locally. Cloudflare publication runs independently of GitHub Pages.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 
