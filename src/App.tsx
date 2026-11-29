@@ -1039,7 +1039,9 @@ export default function App({
         <section className="panel panel-pad">
           <div className="panel-title">
             <h3>{t("Issues")}</h3>
-            <span className="tag amber">{result.issues.length}</span>
+            {result.issues.length > 0 && (
+              <span className="tag amber">{result.issues.length}</span>
+            )}
           </div>
           {result.issues.length ? (
             result.issues.map((issue) => (
@@ -1078,10 +1080,20 @@ export default function App({
             <h3>{t("History & Issues")}</h3>
             <button
               className="button"
-              onClick={() => void projectHistory(project.id).then(setRevisions)}
+              onClick={() => {
+                const projectId = project.id;
+                void projectHistory(projectId)
+                  .then((history) => {
+                    if (latest.current.id === projectId) setRevisions(history);
+                  })
+                  .catch((error: Error) => {
+                    if (latest.current.id === projectId)
+                      setError(error.message);
+                  });
+              }}
             >
               <RefreshCw size={15} />
-              {t("History")}
+              {t("Refresh revisions")}
             </button>
           </div>
           <div className="history-list">
@@ -1120,8 +1132,9 @@ export default function App({
             ))}
           </div>
           <Notice>
-            Local revisions and undo history. Export a project backup for
-            recovery on another device.
+            {t(
+              "Local revisions and undo history. Export a project backup for recovery on another device.",
+            )}
           </Notice>
         </section>
       </>
@@ -1223,6 +1236,8 @@ export default function App({
     );
   }
   const current = routes.find((r) => r.id === route) ?? routes[0];
+  const showWorkspaceInspector =
+    route !== "history" && Boolean(selectedObject || showTrace);
   return (
     <LanguageContext.Provider value={locale}>
       <div
@@ -1649,7 +1664,7 @@ export default function App({
           <div
             className={
               "workspace-content " +
-              (selectedObject || showTrace ? "with-inspector " : "") +
+              (showWorkspaceInspector ? "with-inspector " : "") +
               (route === "diagram" ? "topology-workspace " : "") +
               (route === "overview" ? "overview-workspace" : "")
             }
@@ -2154,8 +2169,8 @@ export default function App({
                   )}
                   {route === "history" && (
                     <>
-                      <WorkspaceRecording locale={locale} recording="history" />
                       {historyPage()}
+                      <WorkspaceRecording locale={locale} recording="history" />
                     </>
                   )}
                   {route === "settings" && (
@@ -2329,7 +2344,7 @@ export default function App({
                 </>
               )}
             </main>
-            {(selectedObject || showTrace) && (
+            {showWorkspaceInspector && (
               <aside className="inspector">
                 <ResizeHandle
                   value={inspectorWidth}

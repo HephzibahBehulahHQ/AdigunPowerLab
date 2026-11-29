@@ -154,6 +154,9 @@ export function RevisionComparison({
   const [selected, setSelected] = useState<string[]>([]);
   const [error, setError] = useState("");
   const baseline = revisions.find((item) => String(item.revision) === revision);
+  const earlier = revisions.filter(
+    (item) => item.revision !== project.revision,
+  );
   const differences = baseline ? compareProjectInputs(project, baseline) : [];
   return (
     <section className="panel panel-pad">
@@ -161,6 +164,7 @@ export function RevisionComparison({
       <Field label={t("Earlier revision")}>
         <select
           value={revision}
+          disabled={earlier.length === 0}
           onChange={(e) => {
             setRevision(e.target.value);
             setSelected([]);
@@ -168,15 +172,20 @@ export function RevisionComparison({
           }}
         >
           <option value="">{t("Select a revision")}</option>
-          {revisions
-            .filter((item) => item.revision !== project.revision)
-            .map((item) => (
-              <option key={item.revision} value={item.revision}>
-                {item.revision} · {new Date(item.updatedAt).toLocaleString()}
-              </option>
-            ))}
+          {earlier.map((item) => (
+            <option key={item.revision} value={item.revision}>
+              {item.revision} · {new Date(item.updatedAt).toLocaleString()}
+            </option>
+          ))}
         </select>
       </Field>
+      {earlier.length === 0 && (
+        <p>
+          {t(
+            "Save a project change to create an earlier revision for comparison.",
+          )}
+        </p>
+      )}
       {baseline && (
         <>
           <p>

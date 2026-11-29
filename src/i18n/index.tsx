@@ -1490,6 +1490,16 @@ Object.assign(words, {
       "Àtúnṣe abẹ́lé àti ìtàn dápadà. Gba ẹ̀dà iṣẹ́ fún dídápadà lórí ẹ̀rọ mìíràn.",
       "Local revisions and undo history. Export project backup to recover am for another device.",
     ],
+  "Refresh revisions": [
+    "Revisionen aktualisieren",
+    "Ṣe àtúnṣe àkójọ ẹ̀dà",
+    "Refresh di revisions",
+  ],
+  "Save a project change to create an earlier revision for comparison.": [
+    "Speichern Sie eine Projektänderung, damit ein früherer Stand zum Vergleich verfügbar ist.",
+    "Fi ìyípadà iṣẹ́ pamọ́ kí ẹ̀dà àtijọ́ lè wà fún àfiwé.",
+    "Save one project change so earlier revision go dey for comparison.",
+  ],
   "These are opt-in analytical cases with entered assumptions and independent expected results. They are saved as new projects.":
     [
       "Diese freiwillig geöffneten Rechenbeispiele enthalten eingegebene Annahmen und unabhängige Sollwerte. Sie werden als neue Projekte gespeichert.",

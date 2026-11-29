@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "In History & Issues, save a project change before comparing revisions. Use Refresh revisions to reload the saved list and play the walkthrough below it.":
+    [
+      "Speichern Sie vor dem Vergleich eine Projektänderung. Aktualisieren Sie die Liste der gespeicherten Revisionen und sehen Sie das Video darunter an.",
+      "Nínú History & Issues, fi ìyípadà iṣẹ́ pamọ́ kí o tó fi ẹ̀dà wé ara wọn. Lo Refresh revisions láti tún àkójọ gbé wọlé, kí o sì wo fídíò ní ìsàlẹ̀.",
+      "For History & Issues, save one project change before you compare revisions. Use Refresh revisions to reload di saved list and play di video below am.",
+    ],
   "In Engineering Reference, use the Three-phase AC current button below the equations to open T04 and check the worked example in the video.":
     [
       "In der technischen Referenz öffnet die Schaltfläche für Drehstrom unter den Formeln T04. Prüfen Sie dort das Beispiel aus dem Video.",

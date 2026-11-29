@@ -52,6 +52,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Open Project in the header. New project creates a named blank workspace; Open project lists saved workspaces. Choose one to continue that saved project.",
       "Rename project changes the active name. Duplicate project opens an independent copy so you can keep a separate study. Close project saves the active workspace and opens a blank one.",
       "Save stores the current engineering project in this browser. Export project downloads its engineering JSON. Import project first previews and validates a file, then lets you create a new project, merge into the current project or replace its contents. Read the preview and warnings before applying it.",
+      "In History & Issues, save a project change before comparing revisions. Use Refresh revisions to reload the saved list and play the walkthrough below it.",
       "Revision history opens History & Issues. Move to trash removes the active project after confirmation; use Open project then Restore from trash to recover it. Save a workspace backup in Settings before moving work to another browser or device.",
     ],
     route: "overview",
