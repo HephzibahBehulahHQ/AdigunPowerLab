@@ -214,6 +214,59 @@ export const tesysGv2meBreakers = (
     readiness: "inventory-and-diagram-only",
   };
 });
+export const tesysGv3pBreakers = (
+  [
+    [13, 9],
+    [18, 12],
+    [25, 17],
+    [32, 23],
+    [40, 30],
+    [50, 37],
+    [65, 48],
+    [73, 62],
+    [80, 70],
+  ] as const
+).map(([thermalMaxA, thermalMinA]) => {
+  const model = `GV3P${thermalMaxA}`;
+  return {
+    id: `schneider-electric:${model.toLowerCase()}`,
+    manufacturer: "Schneider Electric",
+    model,
+    orderCode: model,
+    category: "protection-devices" as const,
+    function: "motor-protection-circuit-breaker" as const,
+    connection: "ac" as const,
+    terminals: [1, 2, 3].flatMap((pole) => [
+      {
+        id: `pole-${pole}-top`,
+        group: `pole-${pole}`,
+        interface: "ac-line",
+        connector: `${2 * pole - 1}/L${pole} EverLink terminal`,
+      },
+      {
+        id: `pole-${pole}-bottom`,
+        group: `pole-${pole}`,
+        interface: "ac-line",
+        connector: `${2 * pole}/T${pole} EverLink terminal`,
+      },
+    ]),
+    ratings: { thermalMinA, thermalMaxA, poles: 3 },
+    conditions: { frequencyHz: [50, 60] },
+    modelMapping: null,
+    source: {
+      url: `https://www.se.com/us/en/product/${model}/`,
+      revision: "Schneider Electric online article data",
+      page: 1,
+      pageLabel: "Product specifications",
+    },
+    missingFields: [
+      "article-specific-magnetic-trip-verification",
+      "verified-protection-model-mapping",
+    ],
+    readiness: "inventory-and-diagram-only",
+  };
+});
+
 // The iC60H order and terminal table is on p. 12; Icn is on p. 11.
 export const ic60hBreakers = acti9Breakers("iC60H");
 
@@ -3434,6 +3487,7 @@ export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
   ...tesysGv2meBreakers,
+  ...tesysGv3pBreakers,
   ...iidRccbs,
   ...iswSwitches,
   ...iemMeters,
