@@ -12,7 +12,56 @@
   background: #090b18d9;
 }
 .product-account h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: 0;
+}
+.product-account h2 svg {
+  flex-shrink: 0;
+  color: var(--cyan);
+}
+.topbar .powerlab-account-launch {
+  width: auto;
+  min-width: 36px;
+  height: 36px;
+  gap: 0.4rem;
+  padding-inline: 0.65rem;
+  border-color: color-mix(in srgb, var(--cyan) 60%, var(--border));
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  font-weight: 650;
+}
+@media (max-width: 800px) {
+  .topbar .powerlab-account-launch {
+    width: 36px;
+    padding: 0;
+  }
+  .topbar .powerlab-account-launch span {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .topbar:has(.powerlab-account-launch) {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .topbar:has(.powerlab-account-launch) .brand h1 {
+    font-size: 15px;
+  }
+  .topbar:has(.powerlab-account-launch) .language-select {
+    width: 54px !important;
+  }
+  .topbar:has(.powerlab-account-launch) .project-switch > span {
+    width: 0;
+  }
+  .topbar:has(.powerlab-account-launch) .project-switch > svg:first-child {
+    display: block;
+  }
+  .topbar:has(.powerlab-account-launch) .project-switch > svg:last-child,
+  .topbar:has(.powerlab-account-launch) .powergrid-entry > span {
+    display: none;
+  }
 }
 .product-account label {
   display: grid;

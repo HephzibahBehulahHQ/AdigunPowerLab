@@ -25,6 +25,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Open Project in the toolbar. New starts a named project; Open returns to saved projects. Rename and Duplicate help organize separate studies.",
       "Open Settings and enter the supply, voltage, timezone and currency. Choose Add load to enter equipment from its nameplate or measurement.",
       "Use the left navigation to change workspaces. Collapse groups or open the navigation button on a small screen. Select a load to inspect it; Calculation trace explains its result.",
+      "On the public site, use the Account button in the top bar to open sign-in. On small screens, look for the person icon next to POWERGRID LAB.",
     ],
     example:
       "For a small workshop, enter the lights and heater first. Check installed power, design demand and daily energy in Overview before adding more equipment.",

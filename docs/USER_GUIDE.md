@@ -1,5 +1,7 @@
 # AdigunPowerLab user guide
 
+On the public site, select **Account** in the top bar to open sign-in. On a narrow screen, the person icon next to **POWERGRID LAB** opens the same form.
+
 ## POWERGRID LAB — Milestone 1
 
 Select **POWERGRID LAB →** at the right side of the top bar or open the exact address `#POWERGRID`. Refresh keeps the lab open; browser Back and Forward follow route changes. This workspace uses a separate versioned local save and does not edit the active customer project. Its schematic follows generation → step-up transformer → transmission → step-down transformer → distribution → consumer.

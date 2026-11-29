@@ -968,6 +968,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí Ètò kí o tẹ ìpèsè, fọ́ltèjì, agbègbè àkókò àti owó sílẹ̀. Yan Fi ẹrù kún láti tẹ dátà ẹ̀rọ láti àkọlé ẹ̀rọ tàbí ìwọ̀n rẹ̀ sílẹ̀.",
       "Open Settings and enter supply, voltage, timezone and currency. Choose Add load to enter equipment data from the nameplate or measurement.",
     ],
+  "On the public site, use the Account button in the top bar to open sign-in. On small screens, look for the person icon next to POWERGRID LAB.":
+    [
+      "Öffnen Sie auf der öffentlichen Website die Anmeldung über die Kontoschaltfläche oben. Auf kleinen Bildschirmen steht das Personensymbol neben POWERGRID LAB.",
+      "Lórí ojúlé gbangba, lo bọ́tìnì Àkọọ́lẹ̀ lókè láti wọlé. Lórí ojú-ìbojú kékeré, wo àmì ènìyàn lẹ́gbẹ̀ẹ́ POWERGRID LAB.",
+      "For di public site, use Account button for di top bar to open sign-in. For small screen, look for di person icon beside POWERGRID LAB.",
+    ],
   "Use the left navigation to change workspaces. Collapse groups or open the navigation button on a small screen. Select a load to inspect it; Calculation trace explains its result.":
     [
       "Wechseln Sie über die linke Navigation den Arbeitsbereich. Klappen Sie Gruppen ein oder öffnen Sie auf kleinen Bildschirmen die Navigationstaste. Wählen Sie eine Last zur Prüfung; der Berechnungsnachweis erklärt ihr Ergebnis.",

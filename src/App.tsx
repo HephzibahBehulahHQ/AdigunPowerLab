@@ -1329,10 +1329,13 @@ export default function App({
               aria-haspopup="dialog"
             >
               <CircleUserRound size={20} aria-hidden="true" />
+              <span>{t("Account")}</span>
             </button>
           )}
           <button
             className="powergrid-entry"
+            aria-label="POWERGRID LAB"
+            title="POWERGRID LAB"
             onClick={() => go("powergrid")}
             aria-current={route === "powergrid" ? "page" : undefined}
           >
