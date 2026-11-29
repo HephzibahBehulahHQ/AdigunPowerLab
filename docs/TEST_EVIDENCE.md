@@ -1,5 +1,9 @@
 # Test evidence
 
+### Account control visibility
+
+TypeScript and the production build passed. Chromium verified that Account and POWERGRID LAB are fully visible and do not overlap at widths of 1,440, 768, 450, 390 and 320 pixels. The two production cases cover opening sign-in and the icon in the automatically opened dialog.
+
 ### Component Bank navigation
 
 TypeScript and 20 Help search tests passed. Chromium opened Component Bank from the Workspace sidebar, resolved `#/library`, and verified manufacturer search, per-record exports and reusable library operations.

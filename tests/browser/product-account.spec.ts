@@ -1,35 +1,70 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const production = "https://adigunpowerlab.hephzibahbehulah.com";
 
 test.use({ serviceWorkers: "block" });
 
-test("the production account icon opens sign-in during a guest trial", async ({
-  page,
-  baseURL,
-}) => {
+async function serveAccountPage(
+  page: Page,
+  baseURL: string | undefined,
+  remainingMs: number,
+) {
   await page.route(`${production}/**`, async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/api/account") {
       expect(route.request().postDataJSON()).toEqual({ step: "guest" });
-      await route.fulfill({ json: { step: "guest", remainingMs: 240_000 } });
+      await route.fulfill({ json: { step: "guest", remainingMs } });
       return;
     }
     const localUrl = new URL(`${url.pathname}${url.search}`, baseURL);
     const response = await route.fetch({ url: localUrl.href });
     await route.fulfill({ response });
   });
+}
 
+test("the production Account control stays visible and opens sign-in", async ({
+  page,
+  baseURL,
+}) => {
+  await serveAccountPage(page, baseURL, 240_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(production);
-  const account = page.getByRole("banner").getByRole("button", {
+  const header = page.getByRole("banner");
+  const account = header.getByRole("button", {
     name: "Account",
     exact: true,
   });
+  await expect(account.getByText("Account", { exact: true })).toBeVisible();
   await expect(account.locator("svg")).toBeVisible();
+  const powergrid = header.getByRole("button", {
+    name: "POWERGRID LAB",
+    exact: true,
+  });
+  for (const width of [1440, 768, 450, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(account).toBeInViewport({ ratio: 1 });
+    await expect(powergrid).toBeInViewport({ ratio: 1 });
+    const accountBounds = await account.boundingBox();
+    const powergridBounds = await powergrid.boundingBox();
+    expect(accountBounds!.x + accountBounds!.width).toBeLessThanOrEqual(
+      powergridBounds!.x,
+    );
+  }
   await account.click();
   const dialog = page.getByRole("dialog", { name: "AdigunPowerLab account" });
   await expect(dialog.getByLabel("Email", { exact: true })).toBeVisible();
   await expect(
     dialog.getByRole("button", { name: "Send email code" }),
   ).toBeVisible();
+});
+
+test("the automatically opened sign-in dialog also shows the Account icon", async ({
+  page,
+  baseURL,
+}) => {
+  await serveAccountPage(page, baseURL, 0);
+  await page.goto(production);
+  const dialog = page.getByRole("dialog", { name: "AdigunPowerLab account" });
+  await expect(dialog.getByRole("heading").locator("svg")).toBeVisible();
+  await expect(dialog.getByLabel("Email", { exact: true })).toBeVisible();
 });
