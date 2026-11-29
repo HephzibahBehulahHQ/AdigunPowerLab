@@ -2576,7 +2576,7 @@ details p {
     width: 83px;
     font-size: 10px;
   }
-  .topbar > .icon-button {
+  .topbar > .icon-button:not(.powerlab-account-launch) {
     display: none;
   }
   .sidebar {
