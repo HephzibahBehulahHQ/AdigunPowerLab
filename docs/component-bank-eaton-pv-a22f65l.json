@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "eaton:pv-32a22f65l",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-32A22F65L",
+      "orderCode": "PV-32A22F65L",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 32,
+        "voltageV": 1500,
+        "preArcingI2tA2s": 1650,
+        "totalI2tA2s": 3990,
+        "lossAt70PercentW": 2.7,
+        "lossAtRatedCurrentW": 6.7,
+        "breakingCapacityKA": 50,
+        "bodyDiameterMm": 22,
+        "bodyLengthMm": 65
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1500,
+        "currentType": "DC",
+        "operatingClass": "gPV",
+        "compatibleFuseHolder": "CHPV22-65"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 47,
+        "pageLabel": "47"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-35a22f65l",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-35A22F65L",
+      "orderCode": "PV-35A22F65L",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 35,
+        "voltageV": 1500,
+        "preArcingI2tA2s": 2900,
+        "totalI2tA2s": 7080,
+        "lossAt70PercentW": 2.5,
+        "lossAtRatedCurrentW": 6.1,
+        "breakingCapacityKA": 50,
+        "bodyDiameterMm": 22,
+        "bodyLengthMm": 65
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1500,
+        "currentType": "DC",
+        "operatingClass": "gPV",
+        "compatibleFuseHolder": "CHPV22-65"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 47,
+        "pageLabel": "47"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-40a22f65l",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-40A22F65L",
+      "orderCode": "PV-40A22F65L",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 40,
+        "voltageV": 1500,
+        "preArcingI2tA2s": 3450,
+        "totalI2tA2s": 8310,
+        "lossAt70PercentW": 3,
+        "lossAtRatedCurrentW": 7.3,
+        "breakingCapacityKA": 50,
+        "bodyDiameterMm": 22,
+        "bodyLengthMm": 65
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1500,
+        "currentType": "DC",
+        "operatingClass": "gPV",
+        "compatibleFuseHolder": "CHPV22-65"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 47,
+        "pageLabel": "47"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-45a22f65l",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-45A22F65L",
+      "orderCode": "PV-45A22F65L",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 45,
+        "voltageV": 1500,
+        "preArcingI2tA2s": 4600,
+        "totalI2tA2s": 11100,
+        "lossAt70PercentW": 3.4,
+        "lossAtRatedCurrentW": 8.3,
+        "breakingCapacityKA": 50,
+        "bodyDiameterMm": 22,
+        "bodyLengthMm": 65
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1500,
+        "currentType": "DC",
+        "operatingClass": "gPV",
+        "compatibleFuseHolder": "CHPV22-65"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 47,
+        "pageLabel": "47"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-50a22f65l",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-50A22F65L",
+      "orderCode": "PV-50A22F65L",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 50,
+        "voltageV": 1500,
+        "preArcingI2tA2s": 6600,
+        "totalI2tA2s": 16000,
+        "lossAt70PercentW": 3.8,
+        "lossAtRatedCurrentW": 9.3,
+        "breakingCapacityKA": 50,
+        "bodyDiameterMm": 22,
+        "bodyLengthMm": 65
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1500,
+        "currentType": "DC",
+        "operatingClass": "gPV",
+        "compatibleFuseHolder": "CHPV22-65"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 47,
+        "pageLabel": "47"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}
