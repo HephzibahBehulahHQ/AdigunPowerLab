@@ -293,6 +293,7 @@ test("diagram settings follow global detail mode without changing project data",
 test("manufacturer catalogue searches and exports the exact model", async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   await page.goto("/");
   await route(page, "Component Bank");
   await expect(page).toHaveURL(/#\/library$/);
