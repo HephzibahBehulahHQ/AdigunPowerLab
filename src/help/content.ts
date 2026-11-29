@@ -419,6 +419,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     steps: [
       "Search or filter the library, mark favorites, create a sourced record or save an existing load as a template. Check generic starting assumptions before use.",
       "In Manufacturer equipment, search by maker or model and review or export the sourced record. PV modules can be applied in the PV worksheet.",
+      "Open Component Bank under Workspace to browse manufacturer records or manage your equipment library.",
       "Open Source, terminals and model readiness to review source revision, documented terminal groups, calculation inputs and missing fields.",
       "For shielded cables, inspect the braid ends and any separate PE core in the terminal list.",
       "Compare the voltage, cross-section and protective-earth core of exact LAPP cable articles before adding them to a diagram.",

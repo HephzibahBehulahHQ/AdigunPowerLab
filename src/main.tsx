@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
+import { mountProductAccount } from "./product-account.js";
 class Boundary extends React.Component<
   { children: React.ReactNode },
   { error: string }
@@ -32,9 +33,17 @@ class Boundary extends React.Component<
     );
   }
 }
+const productAccountsEnabled =
+  location.hostname === "adigunpowerlab.hephzibahbehulah.com" ||
+  import.meta.env.VITE_PRODUCT_ACCOUNTS === "true";
+
 createRoot(document.getElementById("root")!).render(
   <Boundary>
-    <App />
+    <App
+      accountLauncherRef={
+        productAccountsEnabled ? mountProductAccount : undefined
+      }
+    />
   </Boundary>,
 );
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

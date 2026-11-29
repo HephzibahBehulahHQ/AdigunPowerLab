@@ -1,5 +1,15 @@
 # Test evidence
 
+### Component Bank navigation
+
+TypeScript and 20 Help search tests passed. Chromium opened Component Bank from the Workspace sidebar, resolved `#/library`, and verified manufacturer search, per-record exports and reusable library operations.
+
+The first GitHub browser run exposed an outdated visual-menu grouping expectation and a timeout in the multi-export catalogue scenario. The corrected Overview and catalogue cases both passed in Chromium.
+
+### Cloudflare publication
+
+The workflow YAML parsed successfully. TypeScript and the production build passed locally. A mocked production response verified the commit marker, homepage and bundle byte checks, and guest account status request. Exact-main validation run 46189636076 passed, and the Cloudflare job in release run 46190506997 verified public revision `c3e380883c3d1e46d036eeada953cdd46b691b81`. Chrome confirmed the public top-bar Account icon and sign-in form.
+
 ### Combined-cycle release browser gate correction
 
 Exact main cd84e34 stopped in [run 44941752932](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/44941752932) with the Settings restore region already unmounted. The restore workflow opens the restored active project and routes to Overview. The corrected case waits for a saved initial project and for Overview after restore, then verifies the saved transmission case and its separate recovered copy. TypeScript and three consecutive focused Windows Chromium assertions passed. The local runner stalled during teardown.

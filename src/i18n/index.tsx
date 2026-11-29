@@ -68,6 +68,7 @@ const words: Record<string, [string, string, string]> = {
     "Scenarios & Optimization",
   ],
   "Costs & Carbon": ["Kosten & CO₂", "Owó àti erogba", "Cost & Carbon"],
+  "Component Bank": ["Komponentenbank", "Àkójọ ẹ̀yà", "Component Bank"],
   "Equipment Library": [
     "Gerätebibliothek",
     "Àkójọpọ̀ ohun èlò",
@@ -89,6 +90,7 @@ const words: Record<string, [string, string, string]> = {
     "History & Issues",
   ],
   Settings: ["Einstellungen", "Ètò", "Settings"],
+  Account: ["Konto", "Àkọọ́lẹ̀", "Account"],
   Workspace: ["Arbeitsbereich", "Ibùdó iṣẹ́", "Workspace"],
   Engineering: ["Elektrotechnik", "Ìmọ̀ ẹ̀rọ", "Engineering"],
   "Energy & Planning": [
