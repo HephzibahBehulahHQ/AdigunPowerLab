@@ -14,7 +14,7 @@ The exercise assumes a balanced three-phase system, constant transmitted real po
 
 Start a project or review its results at the top of Overview. The photo and video section follows the project controls and links directly to POWERGRID LAB and the feeder calculator.
 
-Open **Overview** and scroll to **PowerGrid learning**. The section pairs credited photographs of a Bonneville hydro generator, the Al Ameen substation and a distribution transformer with links to the transmission-loss and radial-feeder calculations. Select **Play documentary video** to load the source-linked Garrison Dam time lapse; video playback starts only after selection. Captions and credits identify the material. Photos and footage are visual references, not this project's readings, live telemetry, connection evidence or proof of present site conditions.
+Open **Overview** and scroll to **PowerGrid learning**. The section pairs credited photographs of a Bonneville hydro generator, the Al Ameen substation and a distribution transformer with links to the transmission-loss and radial-feeder calculations. Select **Watch on DVIDS** to open the Garrison Dam time lapse on the official video page. Captions and credits identify the material. Photos and footage are visual references, not this project's readings, live telemetry, connection evidence or proof of present site conditions.
 
 ### Hydro station inspection
 

@@ -1157,14 +1157,11 @@ test("Overview pairs credited facility photos and documentary video with working
       .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
   }
-  const videoFrame = feature.locator(".pg-home-video-frame");
-  await expect(videoFrame.locator("iframe")).toHaveCount(0);
-  await videoFrame
-    .getByRole("button", { name: "Play documentary video", exact: true })
-    .click();
-  await expect(videoFrame.locator("iframe")).toHaveAttribute(
-    "src",
-    "https://www.dvidshub.net/video/embed/1014627",
+  await expect(
+    feature.getByRole("link", { name: "Watch on DVIDS" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.dvidshub.net/video/1014627/garrison-dam-powerhouse-time-lapse",
   );
   await expect(feature).toContainText(
     "does not show turbine internals or measured generation",

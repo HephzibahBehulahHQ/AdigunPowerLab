@@ -123,7 +123,7 @@ test("POWERGRID Help explains the Overview references and station model in four 
       "Search help",
       "POWERGRID LAB: compare transmission voltage",
       "Adjust Azimuth, Elevation and Zoom",
-      "Play documentary video",
+      "Watch on DVIDS",
     ],
     [
       "de",
@@ -131,7 +131,7 @@ test("POWERGRID Help explains the Overview references and station model in four 
       "Hilfe durchsuchen",
       "POWERGRID LAB: Übertragungsspannung vergleichen",
       "Ändern Sie Azimut, Neigung und Zoom",
-      "Dokumentarvideo abspielen",
+      "Auf DVIDS ansehen",
     ],
     [
       "yo",
@@ -139,7 +139,7 @@ test("POWERGRID Help explains the Overview references and station model in four 
       "Wá ìrànlọ́wọ́",
       "POWERGRID LAB: Fi foliteji gbigbe wé",
       "Ṣàtúnṣe Azimuth, Elevation àti Zoom",
-      "Play documentary video",
+      "Wo fídíò lórí DVIDS",
     ],
     [
       "pcm",
@@ -147,7 +147,7 @@ test("POWERGRID Help explains the Overview references and station model in four 
       "Search help",
       "POWERGRID LAB: Compare transmission voltage",
       "Adjust Azimuth, Elevation and Zoom",
-      "Play documentary video",
+      "Watch for DVIDS",
     ],
   ]) {
     await page.locator(".language-select").selectOption(locale);
