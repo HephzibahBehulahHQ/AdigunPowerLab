@@ -1168,6 +1168,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Yan L1, L2 tàbí L3 fún waya AC. Ebute méjèèjì lórí pole breaker kan gbọdọ̀ lo phase kan náà.",
       "Choose L1, L2 or L3 for AC line wire. Both terminals for one breaker pole must use di same phase.",
     ],
+  "Play the walkthrough below the studio to fit the Workshop reference diagram and export it as an SVG.":
+    [
+      "Das Video unter dem Studio zeigt, wie Sie das Werkstattdiagramm einpassen und als SVG exportieren.",
+      "Wo fídíò lábẹ́ studio láti lo Fit fún diagram Workshop kí o sì gbé e jáde gẹ́gẹ́ bí SVG.",
+      "Play di video under di studio to fit di Workshop diagram and export am as SVG.",
+    ],
   "Use zoom, fit, labels, notes, manual positions or auto-layout to make the diagram readable. Export SVG or PDF for a copy of the displayed diagram.":
     [
       "Nutzen Sie Zoom, Einpassen, Beschriftungen, Notizen, manuelle Positionen oder automatisches Layout für ein lesbares Diagramm. Exportieren Sie SVG oder PDF als Kopie der angezeigten Darstellung.",

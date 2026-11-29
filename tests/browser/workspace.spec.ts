@@ -1032,12 +1032,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to the equipment library",
     },
     {
-      route: "diagram",
-      title: "Trace the supply in a single-line diagram",
-      clip: "902345",
-      action: "Go to the diagram",
-    },
-    {
       route: "simulation",
       title: "Find the hours with highest demand",
       clip: "993768",
@@ -1102,6 +1096,10 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    {
+      route: "diagram",
+      title: "Watch how to trace and export a single-line diagram",
+    },
     { route: "boards", title: "Watch how to assign a load to a circuit" },
     { route: "loads", title: "Watch how energy duty changes a load schedule" },
     { route: "reports", title: "Watch the report workflow" },

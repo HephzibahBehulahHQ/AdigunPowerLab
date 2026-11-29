@@ -176,6 +176,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "An isolated chain of identical PV modules shows its string voltage and current at standard test conditions in the inspector.",
       "String nameplate power is the number of wired modules times the published power per module.",
       "Use zoom, fit, labels, notes, manual positions or auto-layout to make the diagram readable. Export SVG or PDF for a copy of the displayed diagram.",
+      "Play the walkthrough below the studio to fit the Workshop reference diagram and export it as an SVG.",
       "Open Analytical spatial view for orbit, elevation, zoom, board isolation and the hourly cursor. Selecting an object there highlights the same object in the single-line diagram and inspector. Pause flow animation when needed. Chart tables provide the underlying values.",
     ],
     example:
