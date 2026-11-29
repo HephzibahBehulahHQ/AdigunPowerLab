@@ -45,6 +45,7 @@ import {
   innomoticsSdMotors,
   eatonPvA10Fuses,
   eatonPvA10F85LFuses,
+  eatonPvA22F65LFuses,
   pvModules,
 } from "../src/data/componentBank";
 import { createProject, validateProjectImport } from "../src/domain/project";
@@ -929,6 +930,31 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("Eaton PV-A22F65L exports the published 70 percent power-loss value", () => {
+  expect(eatonPvA22F65LFuses.map(({ orderCode }) => orderCode)).toEqual([
+    "PV-32A22F65L",
+    "PV-35A22F65L",
+    "PV-40A22F65L",
+    "PV-45A22F65L",
+    "PV-50A22F65L",
+  ]);
+  const batch = JSON.parse(
+    readFileSync(
+      new URL("../docs/component-bank-eaton-pv-a22f65l.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const fuse = batch.entries.at(-1);
+  expect(fuse.ratings).toMatchObject({
+    voltageV: 1500,
+    breakingCapacityKA: 50,
+    lossAt70PercentW: 3.8,
+    lossAtRatedCurrentW: 9.3,
+  });
+  expect(fuse.conditions).not.toHaveProperty("breakingCapacityTimeConstantMs");
+  expect(fuse.missingFields).toContain("breaking-capacity-test-time-constant");
 });
 
 test("Eaton PV-A10F85L preserves exact identifiers and breaking conditions", () => {

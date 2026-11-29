@@ -291,6 +291,65 @@ export const eatonPvA10F85LFuses = (
   },
 );
 
+export const eatonPvA22F65LFuses = (
+  [
+    [32, 1650, 3990, 2.7, 6.7],
+    [35, 2900, 7080, 2.5, 6.1],
+    [40, 3450, 8310, 3, 7.3],
+    [45, 4600, 11100, 3.4, 8.3],
+    [50, 6600, 16000, 3.8, 9.3],
+  ] as const
+).map(
+  ([
+    ratedCurrentA,
+    preArcingI2tA2s,
+    totalI2tA2s,
+    lossAt70PercentW,
+    lossAtRatedCurrentW,
+  ]) => {
+    const orderCode = `PV-${ratedCurrentA}A22F65L`;
+    return {
+      id: `eaton:${orderCode.toLowerCase()}`,
+      manufacturer: "Eaton Bussmann",
+      model: orderCode,
+      orderCode,
+      category: "protection-devices" as const,
+      function: "photovoltaic-fuse-link" as const,
+      connection: "dc" as const,
+      terminals: [1, 2].map((end) => ({
+        id: `end-${end}`,
+        group: `end-${end}`,
+        interface: "fuse-end",
+        connector: "ferrule end",
+      })),
+      ratings: {
+        ratedCurrentA,
+        voltageV: 1500,
+        preArcingI2tA2s,
+        totalI2tA2s,
+        lossAt70PercentW,
+        lossAtRatedCurrentW,
+        breakingCapacityKA: 50,
+        bodyDiameterMm: 22,
+        bodyLengthMm: 65,
+      },
+      conditions: {
+        totalI2tTestVoltageV: 1500,
+        currentType: "DC",
+        operatingClass: "gPV",
+        compatibleFuseHolder: "CHPV22-65",
+      },
+      modelMapping: null,
+      source: { ...eatonPvA10F85LFuses[0].source, page: 47, pageLabel: "47" },
+      missingFields: [
+        "verified-protection-model-mapping",
+        "breaking-capacity-test-time-constant",
+      ],
+      readiness: "inventory-and-diagram-only",
+    };
+  },
+);
+
 export const ic60nBreakers = acti9Breakers("iC60N");
 
 // Screw-clamp GV2ME references in the TeSys enclosed starters selection table.
@@ -3717,6 +3776,7 @@ export const componentBank = [
   ...ic60nBreakers,
   ...eatonPvA10Fuses,
   ...eatonPvA10F85LFuses,
+  ...eatonPvA22F65LFuses,
   ...tesysGv2meBreakers,
   ...tesysGv3pBreakers,
   ...iidRccbs,

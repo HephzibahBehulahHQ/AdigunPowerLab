@@ -914,3 +914,5 @@ Innomotics SD candidate: TypeScript, 71 focused catalogue and Help tests, and ex
 Eaton PV-A10 candidate: TypeScript, 72 focused catalogue and Help tests, and export parity for 1,866 records passed. Coverage includes the three termination variants and existing photovoltaic string calculations.
 
 Eaton PV-A10F85L candidate: TypeScript, 73 focused catalogue and Help tests, and export parity for 1,878 records passed.
+
+Eaton PV-A22F65L candidate: TypeScript, 74 focused catalogue and Help tests, and export parity for 1,883 records passed.
