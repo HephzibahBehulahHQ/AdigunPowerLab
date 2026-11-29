@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "distinctRecords": 1901,
+  "distinctRecords": 1925,
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 1887
+    "inventory-and-diagram-only": 1911
   },
   "categories": [
     {
@@ -52,8 +52,8 @@
     {
       "category": "protection-devices",
       "target": 800,
-      "records": 773,
-      "remaining": 27
+      "records": 797,
+      "remaining": 3
     },
     {
       "category": "switching-and-transfer-equipment",

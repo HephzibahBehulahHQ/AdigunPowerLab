@@ -423,6 +423,73 @@ export const eatonPvXlFuses = (
     }),
 );
 
+export const eatonPv2XlFuses = (
+  [
+    [125, 2200, 15000, 18, 44],
+    [160, 5000, 32000, 19, 48],
+    [200, 8800, 51000, 23, 57],
+    [250, 16600, 85000, 28, 70],
+  ] as const
+).flatMap(
+  ([
+    ratedCurrentA,
+    preArcingI2tA2s,
+    totalI2tA2s,
+    lossAt70PercentW,
+    lossAtRatedCurrentW,
+  ]) =>
+    (
+      [
+        ["-15", "blade terminal", "top", null],
+        ["-U-15", "blade terminal", null, null],
+        ["-B-15", "bolted terminal", "side", "2XL"],
+        ["-BU-15", "bolted terminal", null, "2XL"],
+        ["-3B-15", "bolted terminal", "side", "3L"],
+        ["-3BU-15", "bolted terminal", null, "3L"],
+      ] as const
+    ).map(([suffix, connector, indicatorPosition, boltPattern]) => {
+      const orderCode = `PV-${ratedCurrentA}A-2XL${suffix}`;
+      return {
+        id: `eaton:${orderCode.toLowerCase()}`,
+        manufacturer: "Eaton Bussmann",
+        model: orderCode,
+        orderCode,
+        category: "protection-devices" as const,
+        function: "photovoltaic-fuse-link" as const,
+        connection: "dc" as const,
+        terminals: [1, 2].map((end) => ({
+          id: `end-${end}`,
+          group: `end-${end}`,
+          interface: "fuse-end",
+          connector,
+        })),
+        ratings: {
+          ratedCurrentA,
+          voltageV: 1500,
+          breakingCapacityKA: 30,
+          preArcingI2tA2s,
+          totalI2tA2s,
+          lossAt70PercentW,
+          lossAtRatedCurrentW,
+        },
+        conditions: {
+          currentType: "DC",
+          totalI2tTestVoltageV: 1500,
+          frameSize: "2XL",
+          indicatorPosition: indicatorPosition ?? "none",
+          ...(boltPattern ? { boltPattern } : {}),
+        },
+        modelMapping: null,
+        source: eatonPvXlFuses[0].source,
+        missingFields: [
+          "verified-protection-model-mapping",
+          "breaking-capacity-test-time-constant",
+        ],
+        readiness: "inventory-and-diagram-only",
+      };
+    }),
+);
+
 export const ic60nBreakers = acti9Breakers("iC60N");
 
 // Screw-clamp GV2ME references in the TeSys enclosed starters selection table.
@@ -3851,6 +3918,7 @@ export const componentBank = [
   ...eatonPvA10F85LFuses,
   ...eatonPvA22F65LFuses,
   ...eatonPvXlFuses,
+  ...eatonPv2XlFuses,
   ...tesysGv2meBreakers,
   ...tesysGv3pBreakers,
   ...iidRccbs,
