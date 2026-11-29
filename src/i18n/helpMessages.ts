@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Export Eaton PV-30A10F85L and find the breaking capacity and its test time constant.":
+    [
+      "Exportieren Sie Eaton PV-30A10F85L und suchen Sie das Ausschaltvermögen und die Zeitkonstante der Prüfung.",
+      "Ṣe àgbéjáde Eaton PV-30A10F85L kí o sì wá agbára ìgé àti time constant ìdánwò rẹ̀.",
+      "Export Eaton PV-30A10F85L and find di breaking capacity and di test time constant.",
+    ],
   "Compare the ferrule, bolt-fixing and crimp terminals on Eaton PV-A10 fuses with the same current rating.":
     [
       "Vergleichen Sie die Hülsen-, Schraub- und Crimpanschlüsse von Eaton-PV-A10-Sicherungen mit gleichem Bemessungsstrom.",

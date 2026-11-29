@@ -912,3 +912,5 @@ TeSys GV3P candidate: TypeScript, 70 focused component-bank and Help tests, and 
 Innomotics SD candidate: TypeScript, 71 focused catalogue and Help tests, and export parity for 1,824 records passed. The regression checks exact article codes, output ratings, and explicit terminal gaps.
 
 Eaton PV-A10 candidate: TypeScript, 72 focused catalogue and Help tests, and export parity for 1,866 records passed. Coverage includes the three termination variants and existing photovoltaic string calculations.
+
+Eaton PV-A10F85L candidate: TypeScript, 73 focused catalogue and Help tests, and export parity for 1,878 records passed.
