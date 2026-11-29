@@ -259,6 +259,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     steps: [
       "Choose the motor, transformer, generator, inverter or UPS worksheet that matches your question. Enter the stated units and the rating basis.",
       "Use Source register to record actual source ratings, derating, evidence, served boundary and any verified overload envelope.",
+      "Play the walkthrough below the motor worksheets to compare staggered and simultaneous starts using the same two motors.",
       "Review continuous kW, kVA, phase current and starting capacity independently. Island, transfer and black-start entries describe evidence; they do not switch equipment.",
     ],
     example:

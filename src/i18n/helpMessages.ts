@@ -1280,6 +1280,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Lo Àkọsílẹ̀ orísun láti kọ ìwọ̀n orísun gidi, ìdínkù agbára, ẹ̀rí, ààlà ìpèsè àti ààlà ẹrù àṣejù tí a ti fìdí múlẹ̀ sílẹ̀.",
       "Use Source register to record actual source ratings, derating, evidence, served boundary and any verified overload envelope.",
     ],
+  "Play the walkthrough below the motor worksheets to compare staggered and simultaneous starts using the same two motors.":
+    [
+      "Das Video unter den Motorrechnern vergleicht den gestaffelten und gleichzeitigen Start derselben zwei Motoren.",
+      "Wo fídíò lábẹ́ àwọn ìṣírò mọ́tò láti fi ìbẹ̀rẹ̀ lọ́kọ̀ọ̀kan àti ìbẹ̀rẹ̀ papọ̀ fún mọ́tò méjì wé ara wọn.",
+      "Play di video under di motor worksheets to compare one-at-a-time and together starts for di same two motors.",
+    ],
   "Review continuous kW, kVA, phase current and starting capacity independently. Island, transfer and black-start entries describe evidence; they do not switch equipment.":
     [
       "Prüfen Sie Dauerleistung in kW, kVA, Phasenstrom und Anlaufkapazität unabhängig voneinander. Einträge zu Inselbetrieb, Umschaltung und Schwarzstart beschreiben Nachweise; sie schalten keine Geräte.",

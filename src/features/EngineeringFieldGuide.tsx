@@ -254,34 +254,6 @@ const cases = {
       ],
     },
   },
-  motors: {
-    clip: "848540",
-    slug: "age-maintainers-generator-repair-b-roll",
-    image: "hydro-powerhouse-generator.png",
-    credit: "Constantine Bambakidis · U.S. Air Force",
-    copy: {
-      en: [
-        "Inspect a motor and its supply",
-        "Watch a generator motor replacement",
-        "Open Motor start sequence. Compare starting several motors together with starting them one at a time.",
-      ],
-      de: [
-        "Motor und Versorgung untersuchen",
-        "Motorwechsel an einem Generator ansehen",
-        "Öffnen Sie die Motoranlaufsequenz. Vergleichen Sie gleichzeitige und aufeinanderfolgende Starts.",
-      ],
-      yo: [
-        "Ṣàyẹ̀wò mọ́tò àti orísun agbára rẹ̀",
-        "Wo bí wọ́n ṣe rọ́pò mọ́tò generator",
-        "Ṣí ìṣírò ìtòlẹ́sẹẹsẹ ìbẹ̀rẹ̀ mọ́tò. Wé bíbẹ̀rẹ̀ wọn papọ̀ àti bíbẹ̀rẹ̀ wọn lọ́kọ̀ọ̀kan.",
-      ],
-      pcm: [
-        "Inspect motor and di supply",
-        "Watch how dem change generator motor",
-        "Open Motor start sequence. Compare starting plenty motors together with starting dem one by one.",
-      ],
-    },
-  },
 } satisfies Record<
   string,
   {

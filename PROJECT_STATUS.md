@@ -22,7 +22,11 @@ The simulator, advanced schedules and measured interval tools come first. The wa
 
 ## Cables & Protection walkthrough
 
-The worksheets and feeder assessment come first. The local walkthrough compares calculated DC voltage drop and loop loss with two values of return conductor resistance and the same 10 A. Publication is pending.
+The worksheets and feeder assessment come first. The local walkthrough compares calculated DC voltage drop and loop loss with two values of return conductor resistance and the same 10 A. PR #300 published revision `3a81a54` in run 46256949726. Chrome confirmed live playback at 390 px.
+
+## Motors & Supply walkthrough
+
+The motor worksheets open with the start sequence example available. The local walkthrough compares two identical motors starting together and one at a time. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

@@ -1047,12 +1047,6 @@ test("engineering field guides link footage to the calculator", async ({
       title: "Fit charging into the parking window",
       clip: "373814",
     },
-    {
-      route: "motors",
-      title: "Inspect a motor and its supply",
-      clip: "848540",
-      input: "Identical motors to start",
-    },
   ]) {
     await page.goto(`/#/${lesson.route}`);
     const guide = page.getByRole("region", { name: lesson.title });
@@ -1085,6 +1079,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "motors", title: "Watch two motor start sequences" },
     {
       route: "cables",
       title: "Watch how return resistance changes DC voltage drop",
