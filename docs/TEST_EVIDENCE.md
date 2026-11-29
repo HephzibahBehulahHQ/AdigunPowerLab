@@ -889,5 +889,12 @@ TypeScript, 24 catalogue tests and Chromium 24 V DC to 120 V AC lookup passed.
 - Catalogue export `--check` passed for 1,696 records. A temporary stale-manifest probe returned an error identifying the coverage file and left the tracked manifest unchanged.
 - LAPP CLASSIC 130 H: TypeScript and 42 component-bank tests passed. CSV and JSON match all 85 records. The regression verifies the three corrected diameters and G/X terminal differences.
 - Chromium on the production build verified article 1123115, its 9 mm diameter and a JSON download with all 14 numbered conductor ends and source page 4.
+- Linergy LGY410028: TypeScript and all 43 component-bank tests passed. The regression verifies four isolated groups of seven screw connections, both hole diameters, withstand ratings and CSV/JSON parity.
+- Chromium verified LGY410028's 3 kA for 1 s display and JSON export of 28 terminals with the phase-assignment gap recorded.
+- Linergy batch candidate `7dc8b47`: `node node_modules/typescript/bin/tsc --noEmit` and all 46 tests in `tests/componentBank.test.ts` passed. The tests check each new model's per-pole connector counts, diameters, current, short-time withstand and source page, plus batch CSV/JSON parity.
+- Neutral-strip candidate `eb519a7` passed TypeScript. The focused component-bank suite passed 47 tests including neutral-node grouping and export parity. `node scripts/export-component-bank.mjs --check` matched all 1,788 records.
+- Neutral wiring candidate `d36dbbf` passed all 47 focused Component Bank tests, including an RCD neutral-to-strip connection and rejection of an RCD line-to-strip connection. The export check matched all 1,788 records.
+- The 1,785-record candidate `2b2cb05` produced 3,570 individual CSV and JSON documents. The audit compared index IDs in catalogue order, parsed every JSON record and compared every CSV with its single-record serialization. All pairs matched.
+- Candidate `0182a66` passed all 498 local tests with `node node_modules/vitest/vitest.mjs run --maxWorkers 2`. An earlier unconstrained Windows run timed out in two PDF tests, which passed on an isolated rerun.
 - `node scripts/export-component-bank.mjs` verified each of the 1,624 catalogue records belongs to exactly one export batch. Regeneration produced no differences in the tracked exports.
 - Candidate d6e148e: generated individual exports for all 1,200 records and compared every CSV and JSON to its source record. All 2,400 files and the 1,200-ID index matched.
