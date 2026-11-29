@@ -169,40 +169,6 @@ const cases = {
       pcm: "Open di equipment library",
     },
   },
-  simulation: {
-    clip: "993768",
-    slug: "usace-powerhouses-support-grid-demands-during-2026-winter-storm",
-    image: "powergrid/field-photos/hydro-generator.jpg",
-    credit: "U.S. Army Corps of Engineers",
-    copy: {
-      en: [
-        "Find the hours with highest demand",
-        "Watch powerhouses respond to winter grid demand",
-        "Run the simulation for a project with scheduled loads. Find the peak on the demand chart and inspect the loads running at that time.",
-      ],
-      de: [
-        "Stunden mit höchster Nachfrage finden",
-        "Kraftwerke bei winterlicher Netzlast ansehen",
-        "Simulieren Sie ein Projekt mit geplanten Lasten. Finden Sie die Lastspitze und prüfen Sie die dann aktiven Verbraucher.",
-      ],
-      yo: [
-        "Wá àkókò tí ìbéèrè agbára ga jù",
-        "Wo bí ilé amúná ṣe dáhùn sí ìbéèrè ní òtútù",
-        "Ṣe ìdánwò pẹ̀lú ẹrù tí a ṣètò. Wá ibi tí ìbéèrè ga jù, kí o sì wo ẹrù tó ń ṣiṣẹ́ ní àkókò yẹn.",
-      ],
-      pcm: [
-        "Find di hours wey demand high pass",
-        "Watch how powerhouses respond to winter grid demand",
-        "Run simulation with scheduled loads. Find di demand peak and check di loads wey dey run dat time.",
-      ],
-    },
-    action: {
-      en: "Go to the simulation",
-      de: "Zur Simulation",
-      yo: "Lọ sí ìdánwò",
-      pcm: "Open di simulation",
-    },
-  },
   quality: {
     clip: "-Cp9guj0B_M",
     slug: "",

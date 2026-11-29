@@ -1832,11 +1832,6 @@ export default function App({
                   )}
                   {route === "simulation" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
                       <div id="engineering-calculator" tabIndex={-1}>
                         <Simulation
                           project={project}
@@ -1871,6 +1866,10 @@ export default function App({
                           detailMode={detailMode}
                         />
                       </Suspense>
+                      <WorkspaceRecording
+                        locale={locale}
+                        recording="simulation"
+                      />
                     </>
                   )}
                   {route === "motors" && (

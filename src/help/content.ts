@@ -203,6 +203,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Calculate an actual date range or import measured power intervals.",
     steps: [
       "Choose the date range and check the project timezone before running. Cancel stops a new run; a previous completed run retains its own dates. Use Play/Pause, step and speed controls to inspect it.",
+      "Play the walkthrough below the simulation workspace to run one day, read peak demand and daily energy, and export the series.",
       "Advanced planning supports operating windows, weekdays, seasons, holidays, timed cycles and start events. Review a proposed flexible schedule before applying it.",
       "Measured intervals imports CSV: map timestamp and power columns, choose W or kW and enter interval minutes. Timestamps need Z or a UTC offset. Preview, then Save measured data; Reopen saved measurements restores it.",
     ],

@@ -1032,12 +1032,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to the equipment library",
     },
     {
-      route: "simulation",
-      title: "Find the hours with highest demand",
-      clip: "993768",
-      action: "Go to the simulation",
-    },
-    {
       route: "quality",
       title: "Compare capacitor bank demand",
       clip: "-Cp9guj0B_M",
@@ -1096,6 +1090,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "simulation", title: "Watch a one-day demand simulation" },
     {
       route: "diagram",
       title: "Watch how to trace and export a single-line diagram",

@@ -14,7 +14,11 @@ Board and circuit controls come first. The walkthrough below the workspace shows
 
 ## Single-Line Studio walkthrough
 
-The diagram and spatial tabs come first. The local walkthrough uses the Workshop reference case and its actual SVG export. Browser capture verified that the SVG includes the workshop motor and lighting. Publication is pending.
+The diagram and spatial tabs come first. The local walkthrough uses the Workshop reference case and its actual SVG export. PR #298 published revision `4e8790d` in run 46252100909. Chrome confirmed live playback at 390 px.
+
+## Schedules & Simulation walkthrough
+
+The simulator, advanced schedules and measured interval tools come first. The walkthrough below them uses the heater from the Load Schedule exercise to show the difference between peak power and energy over a calendar day. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 
