@@ -58,7 +58,11 @@ The engineering report and customer bill controls come first. Each tab has a loc
 
 ## Engineering Reference walkthrough
 
-The equations come first and link directly to T04. The local recording compares the balanced three-phase calculation with the actual worksheet result. Publication is pending.
+The equations come first and link directly to T04. The local recording compares the balanced three-phase calculation with the actual worksheet result. PR #309 published revision `4e292b7`. Main validation run 46278762530 passed and Chrome confirmed live playback at 390 px. The signed-out Account prompt gated live worksheet navigation.
+
+## Revision History walkthrough
+
+The comparison and saved revisions come first. When there is no earlier revision, the page explains how to create one. The refresh action reloads revisions for the active project. Revision History keeps the full viewport when a load is selected elsewhere. The bundled walkthrough remains below the list. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

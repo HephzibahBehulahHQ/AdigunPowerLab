@@ -1065,10 +1065,15 @@ test("workspace walkthroughs play their bundled recordings", async ({
   ]) {
     await page.goto(`/#/${route}`);
     if (route === "history") {
+      await page.setViewportSize({ width: 390, height: 900 });
       await page.reload();
-      await expect(
-        page.getByLabel("Earlier revision").locator('option:not([value=""])'),
-      ).not.toHaveCount(0);
+      const earlier = page.getByLabel("Earlier revision");
+      await expect(earlier).toBeEnabled();
+      await earlier.selectOption({ index: 1 });
+      await expect(page.getByText(/^\d+ changed fields$/)).toBeVisible();
+      await expect(page.locator(".workspace-content")).not.toHaveClass(
+        /with-inspector/,
+      );
     }
     const video = page.getByRole("region", { name: title }).locator("video");
     await expect(video).toBeVisible();
