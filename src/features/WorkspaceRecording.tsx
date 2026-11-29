@@ -297,7 +297,35 @@ const quality = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const tools = {
+  en: [
+    "Watch how power factor changes current",
+    "Search for T03 and load the single-phase worked example",
+    "At 2.3 kW and 230 V, calculate with displacement power factors of 1 and 0.8",
+    "Compare 10 A and 12.5 A at the same real power",
+  ],
+  de: [
+    "Einfluss des Leistungsfaktors auf den Strom ansehen",
+    "T03 suchen und das Einphasenbeispiel laden",
+    "Bei 2,3 kW und 230 V mit Verschiebungsfaktoren von 1 und 0,8 rechnen",
+    "10 A und 12,5 A bei gleicher Wirkleistung vergleichen",
+  ],
+  yo: [
+    "Wo bí power factor ṣe yí current padà",
+    "Wá T03 kí o sì mú àpẹẹrẹ single-phase wọlé",
+    "Ní 2.3 kW àti 230 V, ṣe ìṣírò pẹ̀lú displacement power factor 1 àti 0.8",
+    "Wé 10 A àti 12.5 A ní real power kan náà",
+  ],
+  pcm: [
+    "Watch how power factor change current",
+    "Find T03 and load di single-phase worked example",
+    "For 2.3 kW and 230 V, calculate with displacement power factor 1 and 0.8",
+    "Compare 10 A and 12.5 A for di same real power",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  tools: { asset: "engineering-toolbox", steps: tools },
   quality: { asset: "power-quality", steps: quality },
   motors: { asset: "motors-supply", steps: motors },
   cables: { asset: "cables-protection", steps: cables },

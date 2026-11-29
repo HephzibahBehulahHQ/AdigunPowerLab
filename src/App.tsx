@@ -1882,17 +1882,6 @@ export default function App({
                   )}
                   {["cables", "motors", "quality", "tools"].includes(route) && (
                     <>
-                      {route === "tools" && (
-                        <EngineeringFieldGuide
-                          key={route}
-                          route={route}
-                          locale={locale}
-                          onOpenCalculator={() => {
-                            setToolId("T03");
-                            setToolRequest((request) => request + 1);
-                          }}
-                        />
-                      )}
                       <div id="engineering-calculator" tabIndex={-1}>
                         <Toolbox
                           detailMode={detailMode}
@@ -1938,6 +1927,9 @@ export default function App({
                   )}
                   {route === "quality" && (
                     <WorkspaceRecording locale={locale} recording="quality" />
+                  )}
+                  {route === "tools" && (
+                    <WorkspaceRecording locale={locale} recording="tools" />
                   )}
                   {route === "renewables" && (
                     <>

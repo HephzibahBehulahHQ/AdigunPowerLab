@@ -345,9 +345,6 @@ export function Toolbox({
             <div className="large-icon">
               <Calculator size={38} />
             </div>
-            <span className="eyebrow">
-              ADIGUNPOWERLAB / {tools.length} METHODS
-            </span>
             <h2>{t("Engineering Toolbox")}</h2>
             <p>{t("Configure source and evidence")}</p>
             <div className="category-chips">

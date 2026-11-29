@@ -1002,12 +1002,6 @@ test("engineering field guides link footage to the calculator", async ({
 }) => {
   for (const lesson of [
     {
-      route: "tools",
-      title: "Predict a current reading",
-      clip: "ak5tdw3Hz-U",
-      input: "Terminal voltage",
-    },
-    {
       route: "reference",
       title: "Use the three-phase power equation",
       clip: "hxQqrNV8l3c",
@@ -1054,11 +1048,6 @@ test("engineering field guides link footage to the calculator", async ({
       .getByRole("button", { name: lesson.action ?? "Go to the calculator" })
       .click();
     await expect(page.locator("#engineering-calculator")).toBeFocused();
-    if (lesson.input) {
-      await expect(
-        page.locator("#engineering-calculator").getByLabel(lesson.input),
-      ).toBeVisible();
-    }
     await expect(page).toHaveURL(new RegExp(`#/${lesson.route}$`));
   }
 });
@@ -1073,6 +1062,7 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    { route: "tools", title: "Watch how power factor changes current" },
     { route: "quality", title: "Watch a power-factor correction comparison" },
     { route: "motors", title: "Watch two motor start sequences" },
     {

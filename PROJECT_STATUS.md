@@ -30,7 +30,11 @@ The motor worksheets open with the start sequence example available. The local w
 
 ## Power Quality walkthrough
 
-Power-factor correction opens first. The local walkthrough compares compensation and line current for two displacement power factor targets with the same 10 kW load. Publication is pending.
+Power-factor correction opens first. The local walkthrough compares compensation and line current for two displacement power factor targets with the same 10 kW load. PR #302 published revision `fe69585`. Main validation run 46260788169 passed, and Chrome confirmed live playback at 390 px.
+
+## Engineering Toolbox walkthrough
+
+The searchable worksheets come first. A local recording shows how to find T03 and compare calculated current for two displacement power factors. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 
