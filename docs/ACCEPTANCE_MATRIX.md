@@ -464,6 +464,8 @@ Fourteen TeSys GV2ME references preserve the thermal adjustment ranges and label
 
 Nine TeSys GV3P references preserve thermal adjustment ranges and labelled EverLink terminal pairs. Article-specific magnetic trip verification and calculation mapping remain pending.
 
+Three Innomotics SD records preserve exact article codes and documented 50 Hz power, efficiency, power factor, and dual-voltage ratings. Article-specific terminals, rated current, loaded speed, and model mappings remain pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.

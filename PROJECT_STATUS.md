@@ -566,3 +566,4 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Five APC Easy UPS SRV towers add manufacturer-rated VA/W and separate AC connector entries. The next candidate contains 1,798 records.
 - Fourteen TeSys GV2ME motor-protection breakers add documented thermal setting ranges and three pairs of labelled screw terminals. The candidate contains 1,812 records.
 - Nine TeSys GV3P breakers add documented thermal adjustment ranges and three pairs of EverLink terminals. The candidate contains 1,821 records.
+- Three Innomotics SD articles add 50 Hz shaft power, voltage, efficiency, and power factor ratings. The 1,824-record candidate leaves unverified terminal layouts, current, and loaded speed open.

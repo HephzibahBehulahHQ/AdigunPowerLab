@@ -567,10 +567,9 @@ export function ManufacturerEquipmentCatalogue({
                     {point.lineVoltageV.join("/")} V · {point.frequencyHz} Hz
                   </dt>
                   <dd>
-                    {point.lineCurrentA
-                      .map((current) => format.format(current))
-                      .join("/")}{" "}
-                    A · {format.format(point.speedRpm)} rpm
+                    {"lineCurrentA" in point
+                      ? `${point.lineCurrentA.map((current) => format.format(current)).join("/")} A · ${format.format(point.speedRpm)} rpm`
+                      : `η ${format.format(point.efficiencyPercent)}% · cos φ ${format.format(point.powerFactor)}`}
                   </dd>
                 </div>
               ))}

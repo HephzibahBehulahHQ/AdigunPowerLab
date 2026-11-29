@@ -3125,6 +3125,97 @@ export const philipsDn145bPsuDownlights = (
   },
 );
 
+const innomoticsTenderPath =
+  "https://ausschreibungstexte.siemens.com/tiplv/Data/E/Drive_Technology%2C_Automat/Dr/Low_/I/1LE1_-_INNOMOTICS_GP_and_INNOMOTICS_SD_standard_motors_%280%2C/I";
+
+export const innomoticsSdMotors = (
+  [
+    [
+      "1LE1503-0CC33-4AA4",
+      "6",
+      "9FQE4YD5CSP4QC8GAJNRF72Y4C",
+      0.25,
+      6,
+      68.6,
+      0.69,
+      "IE3",
+    ],
+    [
+      "1LE1503-0EC03-4AA4",
+      "6",
+      "9FQE4YD5CSP4QC8GAJNRF72Y4C",
+      0.75,
+      6,
+      78.9,
+      0.7,
+      "IE3",
+    ],
+    [
+      "1LE1504-3AA03-4AA4",
+      "2",
+      "HVT8GHVAWMTMVFSCP1DTHS657W",
+      110,
+      2,
+      96,
+      0.89,
+      "IE4",
+    ],
+  ] as const
+).map(
+  ([
+    orderCode,
+    section,
+    documentId,
+    shaftOutputKW,
+    poles,
+    efficiencyPercent,
+    powerFactor,
+    efficiencyClass,
+  ]) => ({
+    id: `innomotics:${orderCode.toLowerCase()}`,
+    manufacturer: "Innomotics",
+    model: orderCode,
+    orderCode,
+    category: "motors-and-motor-driven-equipment" as const,
+    function: "three-phase-induction-motor" as const,
+    connection: "ac" as const,
+    terminals: [],
+    ratings: {
+      shaftOutputKW,
+      poles,
+      ingressProtection: "IP55",
+      operatingPoints: [
+        {
+          frequencyHz: 50,
+          lineVoltageV: [400, 690],
+          powerFactor,
+          efficiencyPercent,
+        },
+      ],
+    },
+    conditions: {
+      duty: "S1",
+      phases: 3,
+      efficiencyClass,
+      windingConnection: "400 V delta / 690 V star",
+    },
+    modelMapping: null,
+    source: {
+      url: `${innomoticsTenderPath}/${section}/Motor__DPMD_AAF229_001_000__kW_at_DOL_operation%2C__DPMD_AAD769_001_000__housing%2C_FS___DPMD_AAA726_001_000_%2C__DPMD_ACB254_001_000_%2C__DPMD_AA/%28LV_${documentId}_${orderCode}%29`,
+      revision: "Siemens tender specification for Innomotics SD",
+      page: 1,
+      pageLabel: "Article specification",
+    },
+    missingFields: [
+      "rated-line-current",
+      "loaded-shaft-speed",
+      "article-specific-terminal-layout",
+      "verified-motor-model-mapping",
+    ],
+    readiness: "inventory-and-diagram-only",
+  }),
+);
+
 export const wegW22Motors = [
   {
     id: "weg:15833976",
@@ -3526,6 +3617,7 @@ export const componentBank = [
   ...philipsDn145bDownlights,
   ...philipsDn145bPsuDownlights,
   ...wegW22Motors,
+  ...innomoticsSdMotors,
   ...wegW22NemaMotors,
   ...chromaloxStripHeaters,
   ...stamfordAs480Regulators,

@@ -42,6 +42,7 @@ import {
   philipsDn145bPsuDownlights,
   chromaloxStripHeaters,
   wegW22NemaMotors,
+  innomoticsSdMotors,
   pvModules,
 } from "../src/data/componentBank";
 import { createProject, validateProjectImport } from "../src/domain/project";
@@ -926,6 +927,27 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("Innomotics SD ratings preserve exact articles and explicit terminal gaps", () => {
+  expect(
+    innomoticsSdMotors.map(({ orderCode, ratings }) => [
+      orderCode,
+      ratings.shaftOutputKW,
+    ]),
+  ).toEqual([
+    ["1LE1503-0CC33-4AA4", 0.25],
+    ["1LE1503-0EC03-4AA4", 0.75],
+    ["1LE1504-3AA03-4AA4", 110],
+  ]);
+  for (const motor of innomoticsSdMotors) {
+    expect(motor.ratings.operatingPoints[0]).toMatchObject({
+      frequencyHz: 50,
+      lineVoltageV: [400, 690],
+    });
+    expect(motor.terminals).toEqual([]);
+    expect(motor.missingFields).toContain("article-specific-terminal-layout");
+  }
 });
 
 test("TeSys GV2ME references preserve the thermal adjustment and terminal pairs", () => {
