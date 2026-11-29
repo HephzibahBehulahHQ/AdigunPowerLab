@@ -18,7 +18,11 @@ The diagram and spatial tabs come first. The local walkthrough uses the Workshop
 
 ## Schedules & Simulation walkthrough
 
-The simulator, advanced schedules and measured interval tools come first. The walkthrough below them uses the heater from the Load Schedule exercise to show the difference between peak power and energy over a calendar day. Publication is pending.
+The simulator, advanced schedules and measured interval tools come first. The walkthrough uses the heater from the Load Schedule exercise to show the difference between peak power and energy over a calendar day. PR #299 published revision `f6b5162` in run 46254776612. Chrome confirmed live playback at 390 px.
+
+## Cables & Protection walkthrough
+
+The worksheets and feeder assessment come first. The local walkthrough compares calculated DC voltage drop and loop loss with two values of return conductor resistance and the same 10 A. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

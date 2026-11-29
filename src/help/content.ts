@@ -232,6 +232,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Assess a feeder or use a cable/protection worksheet with your actual evidence.",
     steps: [
       "Open Feeder assessment and select the actual source-to-load route. Enter conductor impedance, ampacity and the conditions supporting those values.",
+      "Play the walkthrough below the worksheets and feeder assessment to compare DC voltage drop and loop loss when return resistance changes.",
       "Review voltage drop, losses and capacity separately, including running and starting assumptions. Missing evidence produces an incomplete check.",
       "Use the cable and protection worksheets for a specific calculation. Read the method and source conditions; a computed value is not installation certification.",
     ],

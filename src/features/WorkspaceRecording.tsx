@@ -216,7 +216,35 @@ const simulation = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const cables = {
+  en: [
+    "Watch how return resistance changes DC voltage drop",
+    "Open DC complete-loop voltage drop and load the worked example",
+    "Keep current at 10 A and raise return resistance from 0.4 to 0.8 Ω",
+    "Compare 8 to 12 V of drop and 80 to 120 W of conductor loss",
+  ],
+  de: [
+    "Einfluss des Rückleiterwiderstands auf den Gleichspannungsfall ansehen",
+    "Den Rechner für den Gleichspannungsfall im Stromkreis öffnen und das Beispiel laden",
+    "Den Strom bei 10 A halten und den Rückleiterwiderstand von 0,4 auf 0,8 Ω erhöhen",
+    "8 und 12 V Spannungsfall sowie 80 und 120 W Leitungsverlust vergleichen",
+  ],
+  yo: [
+    "Wo bí return resistance ṣe yí DC voltage drop padà",
+    "Ṣí DC complete-loop voltage drop kí o sì mú àpẹẹrẹ wọlé",
+    "Fi current sí 10 A kí o sì gbé return resistance láti 0.4 sí 0.8 Ω",
+    "Wé voltage drop 8 sí 12 V àti conductor loss 80 sí 120 W",
+  ],
+  pcm: [
+    "Watch how return resistance change DC voltage drop",
+    "Open DC complete-loop voltage drop and load di worked example",
+    "Leave current for 10 A and raise return resistance from 0.4 to 0.8 Ω",
+    "Compare drop from 8 to 12 V and conductor loss from 80 to 120 W",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  cables: { asset: "cables-protection", steps: cables },
   simulation: { asset: "schedules-simulation", steps: simulation },
   diagram: { asset: "single-line-studio", steps: diagram },
   boards: { asset: "boards-circuits", steps: boards },
