@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "innomotics:1le1503-0cc33-4aa4",
+      "manufacturer": "Innomotics",
+      "model": "1LE1503-0CC33-4AA4",
+      "orderCode": "1LE1503-0CC33-4AA4",
+      "category": "motors-and-motor-driven-equipment",
+      "function": "three-phase-induction-motor",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "u1",
+          "group": "U",
+          "interface": "motor-winding-lead",
+          "connector": "U1 winding terminal"
+        },
+        {
+          "id": "u2",
+          "group": "U",
+          "interface": "motor-winding-lead",
+          "connector": "U2 winding terminal"
+        },
+        {
+          "id": "v1",
+          "group": "V",
+          "interface": "motor-winding-lead",
+          "connector": "V1 winding terminal"
+        },
+        {
+          "id": "v2",
+          "group": "V",
+          "interface": "motor-winding-lead",
+          "connector": "V2 winding terminal"
+        },
+        {
+          "id": "w1",
+          "group": "W",
+          "interface": "motor-winding-lead",
+          "connector": "W1 winding terminal"
+        },
+        {
+          "id": "w2",
+          "group": "W",
+          "interface": "motor-winding-lead",
+          "connector": "W2 winding terminal"
+        }
+      ],
+      "ratings": {
+        "shaftOutputKW": 0.25,
+        "poles": 6,
+        "ingressProtection": "IP55",
+        "operatingPoints": [
+          {
+            "frequencyHz": 50,
+            "lineVoltageV": [
+              400,
+              690
+            ],
+            "powerFactor": 0.69,
+            "efficiencyPercent": 68.6
+          }
+        ]
+      },
+      "conditions": {
+        "duty": "S1",
+        "phases": 3,
+        "efficiencyClass": "IE3",
+        "windingConnection": "400 V delta / 690 V star"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://ausschreibungstexte.siemens.com/tiplv/Data/E/Drive_Technology%2C_Automat/Dr/Low_/I/1LE1_-_INNOMOTICS_GP_and_INNOMOTICS_SD_standard_motors_%280%2C/I/6/Motor__DPMD_AAF229_001_000__kW_at_DOL_operation%2C__DPMD_AAD769_001_000__housing%2C_FS___DPMD_AAA726_001_000_%2C__DPMD_ACB254_001_000_%2C__DPMD_AA/%28LV_9FQE4YD5CSP4QC8GAJNRF72Y4C_1LE1503-0CC33-4AA4%29",
+        "revision": "Siemens tender specification for Innomotics SD",
+        "page": 1,
+        "pageLabel": "Article specification"
+      },
+      "missingFields": [
+        "rated-line-current",
+        "loaded-shaft-speed",
+        "article-specific-terminal-layout",
+        "verified-motor-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "innomotics:1le1503-0ec03-4aa4",
+      "manufacturer": "Innomotics",
+      "model": "1LE1503-0EC03-4AA4",
+      "orderCode": "1LE1503-0EC03-4AA4",
+      "category": "motors-and-motor-driven-equipment",
+      "function": "three-phase-induction-motor",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "u1",
+          "group": "U",
+          "interface": "motor-winding-lead",
+          "connector": "U1 winding terminal"
+        },
+        {
+          "id": "u2",
+          "group": "U",
+          "interface": "motor-winding-lead",
+          "connector": "U2 winding terminal"
+        },
+        {
+          "id": "v1",
+          "group": "V",
+          "interface": "motor-winding-lead",
+          "connector": "V1 winding terminal"
+        },
+        {
+          "id": "v2",
+          "group": "V",
+          "interface": "motor-winding-lead",
+          "connector": "V2 winding terminal"
+        },
+        {
+          "id": "w1",
+          "group": "W",
+          "interface": "motor-winding-lead",
+          "connector": "W1 winding terminal"
+        },
+        {
+          "id": "w2",
+          "group": "W",
+          "interface": "motor-winding-lead",
+          "connector": "W2 winding terminal"
+        }
+      ],
+      "ratings": {
+        "shaftOutputKW": 0.75,
+        "poles": 6,
+        "ingressProtection": "IP55",
+        "operatingPoints": [
+          {
+            "frequencyHz": 50,
+            "lineVoltageV": [
+              400,
+              690
+            ],
+            "powerFactor": 0.7,
+            "efficiencyPercent": 78.9
+          }
+        ]
+      },
+      "conditions": {
+        "duty": "S1",
+        "phases": 3,
+        "efficiencyClass": "IE3",
+        "windingConnection": "400 V delta / 690 V star"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://ausschreibungstexte.siemens.com/tiplv/Data/E/Drive_Technology%2C_Automat/Dr/Low_/I/1LE1_-_INNOMOTICS_GP_and_INNOMOTICS_SD_standard_motors_%280%2C/I/6/Motor__DPMD_AAF229_001_000__kW_at_DOL_operation%2C__DPMD_AAD769_001_000__housing%2C_FS___DPMD_AAA726_001_000_%2C__DPMD_ACB254_001_000_%2C__DPMD_AA/%28LV_9FQE4YD5CSP4QC8GAJNRF72Y4C_1LE1503-0EC03-4AA4%29",
+        "revision": "Siemens tender specification for Innomotics SD",
+        "page": 1,
+        "pageLabel": "Article specification"
+      },
+      "missingFields": [
+        "rated-line-current",
+        "loaded-shaft-speed",
+        "article-specific-terminal-layout",
+        "verified-motor-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "innomotics:1le1504-3aa03-4aa4",
+      "manufacturer": "Innomotics",
+      "model": "1LE1504-3AA03-4AA4",
+      "orderCode": "1LE1504-3AA03-4AA4",
+      "category": "motors-and-motor-driven-equipment",
+      "function": "three-phase-induction-motor",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "u1",
+          "group": "U",
+          "interface": "motor-winding-lead",
+          "connector": "U1 winding terminal"
+        },
+        {
+          "id": "u2",
+          "group": "U",
+          "interface": "motor-winding-lead",
+          "connector": "U2 winding terminal"
+        },
+        {
+          "id": "v1",
+          "group": "V",
+          "interface": "motor-winding-lead",
+          "connector": "V1 winding terminal"
+        },
+        {
+          "id": "v2",
+          "group": "V",
+          "interface": "motor-winding-lead",
+          "connector": "V2 winding terminal"
+        },
+        {
+          "id": "w1",
+          "group": "W",
+          "interface": "motor-winding-lead",
+          "connector": "W1 winding terminal"
+        },
+        {
+          "id": "w2",
+          "group": "W",
+          "interface": "motor-winding-lead",
+          "connector": "W2 winding terminal"
+        }
+      ],
+      "ratings": {
+        "shaftOutputKW": 110,
+        "poles": 2,
+        "ingressProtection": "IP55",
+        "operatingPoints": [
+          {
+            "frequencyHz": 50,
+            "lineVoltageV": [
+              400,
+              690
+            ],
+            "powerFactor": 0.89,
+            "efficiencyPercent": 96
+          }
+        ]
+      },
+      "conditions": {
+        "duty": "S1",
+        "phases": 3,
+        "efficiencyClass": "IE4",
+        "windingConnection": "400 V delta / 690 V star"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://ausschreibungstexte.siemens.com/tiplv/Data/E/Drive_Technology%2C_Automat/Dr/Low_/I/1LE1_-_INNOMOTICS_GP_and_INNOMOTICS_SD_standard_motors_%280%2C/I/2/Motor__DPMD_AAF229_001_000__kW_at_DOL_operation%2C__DPMD_AAD769_001_000__housing%2C_FS___DPMD_AAA726_001_000_%2C__DPMD_ACB254_001_000_%2C__DPMD_AA/%28LV_HVT8GHVAWMTMVFSCP1DTHS657W_1LE1504-3AA03-4AA4%29",
+        "revision": "Siemens tender specification for Innomotics SD",
+        "page": 1,
+        "pageLabel": "Article specification"
+      },
+      "missingFields": [
+        "rated-line-current",
+        "loaded-shaft-speed",
+        "article-specific-terminal-layout",
+        "verified-motor-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}
