@@ -1203,6 +1203,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Yan àkókò ọjọ́ kí o sì ṣàyẹ̀wò agbègbè àkókò iṣẹ́ ṣáájú ìṣirò. Fagilé dá ìṣirò tuntun dúró; ìṣirò tí ó ti parí tẹ́lẹ̀ pa ọjọ́ tirẹ̀ mọ́. Lo Ṣiṣẹ́/Dúró, ìgbésẹ̀ àti ìdarí ìyára láti ṣàyẹ̀wò rẹ̀.",
       "Choose date range and check project timezone before you run am. Cancel stops new run; completed run keeps its own dates. Use Play/Pause, step and speed controls to inspect am.",
     ],
+  "Play the walkthrough below the simulation workspace to run one day, read peak demand and daily energy, and export the series.":
+    [
+      "Das Video unter der Simulation zeigt einen Tageslauf, das Ablesen von Spitzenleistung und Tagesenergie sowie den Datenexport.",
+      "Wo fídíò lábẹ́ simulation láti ṣe ìṣírò ọjọ́ kan, ka peak demand àti energy ojoojúmọ́, kí o sì gbé series jáde.",
+      "Play di video under di simulation workspace to run one day, read peak demand and energy, and export di series.",
+    ],
   "Advanced planning supports operating windows, weekdays, seasons, holidays, timed cycles and start events. Review a proposed flexible schedule before applying it.":
     [
       "Die erweiterte Planung unterstützt Betriebsfenster, Wochentage, Jahreszeiten, Feiertage, zeitgesteuerte Zyklen und Startereignisse. Prüfen Sie einen vorgeschlagenen flexiblen Zeitplan vor dem Anwenden.",

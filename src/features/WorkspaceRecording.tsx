@@ -189,7 +189,35 @@ const diagram = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const simulation = {
+  en: [
+    "Watch a one-day demand simulation",
+    "Use the 2.3 kW heater with eight scheduled hours and full duty",
+    "Run one calendar day and compare 2.3 kW peak demand with 18.4 kWh of energy",
+    "Choose Export series to inspect the time intervals in a CSV",
+  ],
+  de: [
+    "Lastsimulation für einen Tag ansehen",
+    "Die 2,3-kW-Heizung für acht Stunden mit voller Einschaltdauer einplanen",
+    "Einen Kalendertag berechnen und 2,3 kW Spitzenleistung mit 18,4 kWh Energie vergleichen",
+    "Die Zeitreihe als CSV exportieren und die Intervalle prüfen",
+  ],
+  yo: [
+    "Wo simulation demand fún ọjọ́ kan",
+    "Lo heater 2.3 kW fún wákàtí mẹ́jọ pẹ̀lú duty 100%",
+    "Ṣe simulation ọjọ́ kan, kí o sì wé peak demand 2.3 kW àti energy 18.4 kWh",
+    "Yan Export series láti wo àkókò kọ̀ọ̀kan nínú CSV",
+  ],
+  pcm: [
+    "Watch one-day demand simulation",
+    "Use di 2.3 kW heater for eight hours with full duty",
+    "Run one calendar day and compare 2.3 kW peak demand with 18.4 kWh energy",
+    "Choose Export series to check di time intervals inside CSV",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  simulation: { asset: "schedules-simulation", steps: simulation },
   diagram: { asset: "single-line-studio", steps: diagram },
   boards: { asset: "boards-circuits", steps: boards },
   loads: { asset: "load-schedule", steps: loads },
