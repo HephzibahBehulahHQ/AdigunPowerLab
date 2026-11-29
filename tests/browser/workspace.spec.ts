@@ -1177,9 +1177,7 @@ test("Overview pairs credited facility photos and documentary video with working
   await expect(page.locator(".pg-lab")).toBeVisible();
   await page.goto("/");
   await ready(page);
-  await page
-    .locator(".pg-home-tools article")
-    .nth(1)
+  await feature
     .getByRole("button", { name: "Feeder voltage drop", exact: true })
     .click();
   await expect(page).toHaveURL(/cables$/);

@@ -3,13 +3,8 @@ import type { Locale } from "../i18n";
 
 type Copy = {
   title: string;
-  intro: string;
-  lab: string;
-  labDescription: string;
   transmission: string;
-  transmissionDescription: string;
   feeder: string;
-  feederDescription: string;
   photos: string;
   video: string;
   play: string;
@@ -21,17 +16,8 @@ type Copy = {
 const copy: Record<Locale, Copy> = {
   en: {
     title: "Power systems, from station to socket",
-    intro:
-      "Explore real facility photographs and documentary footage, then open the working calculations. These images show named operating facilities; they are not measurements from this project.",
-    lab: "Generation, transmission & losses",
-    labDescription:
-      "Compare three-phase current and conductor losses at two entered transmission voltages.",
     transmission: "Open POWERGRID LAB",
-    transmissionDescription:
-      "Open the isolated From Source to Socket laboratory.",
     feeder: "Feeder voltage drop",
-    feederDescription:
-      "Inspect branch voltage, loading and losses from the entered radial network.",
     photos: "Inside real power facilities",
     video: "Powerhouse and river context",
     play: "Play documentary video",
@@ -42,17 +28,8 @@ const copy: Record<Locale, Copy> = {
   },
   de: {
     title: "Energieversorgung vom Kraftwerk bis zur Steckdose",
-    intro:
-      "Entdecken Sie echte Fotos und dokumentarische Aufnahmen und öffnen Sie anschließend die Berechnungen. Die Bilder zeigen benannte Anlagen, keine Messwerte dieses Projekts.",
-    lab: "Erzeugung, Übertragung & Verluste",
-    labDescription:
-      "Vergleichen Sie Drehstrom und Leiterverluste bei zwei eingegebenen Übertragungsspannungen.",
     transmission: "POWERGRID LAB öffnen",
-    transmissionDescription:
-      "Öffnet das eigenständige Labor von der Quelle bis zum Verbraucher.",
     feeder: "Spannungsfall im Abzweig",
-    feederDescription:
-      "Prüfen Sie Spannung, Auslastung und Verluste des eingegebenen Strahlennetzes.",
     photos: "Einblick in reale Energieanlagen",
     video: "Kraftwerk und Fluss",
     play: "Dokumentarfilm abspielen",
@@ -63,16 +40,8 @@ const copy: Record<Locale, Copy> = {
   },
   yo: {
     title: "Láti ibùdó agbára dé ilé oníbàárà",
-    intro:
-      "Wo fọ́tò gidi àti fídíò ìwé-àkọsílẹ̀, lẹ́yìn náà ṣí àwọn ìṣirò tó ń ṣiṣẹ́. Àwòrán wọ̀nyí jẹ́ ti àwọn ibùdó tó ní orúkọ; wọn kì í ṣe ìwọ̀n iṣẹ́ agbára yìí.",
-    lab: "Ìṣẹ̀dá, gbigbe àti losses",
-    labDescription:
-      "Fi current aláfàsẹ́ mẹ́ta àti losses waya wé ní transmission voltage méjì tí a tẹ̀.",
     transmission: "Ṣí POWERGRID LAB",
-    transmissionDescription: "Ṣí lab From Source to Socket tó yà sọ́tọ̀.",
     feeder: "Voltage drop feeder",
-    feederDescription:
-      "Ṣàyẹ̀wò voltage ẹ̀ka, loading àti losses nínú network radial tí a tẹ̀.",
     photos: "Wo inú àwọn ibùdó agbára gidi",
     video: "Àwòrán powerhouse àti odò",
     play: "Ṣeré fídíò ìwé-àkọsílẹ̀",
@@ -83,17 +52,8 @@ const copy: Record<Locale, Copy> = {
   },
   pcm: {
     title: "From power station reach the socket",
-    intro:
-      "See real facility photos and documentary footage, then open working calculations. These pictures show named facilities; dem no be measurements from this project.",
-    lab: "Generation, transmission and losses",
-    labDescription:
-      "Compare three-phase current and wire losses at two transmission voltages wey you enter.",
     transmission: "Open POWERGRID LAB",
-    transmissionDescription:
-      "Open the separate From Source to Socket laboratory.",
     feeder: "Feeder voltage drop",
-    feederDescription:
-      "Check branch voltage, loading and losses from the radial network wey you enter.",
     photos: "Inside real power facilities",
     video: "Powerhouse and river context",
     play: "Play documentary video",
@@ -184,43 +144,25 @@ export function PowerGridHomeFeature({
     >
       <header className="pg-home-feature-heading">
         <div>
-          <span className="eyebrow">HB ELEKTRONIKER · POWER SYSTEMS</span>
           <h3 id="pg-home-feature-title">{text.title}</h3>
-          <p>{text.intro}</p>
         </div>
-        <button
-          className="button primary"
-          type="button"
-          onClick={() => onRoute("powergrid")}
-        >
-          {text.transmission}
-        </button>
-      </header>
-
-      <div className="pg-home-tools">
-        <article>
-          <span className="eyebrow">{text.lab}</span>
-          <p>{text.labDescription}</p>
+        <div className="pg-home-actions">
           <button
-            className="text-button"
+            className="button primary"
             type="button"
             onClick={() => onRoute("powergrid")}
           >
             {text.transmission}
           </button>
-        </article>
-        <article>
-          <span className="eyebrow">{text.feeder}</span>
-          <p>{text.feederDescription}</p>
           <button
-            className="text-button"
+            className="button"
             type="button"
             onClick={() => onRoute("cables")}
           >
             {text.feeder}
           </button>
-        </article>
-      </div>
+        </div>
+      </header>
 
       <h4>{text.photos}</h4>
       <div className="pg-home-photo-grid">
@@ -268,7 +210,7 @@ export function PowerGridHomeFeature({
           )}
         </div>
         <div>
-          <span className="eyebrow">{text.video}</span>
+          <h4>{text.video}</h4>
           <p>{text.videoNote}</p>
           <p>{text.producer}</p>
           <a href={video.source} target="_blank" rel="noreferrer">
