@@ -361,7 +361,7 @@ In **EV & Flexible Loads**, watch a fleet charging demonstration. In the planner
 
 In **Power Quality**, watch the capacitor bank demonstration, open **Power-factor correction**, and compare kvar requirements at displacement power factor targets of 0.95 and 0.98.
 
-In **Single-Line Studio**, watch a transformer installation and trace a supply node through the project diagram. In **Schedules & Simulation**, watch a winter demand response and find the peak on a simulated demand curve.
+In **Single-Line Studio**, play the walkthrough below the studio. Open the Workshop motor and lighting reference case, choose **Fit view**, trace the board and circuits, then select **Export SVG** to open the downloaded diagram. In **Schedules & Simulation**, watch a winter demand response and find the peak on a simulated demand curve.
 
 In **Load Schedule**, play **Watch how energy duty changes a load schedule** below the table. Add the illustrated 2.3 kW, 230 V heater with 8 operating hours. Change duty from 100% to 50%, and compare 18.4 kWh with 9.2 kWh while the on-state current stays at 10 A. In **Boards & Circuits**, play the walkthrough below the workspace. Create a Workshop circuit, assign the 2.3 kW heater from Unassigned, and check the phase and 10 A calculated current at 230 V.
 

@@ -162,7 +162,35 @@ const boards = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const diagram = {
+  en: [
+    "Watch how to trace and export a single-line diagram",
+    "Open the Workshop motor and lighting reference case",
+    "In Single-Line Studio, choose Fit view and trace the board, circuits and loads",
+    "Select Export SVG and open the downloaded drawing",
+  ],
+  de: [
+    "Einliniendiagramm verfolgen und exportieren",
+    "Den Referenzfall mit Werkstattmotor und Beleuchtung öffnen",
+    "Im Einlinienstudio die Ansicht einpassen und Verteiler, Stromkreise und Verbraucher verfolgen",
+    "SVG exportieren und die heruntergeladene Zeichnung öffnen",
+  ],
+  yo: [
+    "Wo bí a ṣe ń tọ ipa single-line diagram àti bí a ṣe ń gbé e jáde",
+    "Ṣí àpẹẹrẹ Workshop motor àti lighting",
+    "Nínú Single-Line Studio, yan Fit view, kí o sì tọ ipa board, circuit àti ẹrù",
+    "Yan Export SVG, kí o sì ṣí drawing tí o gbà",
+  ],
+  pcm: [
+    "Watch how to trace and export single-line diagram",
+    "Open di Workshop motor and lighting example",
+    "For Single-Line Studio, choose Fit view and follow di board, circuits and loads",
+    "Choose Export SVG and open di file wey download",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  diagram: { asset: "single-line-studio", steps: diagram },
   boards: { asset: "boards-circuits", steps: boards },
   loads: { asset: "load-schedule", steps: loads },
   report: { asset: "engineering-report", steps: report },

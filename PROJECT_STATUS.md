@@ -10,7 +10,11 @@ The schedule opens with its working controls and table. The exercise below it us
 
 ## Boards & Circuits walkthrough
 
-Board and circuit controls come first. The walkthrough below the workspace shows how to add a circuit, assign the heater and read the computed 10 A on L1. The recording uses actual browser captures. Publication is pending.
+Board and circuit controls come first. The walkthrough below the workspace shows how to add a circuit, assign the heater and read the computed 10 A on L1. PR #297 published revision `1a351c3` in run 46249833385. Chrome confirmed live playback at 390 px.
+
+## Single-Line Studio walkthrough
+
+The diagram and spatial tabs come first. The local walkthrough uses the Workshop reference case and its actual SVG export. Browser capture verified that the SVG includes the workshop motor and lighting. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 
