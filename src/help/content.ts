@@ -514,6 +514,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Prepare a separate priced customer document with your actual business and customer details.",
     steps: [
+      "Play the walkthrough below the customer bill to enter a priced line, review the total, save the draft and download the PDF.",
       "Open Reports & Estimates → Customer bill. Choose Customer estimate or Invoice and enter the document number, dates, supplier, customer and payment details.",
       "Add material, labour or other lines with description, quantity and unit price. Enter discount and tax, then check subtotal, net, tax and total in the preview.",
       "Choose Save draft locally. Download PDF exports the document; Print / Save PDF opens the browser print dialog; Export CSV saves the priced schedule. Invalid fields keep exports disabled with an explanation.",
