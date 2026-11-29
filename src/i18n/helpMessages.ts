@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "In Engineering Reference, use the Three-phase AC current button below the equations to open T04 and check the worked example in the video.":
+    [
+      "In der technischen Referenz öffnet die Schaltfläche für Drehstrom unter den Formeln T04. Prüfen Sie dort das Beispiel aus dem Video.",
+      "Nínú Engineering Reference, lo bọ́tìnì Three-phase AC current lábẹ́ àwọn equation láti ṣí T04 kí o sì ṣàyẹ̀wò àpẹẹrẹ fídíò.",
+      "For Engineering Reference, use di Three-phase AC current button under di equations to open T04 and check di video example.",
+    ],
   "Play the walkthrough below the customer bill to enter a priced line, review the total, save the draft and download the PDF.":
     [
       "Das Video unter dem Kundendokument zeigt, wie Sie eine bepreiste Position erfassen, die Summe prüfen, den Entwurf speichern und das PDF herunterladen.",

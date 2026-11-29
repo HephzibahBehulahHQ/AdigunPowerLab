@@ -1131,9 +1131,6 @@ export default function App({
     return (
       <>
         <div className="panel panel-pad">
-          <span className="eyebrow">
-            ADIGUNPOWERLAB · ENGINE {result.engineVersion}
-          </span>
           <h2>{t("Engineering Reference")}</h2>
           <p>{t("Engineering estimate, not installation approval.")}</p>
           <div className="formula-grid">
@@ -1153,6 +1150,17 @@ export default function App({
               </div>
             ))}
           </div>
+          <button
+            className="button"
+            type="button"
+            onClick={() => {
+              setToolId("T04");
+              setToolRequest((request) => request + 1);
+              go("tools");
+            }}
+          >
+            {t("Three-phase AC current")}
+          </button>
           <h3>{t("Assumptions")}</h3>
           <ul>
             {result.trace.assumptions.map((a, i) => (
@@ -2135,14 +2143,13 @@ export default function App({
                   )}
                   {route === "reference" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
                       <div id="engineering-calculator" tabIndex={-1}>
                         {referencePage()}
                       </div>
+                      <WorkspaceRecording
+                        locale={locale}
+                        recording="reference"
+                      />
                     </>
                   )}
                   {route === "history" && (

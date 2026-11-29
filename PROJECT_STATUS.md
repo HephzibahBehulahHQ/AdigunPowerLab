@@ -54,7 +54,11 @@ Tariff settings and estimates come first. The local walkthrough changes the dema
 
 ## Reports & Estimates walkthroughs
 
-The engineering report and customer bill controls come first. Each tab has a local walkthrough below the workspace. The customer estimate example covers pricing, saving and PDF download. Publication is pending.
+The engineering report and customer bill controls come first. Each tab has a local walkthrough below the workspace. PR #308 published revision `ba28d8f`. Main validation run 46276439872 passed. Chrome confirmed live engineering report playback at 390 px. The customer estimate asset was delivered publicly and played in the local build. The signed-out Account prompt gated live tab interaction.
+
+## Engineering Reference walkthrough
+
+The equations come first and link directly to T04. The local recording compares the balanced three-phase calculation with the actual worksheet result. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

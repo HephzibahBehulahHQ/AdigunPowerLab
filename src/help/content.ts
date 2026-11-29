@@ -306,6 +306,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Find a worksheet by name, category or tool ID. Every tool guide below uses the live catalogue.",
     steps: [
+      "In Engineering Reference, use the Three-phase AC current button below the equations to open T04 and check the worked example in the video.",
       "Play the walkthrough below the toolbox to find T03 and compare current at power factors of 1 and 0.8.",
       "Open a tool, read its description and enter your values in the displayed units. Load worked example fills labelled training values; it does not describe your installation.",
       "Choose Calculate, then inspect the result, formula, assumptions, sources and warnings. Reset clears that worksheet's inputs and result.",
