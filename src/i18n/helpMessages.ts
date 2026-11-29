@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the toolbox to find T03 and compare current at power factors of 1 and 0.8.":
+    [
+      "Das Video unter dem Werkzeugkasten zeigt, wie Sie T03 finden und den Strom bei Leistungsfaktoren von 1 und 0,8 vergleichen.",
+      "Wo fídíò lábẹ́ toolbox láti rí T03 àti láti fi current ní power factor 1 àti 0.8 wé ara wọn.",
+      "Play di video under di toolbox to find T03 and compare current for power factors 1 and 0.8.",
+    ],
   "Play the walkthrough below the worksheets to compare compensation and line current at displacement power factor targets of 0.95 and 0.98.":
     [
       "Das Video unter den Rechnern vergleicht Kompensation und Leiterstrom für die Verschiebungsfaktor-Zielwerte 0,95 und 0,98.",

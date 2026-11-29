@@ -2,35 +2,6 @@ import { useState } from "react";
 import type { Locale } from "../i18n";
 
 const cases = {
-  tools: {
-    clip: "ak5tdw3Hz-U",
-    slug: "",
-    youtube: true,
-    image: "electrical-test-tools.png",
-    credit: "Fluke Corporation",
-    copy: {
-      en: [
-        "Predict a current reading",
-        "Watch how a clamp meter measures current",
-        "Use Single-phase AC current with 2.3 kW, 230 V and power factor 1. Predict the reading first, then lower power factor to 0.8 and calculate again.",
-      ],
-      de: [
-        "Einen Strommesswert vorhersagen",
-        "Strommessung mit einer Stromzange ansehen",
-        "Berechnen Sie den Einphasenstrom bei 2,3 kW, 230 V und Leistungsfaktor 1. Sagen Sie den Messwert voraus und wiederholen Sie die Rechnung mit 0,8.",
-      ],
-      yo: [
-        "Sọ àsọtẹ́lẹ̀ iye ìṣàn iná",
-        "Wo bí clamp meter ṣe ń wọn ìṣàn iná",
-        "Lo 2.3 kW, 230 V àti power factor 1 fún ìpele kan. Sọ iye náà ṣáájú ìṣírò, kí o tún ṣe pẹ̀lú 0.8.",
-      ],
-      pcm: [
-        "Predict di current reading",
-        "Watch how clamp meter dey measure current",
-        "Use 2.3 kW, 230 V and power factor 1 for single phase. Predict di reading, then change power factor to 0.8 and calculate again.",
-      ],
-    },
-  },
   reference: {
     clip: "hxQqrNV8l3c",
     slug: "",
@@ -241,11 +212,9 @@ const cases = {
 export function EngineeringFieldGuide({
   route,
   locale,
-  onOpenCalculator,
 }: {
   route: keyof typeof cases;
   locale: Locale;
-  onOpenCalculator?: () => void;
 }) {
   const [playing, setPlaying] = useState(false);
   const study = cases[route];
@@ -290,7 +259,6 @@ export function EngineeringFieldGuide({
             className="button"
             type="button"
             onClick={() => {
-              onOpenCalculator?.();
               const calculator = document.getElementById(
                 "engineering-calculator",
               );

@@ -306,6 +306,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Find a worksheet by name, category or tool ID. Every tool guide below uses the live catalogue.",
     steps: [
+      "Play the walkthrough below the toolbox to find T03 and compare current at power factors of 1 and 0.8.",
       "Open a tool, read its description and enter your values in the displayed units. Load worked example fills labelled training values; it does not describe your installation.",
       "Choose Calculate, then inspect the result, formula, assumptions, sources and warnings. Reset clears that worksheet's inputs and result.",
       "Copy or export the calculated result when available. A supported Apply action previews project changes for review; a calculation alone does not change your project.",
