@@ -180,15 +180,27 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dist
           merge-multiple: true
+      - name: Verify current main before Worker publication
+        uses: actions/github-script@v8
+        env:
+          VALIDATED_SHA: ${{ needs.prepare.outputs.sha }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: main } = await github.rest.repos.getBranch({
+              owner, repo, branch: 'main'
+            });
+            if (main.commit.sha !== process.env.VALIDATED_SHA) {
+              throw new Error('The validated revision is no longer the main revision.');
+            }
       - name: Deploy the validated Worker
         env:
           VALIDATED_SHA: ${{ needs.prepare.outputs.sha }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ "$(git rev-parse HEAD)" != "$VALIDATED_SHA" ] ||
-             [ "$(git ls-remote origin refs/heads/main | cut -f 1)" != "$VALIDATED_SHA" ]; then
-            echo "::error::The validated revision is no longer the main revision."
+          if [ "$(git rev-parse HEAD)" != "$VALIDATED_SHA" ]; then
+            echo "::error::The checked-out revision does not match the validated revision."
             exit 1
           fi
           node -e 'if (require("./dist/release.json").commit !== process.env.VALIDATED_SHA) process.exit(1)'
