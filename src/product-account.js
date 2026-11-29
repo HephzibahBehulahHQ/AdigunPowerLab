@@ -20,13 +20,9 @@ const errors = {
   "wait-and-retry": "Too many requests. Wait a minute and try again.",
 };
 
-export function mountProductAccount() {
+export function mountProductAccount(accountButton) {
+  if (!accountButton) return;
   const workspace = document.querySelector("#root");
-  const accountButton = document.createElement("button");
-  accountButton.type = "button";
-  accountButton.className = "powerlab-account-launch";
-  accountButton.textContent = "Account";
-  document.body.append(accountButton);
 
   const dialog = document.createElement("dialog");
   dialog.className = "product-account";
