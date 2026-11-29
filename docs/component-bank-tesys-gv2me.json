@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "schneider-electric:gv2me01",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME01",
+      "orderCode": "GV2ME01",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 0.1,
+        "thermalMaxA": 0.16,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me02",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME02",
+      "orderCode": "GV2ME02",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 0.16,
+        "thermalMaxA": 0.25,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me03",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME03",
+      "orderCode": "GV2ME03",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 0.25,
+        "thermalMaxA": 0.4,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me04",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME04",
+      "orderCode": "GV2ME04",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 0.4,
+        "thermalMaxA": 0.63,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me05",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME05",
+      "orderCode": "GV2ME05",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 0.63,
+        "thermalMaxA": 1,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me06",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME06",
+      "orderCode": "GV2ME06",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 1,
+        "thermalMaxA": 1.6,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me07",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME07",
+      "orderCode": "GV2ME07",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 1.6,
+        "thermalMaxA": 2.5,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me08",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME08",
+      "orderCode": "GV2ME08",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 2.5,
+        "thermalMaxA": 4,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me10",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME10",
+      "orderCode": "GV2ME10",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 4,
+        "thermalMaxA": 6.3,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me14",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME14",
+      "orderCode": "GV2ME14",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 6,
+        "thermalMaxA": 10,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me16",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME16",
+      "orderCode": "GV2ME16",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 9,
+        "thermalMaxA": 14,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me20",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME20",
+      "orderCode": "GV2ME20",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 13,
+        "thermalMaxA": 18,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me21",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME21",
+      "orderCode": "GV2ME21",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 17,
+        "thermalMaxA": 23,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "schneider-electric:gv2me22",
+      "manufacturer": "Schneider Electric",
+      "model": "GV2ME22",
+      "orderCode": "GV2ME22",
+      "category": "protection-devices",
+      "function": "motor-protection-circuit-breaker",
+      "connection": "ac",
+      "terminals": [
+        {
+          "id": "pole-1-top",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "1/L1 screw clamp"
+        },
+        {
+          "id": "pole-1-bottom",
+          "group": "pole-1",
+          "interface": "ac-line",
+          "connector": "2/T1 screw clamp"
+        },
+        {
+          "id": "pole-2-top",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "3/L2 screw clamp"
+        },
+        {
+          "id": "pole-2-bottom",
+          "group": "pole-2",
+          "interface": "ac-line",
+          "connector": "4/T2 screw clamp"
+        },
+        {
+          "id": "pole-3-top",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "5/L3 screw clamp"
+        },
+        {
+          "id": "pole-3-bottom",
+          "group": "pole-3",
+          "interface": "ac-line",
+          "connector": "6/T3 screw clamp"
+        }
+      ],
+      "ratings": {
+        "thermalMinA": 20,
+        "thermalMaxA": 25,
+        "poles": 3
+      },
+      "conditions": {
+        "motorCategory": "AC-3",
+        "frequencyHz": [
+          50,
+          60
+        ]
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+        "revision": "TeSys Control, Enclosed switch-disconnectors and motor starters",
+        "page": 32,
+        "pageLabel": "GV2ME product references"
+      },
+      "missingFields": [
+        "article-specific-magnetic-trip-verification",
+        "verified-protection-model-mapping"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}

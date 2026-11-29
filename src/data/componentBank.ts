@@ -154,6 +154,66 @@ function acti9Breakers(family: "iC60N" | "iC60H") {
 }
 
 export const ic60nBreakers = acti9Breakers("iC60N");
+
+// Screw-clamp GV2ME references in the TeSys enclosed starters selection table.
+export const tesysGv2meBreakers = (
+  [
+    ["01", 0.1, 0.16],
+    ["02", 0.16, 0.25],
+    ["03", 0.25, 0.4],
+    ["04", 0.4, 0.63],
+    ["05", 0.63, 1],
+    ["06", 1, 1.6],
+    ["07", 1.6, 2.5],
+    ["08", 2.5, 4],
+    ["10", 4, 6.3],
+    ["14", 6, 10],
+    ["16", 9, 14],
+    ["20", 13, 18],
+    ["21", 17, 23],
+    ["22", 20, 25],
+  ] as const
+).map(([suffix, thermalMinA, thermalMaxA]) => {
+  const model = `GV2ME${suffix}`;
+  return {
+    id: `schneider-electric:${model.toLowerCase()}`,
+    manufacturer: "Schneider Electric",
+    model,
+    orderCode: model,
+    category: "protection-devices" as const,
+    function: "motor-protection-circuit-breaker" as const,
+    connection: "ac" as const,
+    terminals: [1, 2, 3].flatMap((pole) => [
+      {
+        id: `pole-${pole}-top`,
+        group: `pole-${pole}`,
+        interface: "ac-line",
+        connector: `${2 * pole - 1}/L${pole} screw clamp`,
+      },
+      {
+        id: `pole-${pole}-bottom`,
+        group: `pole-${pole}`,
+        interface: "ac-line",
+        connector: `${2 * pole}/T${pole} screw clamp`,
+      },
+    ]),
+    ratings: { thermalMinA, thermalMaxA, poles: 3 },
+    conditions: { motorCategory: "AC-3", frequencyHz: [50, 60] },
+    modelMapping: null,
+    source: {
+      url: "https://download.se.com/files?p_Doc_Ref=A1+-+Enclosed+starters_EN",
+      revision:
+        "TeSys Control, Enclosed switch-disconnectors and motor starters",
+      page: 32,
+      pageLabel: "GV2ME product references",
+    },
+    missingFields: [
+      "article-specific-magnetic-trip-verification",
+      "verified-protection-model-mapping",
+    ],
+    readiness: "inventory-and-diagram-only",
+  };
+});
 // The iC60H order and terminal table is on p. 12; Icn is on p. 11.
 export const ic60hBreakers = acti9Breakers("iC60H");
 
@@ -3373,6 +3433,7 @@ export const stamfordAs480Regulators = [
 export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
+  ...tesysGv2meBreakers,
   ...iidRccbs,
   ...iswSwitches,
   ...iemMeters,

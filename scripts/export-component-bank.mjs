@@ -12,6 +12,7 @@ import {
   componentBank,
   pvModules,
   ic60nBreakers,
+  tesysGv2meBreakers,
   ic60hBreakers,
   ic60lBreakers,
   iidRccbs,
@@ -77,6 +78,7 @@ function writeCatalogueDocument(path, contents) {
 const batches = {
   pv: pvModules,
   ic60n: ic60nBreakers,
+  "tesys-gv2me": tesysGv2meBreakers,
   ic60h: ic60hBreakers,
   ic60l: ic60lBreakers,
   iid: iidRccbs,
