@@ -1,5 +1,7 @@
 # AdigunPowerLab — current status
 
+The production workspace has 20 menu destinations, 7 opt-in reference projects, 51 engineering worksheets and 1,925 distinct Component Bank records across 20 represented categories. The generated coverage manifest records supported mappings and the remaining gap to the 10,000-record target. Revision History was published at `285e26c` and verified in Chrome at 390 px. Release validation: 46281466398.
+
 ## Overview source-to-socket walkthrough
 
 PR #295 added a locally hosted walkthrough and an exercise linking the model to the credited equipment photos. The player waits for Play to avoid requests during offline navigation. Merged revision `13a478d` passed validation run 46244657124 and publication run 46245394129. The public release marker matched the merged revision and Chrome confirmed playback at 390 px.

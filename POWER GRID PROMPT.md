@@ -2,13 +2,13 @@
 ## AdigunPowerLab POWERGRID LAB — From Source to Socket
 
 Owner: Hephzibah Behulah  
-Priority: URGENT — owner requested implementation to start now on 14 November 2026 (Europe/Berlin).  
+Original commission: 14 November 2026 (Europe/Berlin).
 Product repository: https://github.com/HephzibahBehulahHQ/AdigunPowerLab  
 Target URL: https://adigunpowerlab.hephzibahbehulah.com/#POWERGRID
 
-## Owner execution instruction
+## Current implementation
 
-This specification was reviewed with the owner, who has now explicitly requested that it be added to the repository, linked from AGENTS.md, and treated as new urgent work for the Codex engineer currently working on AdigunPowerLab. Begin implementation now from the actual current project state, starting with Milestone 1. Preserve ongoing work and complete any necessary safe checkpoint before changing focus. This is an additive extension of the original product specification, not permission to discard the existing project or its safeguards. A committed instruction or notification is not evidence that an agent has started; record actual acknowledgement and implementation evidence separately. Publication remains subject to the existing applicable deployment authorization.
+POWERGRID LAB is available at the exact `#POWERGRID` route. Use the existing source-to-socket worksheet, equipment explorer and generation and grid studies as the implementation baseline. Continue open acceptance items from the milestones below and the PowerGrid acceptance record. Keep field sources, model limits and publication evidence current.
 
 ## 1. Assignment and product purpose
 

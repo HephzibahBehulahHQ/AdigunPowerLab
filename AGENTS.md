@@ -7,19 +7,10 @@
 - Add relevant images or videos where they help users complete a task or understand equipment. Test playback or its fallback and verify desktop and mobile layouts.
 - Merge and verify each finished release before moving on when deployment is authorized.
 
-## URGENT owner directive — POWERGRID LAB (14 November 2026)
+## POWERGRID LAB continuation
 
-**The owner has requested that the Codex engineer currently working on AdigunPowerLab start this new urgent project now.**
-
-Read and execute [POWER GRID PROMPT.md](<POWER GRID PROMPT.md>) as an additive product specification alongside `AdigunPowerLab  Pursuing Goal prompt.txt`. This is an explicit implementation request, not merely a prompt-storage task.
-
-- Safely checkpoint any ongoing edits, preserve unrelated work, inspect the actual current branch/status, and prioritize POWERGRID LAB immediately.
-- Start with Milestone 1: exact `#POWERGRID` route; extreme-right top-bar `POWERGRID LAB →` entry; isolated lab state; source-to-socket schematic and instruments; validated step-up/transmission/step-down/load calculations; the “Why step up voltage?” experiment; save/export.
-- Use the Hephzibah Behulah universal product template and approved branding from the read-only `hb-design-system` reference. Extend the existing application rather than replacing it.
-- Continue through the specification's verified milestones; do not present the first milestone as completion of the full laboratory.
-- Record acknowledgement, current milestone, real implementation progress and verification in `PROJECT_STATUS.md`; update the existing acceptance/test evidence and relevant Help/translations with implementation.
-- Preserve numerical/model boundaries, customer projects, undo/recovery, and current safety and deployment authorization requirements.
-- A repository instruction or GitHub notification alone does not prove that another Codex session has received it or started. Report actual execution evidence.
+- Use [POWER GRID PROMPT.md](<POWER GRID PROMPT.md>) and the current status to continue the implemented laboratory through outstanding acceptance milestones. Preserve the exact route, isolated lab state, model limits and export workflows.
+- Use the approved read-only design reference and record real progress in `PROJECT_STATUS.md`, test evidence, acceptance and Help.
 
 ## Policy adoption
 

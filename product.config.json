@@ -25,13 +25,13 @@
       "actionsRequireConfirmation": true
     },
     "accounts": {
-      "enabled": false,
-      "provider": null,
-      "emailPassword": false,
+      "enabled": true,
+      "provider": "Supabase",
+      "emailPassword": true,
       "profileAvatar": false,
       "guestAccess": {
-        "enabled": false,
-        "trialMinutes": null,
+        "enabled": true,
+        "trialMinutes": 4,
         "permanentSaving": false
       }
     },
@@ -53,7 +53,7 @@
     "assistantEndpoint": null,
     "productActionAdapter": "src/bot/adapter.ts",
     "supabaseProject": null,
-    "cloudflareDeployment": null
+    "cloudflareDeployment": "adigunpowerlab-product"
   },
   "branding": {
     "logoPolicy": "single-corporate-logo",

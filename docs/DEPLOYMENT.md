@@ -2,13 +2,13 @@
 
 ## Production Worker
 
-The public AdigunPowerLab hostname is served by the `adigunpowerlab-product` Cloudflare Worker. GitHub Pages has its own publication job. A successful Pages job does not establish publication on the public hostname.
+The public AdigunPowerLab hostname is served by the `adigunpowerlab-product` Cloudflare Worker. GitHub Pages has its own publication job for a public repository. A private repository skips Pages and continues publishing the validated artifact to Cloudflare. A successful Pages job does not establish publication on the public hostname.
 
 The Cloudflare job downloads the same immutable build artifact selected by the release gate. It checks the current main revision before deploying with the existing `cloudflare-production` environment and verifies the live release marker, entry assets and account status after publication.
 
 The owner explicitly authorized pushing, merging and public deployment on 6 and 7 November 2026. The configured custom domain is `adigunpowerlab.hephzibahbehulah.com`; its final HTTPS and release verification is recorded in [PR #6](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/6). The previous GitHub Pages URL is [AdigunPowerLab](https://hephzibahbehulahhq.github.io/AdigunPowerLab/). Current implementation and acceptance status remain in `PROJECT_STATUS.md`; this document records publication mechanics and receipts.
 
-## Latest verified release — 14 November 2026
+## Historical release — 14 November 2026
 
 - POWERGRID LAB Milestone 2 radial solver foundation: [PR #90](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/90) merged as `5172bcf8191da0e1c98ff0bc907f4a0e745acf04`. Corrected candidate [run 43631680915](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43631680915), exact-main [run 43632250030](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43632250030), and Pages [run 43632711123](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43632711123) passed; Pages output artifact 14127789492. This deployed the calculation engine foundation; the interactive radial workflow is being developed separately.
 - Latest POWERGRID LAB application release: [PR #88](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/88), merged main `c50ff66ca1865e866410f00b832c35fd4effe8a2`. Candidate [run 43628170719](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43628170719), exact-main [run 43628826181](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43628826181), and Pages [run 43629332412](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43629332412) passed. Candidate artifact 14127183215; exact-main artifact 14126429450; Pages output artifact 14126688875. The released route is `https://adigunpowerlab.hephzibahbehulah.com/#POWERGRID`; direct-route rendering was inspected after publication.

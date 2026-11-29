@@ -4,6 +4,10 @@ Hephzibah Behulah → HB Elektroniker → AdigunPowerLab
 Prepared: 5 November 2026 | Reference timezone: Europe/Berlin
 Product repository: https://github.com/HephzibahBehulahHQ/AdigunPowerLab
 
+CURRENT PRODUCTION BASELINE
+
+The production workspace has 20 menu destinations, 7 opt-in reference projects, 51 engineering worksheets and 1,925 distinct Component Bank records across 20 represented categories. The generated coverage manifest records supported mappings and the remaining gap to the 10,000-record target. The requirements below guide continuation from the existing implementation. See PROJECT_STATUS.md for release evidence and docs/ACCEPTANCE_MATRIX.md for acceptance gaps.
+
 01. MISSION AND EXECUTION CONTRACT
 
 Act as a senior electrical engineering software architect, numerical-methods engineer, product designer, frontend engineer, accessibility specialist and test engineer. When instructed to execute this specification, build and finish AdigunPowerLab in the existing product repository. Deliver a powerful, precise, animated, futuristic electrical engineering workspace whose calculations, controls, project files and reports actually work.
