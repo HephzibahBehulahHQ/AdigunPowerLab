@@ -138,7 +138,8 @@ export function EquipmentWiring({
               {model?.terminals.filter(isWireTerminal).map((terminal) => (
                 <option key={terminal.id} value={terminal.id}>
                   {terminal.group === "pe" ||
-                  model?.function === "single-pole-distribution-block"
+                  model?.function === "single-pole-distribution-block" ||
+                  model?.function === "feed-through-terminal-block"
                     ? terminal.id
                     : terminal.group}
                 </option>
@@ -179,7 +180,9 @@ export function EquipmentWiring({
                   <option key={terminal.id} value={terminal.id}>
                     {terminal.group === "pe" ||
                     catalogueRecord(target)?.function ===
-                      "single-pole-distribution-block"
+                      "single-pole-distribution-block" ||
+                    catalogueRecord(target)?.function ===
+                      "feed-through-terminal-block"
                       ? terminal.id
                       : terminal.group}
                   </option>
