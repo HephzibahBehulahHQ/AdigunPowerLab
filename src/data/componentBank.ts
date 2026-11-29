@@ -153,6 +153,78 @@ function acti9Breakers(family: "iC60N" | "iC60H") {
   );
 }
 
+export const eatonPvA10Fuses = (
+  [
+    [1, 0.2, 0.4, 0.8, 1.5],
+    [2, 1.2, 4, 0.6, 1],
+    [2.5, 3, 9, 0.6, 1],
+    [3, 4, 11, 0.8, 1.3],
+    [3.5, 6.6, 18, 0.9, 1.4],
+    [4, 9.5, 26, 1, 1.5],
+    [5, 19, 50, 1, 1.6],
+    [6, 30, 90, 1.1, 1.8],
+    [8, 3, 32, 1.2, 2.1],
+    [10, 7, 70, 1.2, 2.3],
+    [12, 12, 120, 1.5, 2.7],
+    [15, 15, 160, 1.7, 2.9],
+    [16, 19, 200, 1.8, 3],
+    [20, 34, 350, 2.1, 3.6],
+  ] as const
+).flatMap(
+  ([
+    ratedCurrentA,
+    preArcingI2tA2s,
+    totalI2tA2s,
+    lossAt80PercentW,
+    lossAtRatedCurrentW,
+  ]) =>
+    (
+      [
+        ["F", "ferrule end"],
+        ["-T", "bolt fixing terminal"],
+        ["F-CT", "in-line crimp terminal"],
+      ] as const
+    ).map(([suffix, connector]) => {
+      const orderCode = `PV-${String(ratedCurrentA).replace(".", "-")}A10${suffix}`;
+      return {
+        id: `eaton:${orderCode.toLowerCase()}`,
+        manufacturer: "Eaton Bussmann",
+        model: orderCode,
+        orderCode,
+        category: "protection-devices" as const,
+        function: "photovoltaic-fuse-link" as const,
+        connection: "dc" as const,
+        terminals: [1, 2].map((end) => ({
+          id: `end-${end}`,
+          group: `end-${end}`,
+          interface: "fuse-end",
+          connector,
+        })),
+        ratings: {
+          ratedCurrentA,
+          voltageV: 1000,
+          preArcingI2tA2s,
+          totalI2tA2s,
+          lossAt80PercentW,
+          lossAtRatedCurrentW,
+        },
+        conditions: { totalI2tTestVoltageV: 1000, currentType: "DC" },
+        modelMapping: null,
+        source: {
+          url: "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+          revision: "Eaton Bussmann photovoltaic application guide CA135004EN",
+          page: 21,
+          pageLabel: "21",
+        },
+        missingFields: [
+          "verified-protection-model-mapping",
+          "part-specific-breaking-capacity",
+        ],
+        readiness: "inventory-and-diagram-only",
+      };
+    }),
+);
+
 export const ic60nBreakers = acti9Breakers("iC60N");
 
 // Screw-clamp GV2ME references in the TeSys enclosed starters selection table.
@@ -3577,6 +3649,7 @@ export const stamfordAs480Regulators = [
 export const componentBank = [
   ...pvModules,
   ...ic60nBreakers,
+  ...eatonPvA10Fuses,
   ...tesysGv2meBreakers,
   ...tesysGv3pBreakers,
   ...iidRccbs,

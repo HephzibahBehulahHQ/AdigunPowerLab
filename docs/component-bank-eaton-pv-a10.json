@@ -1,0 +1,1979 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "eaton:pv-1a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-1A10F",
+      "orderCode": "PV-1A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 1,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 0.2,
+        "totalI2tA2s": 0.4,
+        "lossAt80PercentW": 0.8,
+        "lossAtRatedCurrentW": 1.5
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-1a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-1A10-T",
+      "orderCode": "PV-1A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 1,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 0.2,
+        "totalI2tA2s": 0.4,
+        "lossAt80PercentW": 0.8,
+        "lossAtRatedCurrentW": 1.5
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-1a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-1A10F-CT",
+      "orderCode": "PV-1A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 1,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 0.2,
+        "totalI2tA2s": 0.4,
+        "lossAt80PercentW": 0.8,
+        "lossAtRatedCurrentW": 1.5
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-2a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-2A10F",
+      "orderCode": "PV-2A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 2,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 1.2,
+        "totalI2tA2s": 4,
+        "lossAt80PercentW": 0.6,
+        "lossAtRatedCurrentW": 1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-2a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-2A10-T",
+      "orderCode": "PV-2A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 2,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 1.2,
+        "totalI2tA2s": 4,
+        "lossAt80PercentW": 0.6,
+        "lossAtRatedCurrentW": 1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-2a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-2A10F-CT",
+      "orderCode": "PV-2A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 2,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 1.2,
+        "totalI2tA2s": 4,
+        "lossAt80PercentW": 0.6,
+        "lossAtRatedCurrentW": 1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-2-5a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-2-5A10F",
+      "orderCode": "PV-2-5A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 2.5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 3,
+        "totalI2tA2s": 9,
+        "lossAt80PercentW": 0.6,
+        "lossAtRatedCurrentW": 1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-2-5a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-2-5A10-T",
+      "orderCode": "PV-2-5A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 2.5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 3,
+        "totalI2tA2s": 9,
+        "lossAt80PercentW": 0.6,
+        "lossAtRatedCurrentW": 1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-2-5a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-2-5A10F-CT",
+      "orderCode": "PV-2-5A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 2.5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 3,
+        "totalI2tA2s": 9,
+        "lossAt80PercentW": 0.6,
+        "lossAtRatedCurrentW": 1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-3a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-3A10F",
+      "orderCode": "PV-3A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 3,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 4,
+        "totalI2tA2s": 11,
+        "lossAt80PercentW": 0.8,
+        "lossAtRatedCurrentW": 1.3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-3a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-3A10-T",
+      "orderCode": "PV-3A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 3,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 4,
+        "totalI2tA2s": 11,
+        "lossAt80PercentW": 0.8,
+        "lossAtRatedCurrentW": 1.3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-3a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-3A10F-CT",
+      "orderCode": "PV-3A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 3,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 4,
+        "totalI2tA2s": 11,
+        "lossAt80PercentW": 0.8,
+        "lossAtRatedCurrentW": 1.3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-3-5a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-3-5A10F",
+      "orderCode": "PV-3-5A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 3.5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 6.6,
+        "totalI2tA2s": 18,
+        "lossAt80PercentW": 0.9,
+        "lossAtRatedCurrentW": 1.4
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-3-5a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-3-5A10-T",
+      "orderCode": "PV-3-5A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 3.5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 6.6,
+        "totalI2tA2s": 18,
+        "lossAt80PercentW": 0.9,
+        "lossAtRatedCurrentW": 1.4
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-3-5a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-3-5A10F-CT",
+      "orderCode": "PV-3-5A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 3.5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 6.6,
+        "totalI2tA2s": 18,
+        "lossAt80PercentW": 0.9,
+        "lossAtRatedCurrentW": 1.4
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-4a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-4A10F",
+      "orderCode": "PV-4A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 4,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 9.5,
+        "totalI2tA2s": 26,
+        "lossAt80PercentW": 1,
+        "lossAtRatedCurrentW": 1.5
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-4a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-4A10-T",
+      "orderCode": "PV-4A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 4,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 9.5,
+        "totalI2tA2s": 26,
+        "lossAt80PercentW": 1,
+        "lossAtRatedCurrentW": 1.5
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-4a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-4A10F-CT",
+      "orderCode": "PV-4A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 4,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 9.5,
+        "totalI2tA2s": 26,
+        "lossAt80PercentW": 1,
+        "lossAtRatedCurrentW": 1.5
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-5a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-5A10F",
+      "orderCode": "PV-5A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 19,
+        "totalI2tA2s": 50,
+        "lossAt80PercentW": 1,
+        "lossAtRatedCurrentW": 1.6
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-5a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-5A10-T",
+      "orderCode": "PV-5A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 19,
+        "totalI2tA2s": 50,
+        "lossAt80PercentW": 1,
+        "lossAtRatedCurrentW": 1.6
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-5a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-5A10F-CT",
+      "orderCode": "PV-5A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 5,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 19,
+        "totalI2tA2s": 50,
+        "lossAt80PercentW": 1,
+        "lossAtRatedCurrentW": 1.6
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-6a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-6A10F",
+      "orderCode": "PV-6A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 6,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 30,
+        "totalI2tA2s": 90,
+        "lossAt80PercentW": 1.1,
+        "lossAtRatedCurrentW": 1.8
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-6a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-6A10-T",
+      "orderCode": "PV-6A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 6,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 30,
+        "totalI2tA2s": 90,
+        "lossAt80PercentW": 1.1,
+        "lossAtRatedCurrentW": 1.8
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-6a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-6A10F-CT",
+      "orderCode": "PV-6A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 6,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 30,
+        "totalI2tA2s": 90,
+        "lossAt80PercentW": 1.1,
+        "lossAtRatedCurrentW": 1.8
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-8a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-8A10F",
+      "orderCode": "PV-8A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 8,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 3,
+        "totalI2tA2s": 32,
+        "lossAt80PercentW": 1.2,
+        "lossAtRatedCurrentW": 2.1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-8a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-8A10-T",
+      "orderCode": "PV-8A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 8,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 3,
+        "totalI2tA2s": 32,
+        "lossAt80PercentW": 1.2,
+        "lossAtRatedCurrentW": 2.1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-8a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-8A10F-CT",
+      "orderCode": "PV-8A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 8,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 3,
+        "totalI2tA2s": 32,
+        "lossAt80PercentW": 1.2,
+        "lossAtRatedCurrentW": 2.1
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-10a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-10A10F",
+      "orderCode": "PV-10A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 10,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 7,
+        "totalI2tA2s": 70,
+        "lossAt80PercentW": 1.2,
+        "lossAtRatedCurrentW": 2.3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-10a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-10A10-T",
+      "orderCode": "PV-10A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 10,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 7,
+        "totalI2tA2s": 70,
+        "lossAt80PercentW": 1.2,
+        "lossAtRatedCurrentW": 2.3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-10a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-10A10F-CT",
+      "orderCode": "PV-10A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 10,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 7,
+        "totalI2tA2s": 70,
+        "lossAt80PercentW": 1.2,
+        "lossAtRatedCurrentW": 2.3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-12a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-12A10F",
+      "orderCode": "PV-12A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 12,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 12,
+        "totalI2tA2s": 120,
+        "lossAt80PercentW": 1.5,
+        "lossAtRatedCurrentW": 2.7
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-12a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-12A10-T",
+      "orderCode": "PV-12A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 12,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 12,
+        "totalI2tA2s": 120,
+        "lossAt80PercentW": 1.5,
+        "lossAtRatedCurrentW": 2.7
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-12a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-12A10F-CT",
+      "orderCode": "PV-12A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 12,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 12,
+        "totalI2tA2s": 120,
+        "lossAt80PercentW": 1.5,
+        "lossAtRatedCurrentW": 2.7
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-15a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-15A10F",
+      "orderCode": "PV-15A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 15,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 15,
+        "totalI2tA2s": 160,
+        "lossAt80PercentW": 1.7,
+        "lossAtRatedCurrentW": 2.9
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-15a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-15A10-T",
+      "orderCode": "PV-15A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 15,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 15,
+        "totalI2tA2s": 160,
+        "lossAt80PercentW": 1.7,
+        "lossAtRatedCurrentW": 2.9
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-15a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-15A10F-CT",
+      "orderCode": "PV-15A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 15,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 15,
+        "totalI2tA2s": 160,
+        "lossAt80PercentW": 1.7,
+        "lossAtRatedCurrentW": 2.9
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-16a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-16A10F",
+      "orderCode": "PV-16A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 16,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 19,
+        "totalI2tA2s": 200,
+        "lossAt80PercentW": 1.8,
+        "lossAtRatedCurrentW": 3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-16a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-16A10-T",
+      "orderCode": "PV-16A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 16,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 19,
+        "totalI2tA2s": 200,
+        "lossAt80PercentW": 1.8,
+        "lossAtRatedCurrentW": 3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-16a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-16A10F-CT",
+      "orderCode": "PV-16A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 16,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 19,
+        "totalI2tA2s": 200,
+        "lossAt80PercentW": 1.8,
+        "lossAtRatedCurrentW": 3
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-20a10f",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-20A10F",
+      "orderCode": "PV-20A10F",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "ferrule end"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 20,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 34,
+        "totalI2tA2s": 350,
+        "lossAt80PercentW": 2.1,
+        "lossAtRatedCurrentW": 3.6
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-20a10-t",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-20A10-T",
+      "orderCode": "PV-20A10-T",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "bolt fixing terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 20,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 34,
+        "totalI2tA2s": 350,
+        "lossAt80PercentW": 2.1,
+        "lossAtRatedCurrentW": 3.6
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    },
+    {
+      "id": "eaton:pv-20a10f-ct",
+      "manufacturer": "Eaton Bussmann",
+      "model": "PV-20A10F-CT",
+      "orderCode": "PV-20A10F-CT",
+      "category": "protection-devices",
+      "function": "photovoltaic-fuse-link",
+      "connection": "dc",
+      "terminals": [
+        {
+          "id": "end-1",
+          "group": "end-1",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        },
+        {
+          "id": "end-2",
+          "group": "end-2",
+          "interface": "fuse-end",
+          "connector": "in-line crimp terminal"
+        }
+      ],
+      "ratings": {
+        "ratedCurrentA": 20,
+        "voltageV": 1000,
+        "preArcingI2tA2s": 34,
+        "totalI2tA2s": 350,
+        "lossAt80PercentW": 2.1,
+        "lossAtRatedCurrentW": 3.6
+      },
+      "conditions": {
+        "totalI2tTestVoltageV": 1000,
+        "currentType": "DC"
+      },
+      "modelMapping": null,
+      "source": {
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-high-speed-semi-conductors-fuses/bussmann-iec-photovoltaic-high-speed-fuses/eaton-bussmann-series-photovoltaic-fuses-catalogue-ca135004en.pdf",
+        "revision": "Eaton Bussmann photovoltaic application guide CA135004EN",
+        "page": 21,
+        "pageLabel": "21"
+      },
+      "missingFields": [
+        "verified-protection-model-mapping",
+        "part-specific-breaking-capacity"
+      ],
+      "readiness": "inventory-and-diagram-only"
+    }
+  ]
+}
