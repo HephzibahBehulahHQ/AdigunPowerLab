@@ -458,6 +458,8 @@ Linergy LGYN1007, LGYN12512 and LGYN12515 preserve 7, 12 and 15 screw connection
 
 Five Phoenix Contact PT feed-through articles preserve two individually selectable clamps on one node per unit. The phase regression checks matching and conflicting phase assignments. Calculation mapping remains pending.
 
+Five APC Easy UPS SRV tower records distinguish IEC inlet and outlet configurations from hardwired terminal blocks. Pinouts and calculation mapping remain pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.

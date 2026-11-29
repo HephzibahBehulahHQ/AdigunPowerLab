@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "distinctRecords": 1793,
+  "distinctRecords": 1798,
   "goalMinimum": 10000,
   "readiness": {
     "pv-worksheet-inputs-only": 14,
-    "inventory-and-diagram-only": 1779
+    "inventory-and-diagram-only": 1784
   },
   "categories": [
     {
@@ -46,8 +46,8 @@
     {
       "category": "ups-and-backup-systems",
       "target": 400,
-      "records": 5,
-      "remaining": 395
+      "records": 10,
+      "remaining": 390
     },
     {
       "category": "protection-devices",

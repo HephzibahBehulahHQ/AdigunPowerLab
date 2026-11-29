@@ -473,7 +473,8 @@ export function ManufacturerEquipmentCatalogue({
                 <dd>{format.format(record.conditions.dischargeCutoffV)} V</dd>
               </div>
             </dl>
-          ) : record.function === "line-interactive-ups" ? (
+          ) : record.function === "line-interactive-ups" ||
+            record.function === "online-ups" ? (
             <dl className="pg-metrics">
               <div>
                 <dt>{t("Apparent power")}</dt>

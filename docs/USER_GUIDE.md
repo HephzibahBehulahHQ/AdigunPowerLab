@@ -524,6 +524,7 @@ VE.Direct 120 V records show their own temperature-conditioned power ratings and
 - In **Busbars and distribution systems**, select **LGY410028**. Inspect the four pole groups and count two 7.5 mm and five 5.5 mm screw connections per pole. The record flags phase and neutral assignments for verification.
 - Select **LGYN12515** in the same category and export its JSON. Find the 15 screw connections under the single `neutral` group. The record shows 125 A and links to the manufacturer's terminal table.
 - Search for **3209510** in the same category. Add a PT 2,5 feed-through block and select each clamp separately in Equipment Wiring. Use the same phase on both clamps of each unit.
+- Filter **UPS and backup systems** and compare **SRV1KI** with **SRV3KI**. Check the VA and W ratings, then count the IEC outlets in the terminal list. The 6 and 10 kVA tower models list hardwired AC terminal blocks.
 - Select **Generators** in the manufacturer catalogue to compare STAMFORD alternator continuous kVA by published temperature class. The source panel links the winding reference.
 - Select **Enclosures and installation hardware** to compare Schneider S3HD wall enclosures by external dimensions, ingress protection and impact protection.
 - Select **Lighting equipment** to inspect the Philips DN145B wattage, luminous flux, colour temperature and documented driver terminals.

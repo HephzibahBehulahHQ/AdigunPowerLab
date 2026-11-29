@@ -1415,6 +1415,64 @@ export const apcSmvUps = (
   readiness: "inventory-and-diagram-only",
 }));
 
+export const apcSrvTowerUps = (
+  [
+    ["SRV1KI", 1000, 800, "IEC C14", ["IEC C13", "IEC C13", "IEC C13"]],
+    [
+      "SRV2KI",
+      2000,
+      1600,
+      "IEC C14",
+      ["IEC C13", "IEC C13", "IEC C13", "IEC C13"],
+    ],
+    [
+      "SRV3KI",
+      3000,
+      2400,
+      "IEC C20",
+      [...Array<string>(6).fill("IEC C13"), "IEC C19"],
+    ],
+    ["SRV6KI", 6000, 6000, "terminal block", ["terminal block"]],
+    ["SRV10KI", 10000, 10000, "terminal block", ["terminal block"]],
+  ] as const
+).map(([model, outputVA, outputW, inlet, outlets]) => ({
+  id: `apc:${model.toLowerCase()}`,
+  manufacturer: "APC by Schneider Electric",
+  model,
+  orderCode: model,
+  category: "ups-and-backup-systems" as const,
+  function: "online-ups" as const,
+  connection: "ac" as const,
+  terminals: [
+    {
+      id: "ac-input",
+      group: "mains input",
+      interface: "ups-ac-input",
+      connector: inlet,
+    },
+    ...outlets.map((connector, index) => ({
+      id: `outlet-${index + 1}`,
+      group: "battery-backed AC output",
+      interface: "ups-ac-output",
+      connector,
+    })),
+  ],
+  ratings: { outputVA, outputW, inputNominalV: 230, outputNominalV: 230 },
+  conditions: {
+    inputFrequencyHz: [50, 60],
+    selectableOutputV: [220, 230, 240],
+  },
+  modelMapping: null,
+  source: {
+    url: "https://download.se.com/files?p_Doc_Ref=EasyUPS1Ph_Brochure_EN",
+    revision: "EasyUPS1Ph_Brochure_EN, 2019",
+    page: 6,
+    pageLabel: "Standard Models (Tower)",
+  },
+  missingFields: ["verified-ups-model-mapping", "terminal-pinouts"],
+  readiness: "inventory-and-diagram-only",
+}));
+
 // The manufacturer's article-number key defines the DC voltage and outlet suffix.
 const veDirect230Rows = (
   [
@@ -3334,6 +3392,7 @@ export const componentBank = [
   ...abt7pduTransformers,
   ...victronAgmSuperCycle,
   ...apcSmvUps,
+  ...apcSrvTowerUps,
   ...victronVeDirect230,
   ...victronVeDirect120,
   ...evlinkHomeStations,
