@@ -904,3 +904,5 @@ Phoenix Contact PT feed-through candidate: TypeScript, 68 component-bank and Hel
 APC SRV tower candidate: TypeScript, 69 focused catalogue and Help tests, and export parity for 1,798 records passed. The regression verifies five VA/W pairs, inlet types, output counts, and the SRV3KI C19 outlet.
 
 TeSys GV2ME candidate: TypeScript, 70 focused catalogue and Help tests, and export parity for 1,812 records passed. The regression checks the family count and the GV2ME14 thermal range and three line/load pairs.
+
+TeSys PR #285 first CI run failed on a hard-coded protection catalogue total. The browser test now derives the total from the catalogue while checking the second-page range independently. Full CI is required on the updated head.
