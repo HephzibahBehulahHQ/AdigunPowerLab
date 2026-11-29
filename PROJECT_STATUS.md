@@ -64,7 +64,11 @@ The equations come first and link directly to T04. The local recording compares 
 
 ## Revision History walkthrough
 
-The comparison and saved revisions come first. When there is no earlier revision, the page explains how to create one. The refresh action reloads revisions for the active project. Revision History keeps the full viewport when a load is selected elsewhere. The bundled walkthrough remains below the list. Publication is pending.
+The comparison and saved revisions come first. When there is no earlier revision, the page explains how to create one. The refresh action reloads revisions for the active project. Revision History keeps the full viewport when a load is selected elsewhere. The bundled walkthrough remains below the list. PR #310 published revision `285e26c`.
+
+## Repository cleanup
+
+Removed eight unreferenced images and checked tracked source and documentation for common credential patterns and personal-data indicators. The account test uses reserved example.com addresses. A whole-history scan did not complete. The current catalogue export check, TypeScript, the production build, 507 unit tests and both offline smoke paths passed locally. The release workflow allows Cloudflare publication independently of GitHub Pages.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

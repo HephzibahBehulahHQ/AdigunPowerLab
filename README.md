@@ -53,7 +53,7 @@ Engineering projects and local history use IndexedDB. Customer bills have their 
 
 ## Deployment
 
-`The validation workflow builds a release artifact after type checking, tests and browser and offline verification. The publish workflow uses the validated main revision for GitHub Pages and the production Cloudflare Worker. The public site release marker identifies the deployed commit. See [deployment](docs/DEPLOYMENT.md).
+The validation workflow builds a release artifact after type checking, tests and browser and offline verification. The publish workflow uses the validated main revision for the production Cloudflare Worker and runs GitHub Pages publication for a public repository. The public site release marker identifies the deployed commit. Engineering Reference serves the calculation methods with the application. The GitHub issue form requires repository access when the source repository is private. See [deployment](docs/DEPLOYMENT.md).
 
 ## Documentation
 
