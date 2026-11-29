@@ -23,6 +23,7 @@ import {
   abt7pduTransformers,
   victronAgmSuperCycle,
   apcSmvUps,
+  apcSrvTowerUps,
   victronVeDirect230,
   victronVeDirect120,
   evlinkHomeStations,
@@ -924,6 +925,28 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("APC SRV towers preserve their rated power and AC connector layouts", () => {
+  expect(
+    apcSrvTowerUps.map(({ model, ratings, terminals }) => [
+      model,
+      ratings.outputVA,
+      ratings.outputW,
+      terminals[0].connector,
+      terminals.length - 1,
+    ]),
+  ).toEqual([
+    ["SRV1KI", 1000, 800, "IEC C14", 3],
+    ["SRV2KI", 2000, 1600, "IEC C14", 4],
+    ["SRV3KI", 3000, 2400, "IEC C20", 7],
+    ["SRV6KI", 6000, 6000, "terminal block", 1],
+    ["SRV10KI", 10000, 10000, "terminal block", 1],
+  ]);
+  expect(apcSrvTowerUps[2].terminals.at(-1)?.connector).toBe("IEC C19");
+  expect(
+    apcSrvTowerUps.every(({ modelMapping }) => modelMapping === null),
+  ).toBe(true);
 });
 
 test("Phoenix PT feed-through clamps share one phase per unit", () => {

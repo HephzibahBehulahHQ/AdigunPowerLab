@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Compare the AC inlet and outlets on APC SRV1KI and SRV3KI in the equipment catalogue.":
+    [
+      "Vergleichen Sie den AC-Eingang und die AC-Ausgänge von APC SRV1KI und SRV3KI im Gerätekatalog.",
+      "Fi ẹnu iwọlé AC àti àwọn ẹnu àbájáde APC SRV1KI àti SRV3KI wé ara wọn nínú àkójọ ohun èlò.",
+      "Compare di AC inlet and outlets for APC SRV1KI and SRV3KI inside di equipment catalogue.",
+    ],
   "Add a Phoenix Contact PT 2,5 feed-through block and wire both clamps on the same phase.":
     [
       "Fügen Sie eine Phoenix Contact PT 2,5 Durchgangsklemme hinzu und verdrahten Sie beide Klemmstellen auf derselben Phase.",
