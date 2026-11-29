@@ -367,7 +367,7 @@ In **Load Schedule**, play **Watch how energy duty changes a load schedule** bel
 
 In **Scenarios & Optimization**, play the walkthrough below the comparison. Create a scenario from a 2.3 kW heater running eight hours at full duty, change the scenario duty to 50%, then compare daily energy against the frozen baseline. In **Equipment Library**, watch a generator inspection and compare an equipment record's ratings with the resulting project load.
 
-In **Costs & Carbon**, watch the utility explanation and compare estimates at two demand charges using the same energy price and schedule.
+In **Costs & Carbon**, play the walkthrough below the tariff settings. With a 2.3 kW heater scheduled for eight hours and an entered import rate of €0.30/kWh, compare a demand charge of €0/kW/month with €10/kW/month. Compare the 30-day estimate at the same daily energy use.
 
 In **Reports & Estimates**, the Engineering report includes a short recording of the report workflow. Choose report sections, freeze the preview, then review the frozen revision before exporting.
 

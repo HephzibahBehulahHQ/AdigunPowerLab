@@ -405,7 +405,35 @@ const scenarios = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const costs = {
+  en: [
+    "Watch how a demand charge changes a cost estimate",
+    "Use a 2.3 kW heater with eight operating hours and full duty",
+    "At €0.30/kWh, compare demand charges of €0 and €10 per kW per month",
+    "Compare the 30-day estimates while daily energy stays at 18.4 kWh",
+  ],
+  de: [
+    "Auswirkung des Leistungspreises auf die Kostenschätzung ansehen",
+    "Eine 2,3-kW-Heizung mit acht Betriebsstunden und voller Einschaltdauer verwenden",
+    "Bei 0,30 €/kWh Leistungspreise von 0 und 10 € je kW und Monat vergleichen",
+    "Die 30-Tage-Schätzungen bei unveränderter Tagesenergie von 18,4 kWh vergleichen",
+  ],
+  yo: [
+    "Wo bí demand charge ṣe ń yí ìṣirò owó padà",
+    "Lo heater 2.3 kW fún wákàtí mẹ́jọ pẹ̀lú duty 100%",
+    "Ní €0.30/kWh, wé demand charge €0 àti €10 fún kW kan lóṣù",
+    "Wé iye owó ọjọ́ 30 nígbà tí energy ojoojúmọ́ ṣì jẹ́ 18.4 kWh",
+  ],
+  pcm: [
+    "Watch how demand charge change cost estimate",
+    "Use 2.3 kW heater for eight hours with full duty",
+    "For €0.30/kWh, compare demand charge of €0 and €10 for each kW a month",
+    "Compare di 30-day estimates while daily energy remain 18.4 kWh",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  costs: { asset: "costs-carbon", steps: costs },
   scenarios: { asset: "scenario-comparison", steps: scenarios },
   ev: { asset: "ev-flexible-loads", steps: ev },
   renewables: { asset: "renewables-storage", steps: renewables },
