@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the customer bill to enter a priced line, review the total, save the draft and download the PDF.":
+    [
+      "Das Video unter dem Kundendokument zeigt, wie Sie eine bepreiste Position erfassen, die Summe prüfen, den Entwurf speichern und das PDF herunterladen.",
+      "Wo fídíò lábẹ́ customer bill láti tẹ ìlà tó ní iye owó, ṣàyẹ̀wò àpapọ̀, fi draft pamọ́, kí o sì gba PDF.",
+      "Play di video under customer bill to enter line with price, check di total, save di draft and download di PDF.",
+    ],
   "Play the walkthrough below the tariff settings to vary the demand charge and compare the 30-day estimate at the same energy use.":
     [
       "Das Video unter den Tarifeinstellungen zeigt, wie sich der Leistungspreis bei gleichem Verbrauch auf die 30-Tage-Schätzung auswirkt.",

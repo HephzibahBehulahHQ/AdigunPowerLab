@@ -50,7 +50,11 @@ The comparison workspace comes first. The local walkthrough shows how changing h
 
 ## Costs & Carbon walkthrough
 
-Tariff settings and estimates come first. The local walkthrough changes the demand charge while holding energy use constant. Publication is pending.
+Tariff settings and estimates come first. The local walkthrough changes the demand charge while holding energy use constant. PR #307 published revision `47b7ed6`. Main validation run 46273986448 passed, and Chrome confirmed live playback at 390 px.
+
+## Reports & Estimates walkthroughs
+
+The engineering report and customer bill controls come first. Each tab has a local walkthrough below the workspace. The customer estimate example covers pricing, saving and PDF download. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

@@ -16,6 +16,21 @@ test("customer bill computes exact money, persists, downloads, prints and works 
     .getByRole("button", { name: "Customer bill", exact: true })
     .click();
   await expect(page.locator(".billing-workspace")).toBeVisible();
+  const walkthrough = page
+    .getByRole("region", {
+      name: "Watch how to price and export a customer estimate",
+    })
+    .locator("video");
+  await walkthrough.evaluate((video: HTMLVideoElement) => {
+    video.muted = true;
+    return video.play();
+  });
+  await expect
+    .poll(() =>
+      walkthrough.evaluate((video: HTMLVideoElement) => video.currentTime),
+    )
+    .toBeGreaterThan(0);
+  await walkthrough.evaluate((video: HTMLVideoElement) => video.pause());
   await expect(
     page.getByRole("button", { name: "Save draft locally", exact: true }),
   ).toBeEnabled();

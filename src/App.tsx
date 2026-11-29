@@ -2052,12 +2052,6 @@ export default function App({
                   )}
                   {route === "reports" && (
                     <>
-                      {reportTab === "engineering" && (
-                        <WorkspaceRecording
-                          locale={locale}
-                          recording="report"
-                        />
-                      )}
                       <div className="tab-bar">
                         <button
                           className={
@@ -2131,6 +2125,12 @@ export default function App({
                           />
                         </Suspense>
                       )}
+                      <WorkspaceRecording
+                        locale={locale}
+                        recording={
+                          reportTab === "billing" ? "billing" : "report"
+                        }
+                      />
                     </>
                   )}
                   {route === "reference" && (

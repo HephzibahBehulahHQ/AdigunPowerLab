@@ -432,7 +432,35 @@ const costs = {
   ],
 } satisfies Record<Locale, readonly string[]>;
 
+const billing = {
+  en: [
+    "Watch how to price and export a customer estimate",
+    "Enter a line with quantity, unit price, discount and tax",
+    "Review the calculated total before saving the draft",
+    "Download the customer estimate as a PDF",
+  ],
+  de: [
+    "Kundenangebot kalkulieren und exportieren",
+    "Position mit Menge, Einzelpreis, Rabatt und Steuer eingeben",
+    "Berechnete Summe prüfen und den Entwurf speichern",
+    "Das Kundenangebot als PDF herunterladen",
+  ],
+  yo: [
+    "Wo bí a ṣe ń ṣírò owó customer estimate àti bí a ṣe ń gbé e jáde",
+    "Tẹ quantity, unit price, discount àti tax sí ìlà kan",
+    "Ṣàyẹ̀wò iye owó kí o tó fi draft pamọ́",
+    "Gba customer estimate sílẹ̀ gẹ́gẹ́ bí PDF",
+  ],
+  pcm: [
+    "Watch how to price and export customer estimate",
+    "Enter line with quantity, unit price, discount and tax",
+    "Check di total before you save di draft",
+    "Download di customer estimate as PDF",
+  ],
+} satisfies Record<Locale, readonly string[]>;
+
 const recordings = {
+  billing: { asset: "customer-estimate", steps: billing },
   costs: { asset: "costs-carbon", steps: costs },
   scenarios: { asset: "scenario-comparison", steps: scenarios },
   ev: { asset: "ev-flexible-loads", steps: ev },
