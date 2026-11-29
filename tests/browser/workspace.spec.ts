@@ -278,6 +278,7 @@ test("BOT circuit assignment previews destination and applies only after confirm
   page,
 }) => {
   await ready(page);
+  await expect(page.locator(".save-badge")).toContainText("Saved locally");
   const boardName = await page.evaluate(async () => {
     const domainPath = "/src/domain/project.ts";
     const storagePath = "/src/storage/projects.ts";
@@ -301,6 +302,9 @@ test("BOT circuit assignment previews destination and applies only after confirm
     return project.boards[0].name;
   });
   await page.reload();
+  await expect(page.locator(".project-switch")).toContainText(
+    "BOT circuit assignment fixture",
+  );
   await page
     .getByRole("button", { name: "Open Adigun BOT", exact: true })
     .click();
@@ -333,6 +337,7 @@ test("BOT previews board assignment and circuit removal before applying", async 
   page,
 }) => {
   await ready(page);
+  await expect(page.locator(".save-badge")).toContainText("Saved locally");
   const boardName = await page.evaluate(async () => {
     const domainPath = "/src/domain/project.ts";
     const storagePath = "/src/storage/projects.ts";
@@ -358,6 +363,9 @@ test("BOT previews board assignment and circuit removal before applying", async 
     return targetBoard.name;
   });
   await page.reload();
+  await expect(page.locator(".project-switch")).toContainText(
+    "BOT board assignment fixture",
+  );
   await page
     .getByRole("button", { name: "Open Adigun BOT", exact: true })
     .click();
