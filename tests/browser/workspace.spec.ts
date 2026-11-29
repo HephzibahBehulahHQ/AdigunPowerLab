@@ -1008,12 +1008,6 @@ test("engineering field guides link footage to the calculator", async ({
       action: "Go to the equations",
     },
     {
-      route: "costs",
-      title: "Separate demand charges from energy charges",
-      clip: "yHlhF0nEJ14",
-      action: "Go to tariff settings",
-    },
-    {
       route: "library",
       title: "Match an equipment record to a real device",
       clip: "410589",
@@ -1046,6 +1040,10 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    {
+      route: "costs",
+      title: "Watch how a demand charge changes a cost estimate",
+    },
     {
       route: "scenarios",
       title: "Watch how to compare a scenario with its baseline",

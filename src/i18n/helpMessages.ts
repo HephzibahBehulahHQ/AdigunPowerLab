@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "Play the walkthrough below the tariff settings to vary the demand charge and compare the 30-day estimate at the same energy use.":
+    [
+      "Das Video unter den Tarifeinstellungen zeigt, wie sich der Leistungspreis bei gleichem Verbrauch auf die 30-Tage-Schätzung auswirkt.",
+      "Wo fídíò lábẹ́ tariff settings láti yí demand charge padà, kí o sì wé iye owó ọjọ́ 30 fún energy kan náà.",
+      "Play di video under tariff settings to change demand charge and compare di 30-day estimate for di same energy use.",
+    ],
   "Play the walkthrough below the comparison to change heater duty in a scenario and check its daily energy against the frozen baseline.":
     [
       "Das Video unter dem Vergleich zeigt, wie sich eine geänderte Einschaltdauer im Szenario auf den täglichen Energiebedarf gegenüber dem fixierten Ausgangsstand auswirkt.",

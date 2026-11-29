@@ -2002,11 +2002,6 @@ export default function App({
                   )}
                   {route === "costs" && (
                     <>
-                      <EngineeringFieldGuide
-                        key={route}
-                        route={route}
-                        locale={locale}
-                      />
                       <div id="engineering-calculator" tabIndex={-1}>
                         <Costs
                           key={project.id}
@@ -2016,6 +2011,7 @@ export default function App({
                           change={change}
                         />
                       </div>
+                      <WorkspaceRecording locale={locale} recording="costs" />
                     </>
                   )}
                   {route === "scenarios" && (

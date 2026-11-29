@@ -46,7 +46,11 @@ The planner comes first. The local video uses the EV reference project to compar
 
 ## Scenarios & Optimization walkthrough
 
-The comparison workspace comes first. The local walkthrough shows how changing heater duty in a separate scenario affects daily energy against the frozen baseline. Publication is pending.
+The comparison workspace comes first. The local walkthrough shows how changing heater duty in a separate scenario affects daily energy against the frozen baseline. PR #306 published revision `784d357`. Main validation run 46270552509 passed on rerun, and Chrome confirmed live playback at 390 px.
+
+## Costs & Carbon walkthrough
+
+Tariff settings and estimates come first. The local walkthrough changes the demand charge while holding energy use constant. Publication is pending.
 
 The public Account control uses a visible desktop label and a compact person icon on narrow top bars. The sign-in dialog repeats the same icon.
 

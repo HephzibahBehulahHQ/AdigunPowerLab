@@ -405,6 +405,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     summary:
       "Estimate energy cost and emissions using the prices and factors you enter.",
     steps: [
+      "Play the walkthrough below the tariff settings to vary the demand charge and compare the 30-day estimate at the same energy use.",
       "Enter currency, import/export prices, tariff bands, charges, taxes and emissions factors with their source and conditions.",
       "Inspect the cost breakdown and the period being calculated. Daily and 30-day estimates differ from a simulation of actual calendar dates.",
     ],
