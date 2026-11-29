@@ -446,6 +446,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Export Eaton PV-30A10F85L and find the breaking capacity and its test time constant.",
       "Export Eaton PV-50A22F65L and compare its losses at 70% and 100% of rated current.",
       "Compare the terminals and indicator positions on Eaton PV-160A-1XL-15 and PV-160A-1XL-B-15.",
+      "Export Eaton PV-250A-2XL-B-15 and PV-250A-2XL-3BU-15 to compare their bolt patterns and indicators.",
       "For Phoenix Contact PT-PE blocks, the terminal list shows the wire clamps and the DIN-rail foot in one protective-earth group.",
       "Filter manufacturer equipment by category and use Previous records or Next records to browse large result sets.",
       "Search for an iC60N order code to inspect the breaker ratings and terminal groups. Breaker records are available for inventories and diagrams.",

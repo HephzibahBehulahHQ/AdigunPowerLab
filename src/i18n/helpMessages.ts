@@ -2114,6 +2114,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Fún àwọn bulọọki PT-PE ti Phoenix Contact, àtòjọ ìsopọ̀ fi àwọn ibi tí a ti di okun àti ẹsẹ̀ DIN rail hàn nínú ẹgbẹ́ PE kan náà.",
       "For Phoenix Contact PT-PE blocks, di terminal list show di wire clamps and di DIN-rail foot for di same protective-earth group.",
     ],
+  "Export Eaton PV-250A-2XL-B-15 and PV-250A-2XL-3BU-15 to compare their bolt patterns and indicators.":
+    [
+      "Exportieren Sie Eaton PV-250A-2XL-B-15 und PV-250A-2XL-3BU-15, um Schraubbilder und Anzeigen zu vergleichen.",
+      "Ṣe àgbéjáde Eaton PV-250A-2XL-B-15 àti PV-250A-2XL-3BU-15 kí o lè fi àtòjọ bolt àti àmì wọn wé ara wọn.",
+      "Export Eaton PV-250A-2XL-B-15 and PV-250A-2XL-3BU-15 to compare how di bolts dey arranged and which one get indicator.",
+    ],
   "Compare the terminals and indicator positions on Eaton PV-160A-1XL-15 and PV-160A-1XL-B-15.":
     [
       "Vergleichen Sie die Anschlüsse und Anzeigepositionen von Eaton PV-160A-1XL-15 und PV-160A-1XL-B-15.",

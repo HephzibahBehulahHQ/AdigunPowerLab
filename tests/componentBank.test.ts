@@ -47,6 +47,7 @@ import {
   eatonPvA10F85LFuses,
   eatonPvA22F65LFuses,
   eatonPvXlFuses,
+  eatonPv2XlFuses,
   pvModules,
 } from "../src/data/componentBank";
 import { createProject, validateProjectImport } from "../src/domain/project";
@@ -931,6 +932,35 @@ test("Linergy terminal openings share a pole and reject conflicting phases", () 
   expect(equipmentConnectionErrors(wires, instances)[0]).toContain(
     "conflicting phases",
   );
+});
+
+test("Eaton 2XL exports preserve standard and revised bolt patterns", () => {
+  expect(eatonPv2XlFuses).toHaveLength(24);
+  const variants = eatonPv2XlFuses.filter(
+    ({ ratings }) => ratings.ratedCurrentA === 250,
+  );
+  expect(
+    variants.map(({ orderCode, conditions, terminals }) => [
+      orderCode,
+      conditions.boltPattern,
+      conditions.indicatorPosition,
+      terminals[0].connector,
+    ]),
+  ).toEqual([
+    ["PV-250A-2XL-15", undefined, "top", "blade terminal"],
+    ["PV-250A-2XL-U-15", undefined, "none", "blade terminal"],
+    ["PV-250A-2XL-B-15", "2XL", "side", "bolted terminal"],
+    ["PV-250A-2XL-BU-15", "2XL", "none", "bolted terminal"],
+    ["PV-250A-2XL-3B-15", "3L", "side", "bolted terminal"],
+    ["PV-250A-2XL-3BU-15", "3L", "none", "bolted terminal"],
+  ]);
+  const batch = JSON.parse(
+    readFileSync(
+      new URL("../docs/component-bank-eaton-pv-2xl.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  expect(batch.entries).toEqual(eatonPv2XlFuses);
 });
 
 test("Eaton XL exports preserve the blade and bolted article distinction", () => {

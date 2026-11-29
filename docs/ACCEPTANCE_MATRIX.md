@@ -474,6 +474,8 @@ Five Eaton PV-A22F65L records preserve the 1,500 V DC ratings, ferrule ends, and
 
 Eighteen Eaton 01XL and 1XL articles preserve exact blade and bolted codes, indicator positions, and published DC ratings. Breaking-capacity test time constant and calculation mapping remain pending.
 
+Twenty-four Eaton 2XL articles preserve the four rated currents and six documented termination and indicator combinations per rating. The bolt pattern and indicator options are exported. Breaking-capacity test time constant and calculation mapping remain pending.
+
 Individual file generation emits per-record CSV and JSON for all runtime entries, with a machine-readable ID index.
 
 Eight iCT contactors include contact topology, coil terminals, conditional AC-7a/AC-7b ratings and CSV/JSON.
