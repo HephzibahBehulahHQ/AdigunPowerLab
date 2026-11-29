@@ -1239,6 +1239,12 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí Àyẹ̀wò okùn ìpèsè kí o yan ọ̀nà gidi láti orísun sí ẹrù. Tẹ ìdènà okùn, agbára gbígbé ìṣàn àti àwọn ipò tí ó jẹ́ ẹ̀rí fún iye wọ̀nyẹn sílẹ̀.",
       "Open Feeder assessment and select actual source-to-load route. Enter conductor impedance, ampacity and conditions wey support those values.",
     ],
+  "Play the walkthrough below the worksheets and feeder assessment to compare DC voltage drop and loop loss when return resistance changes.":
+    [
+      "Das Video unter den Rechnern und der Abgangsbewertung vergleicht Gleichspannungsfall und Leitungsverlust bei verändertem Rückleiterwiderstand.",
+      "Wo fídíò lábẹ́ worksheets àti feeder assessment láti fi DC voltage drop àti loop loss wé ara wọn nígbà tí return resistance bá yí padà.",
+      "Play di video under di worksheets and feeder assessment to compare DC voltage drop and loop loss when return resistance change.",
+    ],
   "Review voltage drop, losses and capacity separately, including running and starting assumptions. Missing evidence produces an incomplete check.":
     [
       "Prüfen Sie Spannungsfall, Verluste und Kapazität getrennt, einschließlich der Betriebs- und Anlaufannahmen. Fehlende Nachweise ergeben eine unvollständige Prüfung.",

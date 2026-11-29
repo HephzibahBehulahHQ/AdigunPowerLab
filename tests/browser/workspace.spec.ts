@@ -1048,11 +1048,6 @@ test("engineering field guides link footage to the calculator", async ({
       clip: "373814",
     },
     {
-      route: "cables",
-      title: "Follow the cable from the transformer",
-      clip: "902345",
-    },
-    {
       route: "motors",
       title: "Inspect a motor and its supply",
       clip: "848540",
@@ -1090,6 +1085,10 @@ test("workspace walkthroughs play their bundled recordings", async ({
   await addLoad(page, { name: "Demo pump" });
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   for (const { route, title } of [
+    {
+      route: "cables",
+      title: "Watch how return resistance changes DC voltage drop",
+    },
     { route: "simulation", title: "Watch a one-day demand simulation" },
     {
       route: "diagram",

@@ -254,34 +254,6 @@ const cases = {
       ],
     },
   },
-  cables: {
-    clip: "902345",
-    slug: "transformer-installation-timelapse-fort-randall-dam",
-    image: "powergrid/field-photos/step-up-transformer.jpg",
-    credit: "Samuel Weldin · USACE, Omaha District",
-    copy: {
-      en: [
-        "Follow the cable from the transformer",
-        "Watch the Fort Randall transformer installation",
-        "In the cable calculator, double the cable length and compare voltage drop.",
-      ],
-      de: [
-        "Vom Transformator zur Leitung",
-        "Transformatoreinbau in Fort Randall ansehen",
-        "Verdoppeln Sie im Kabelrechner die Länge und vergleichen Sie den Spannungsfall.",
-      ],
-      yo: [
-        "Tẹ̀lé okùn láti transformer",
-        "Wo bí wọ́n ṣe fi transformer sí Fort Randall",
-        "Ṣe gígùn okùn lẹ́ẹ̀mejì nínú ìṣírò, kí o sì wé ìṣubú fólítéèjì.",
-      ],
-      pcm: [
-        "Follow di cable from transformer",
-        "Watch how dem install transformer for Fort Randall",
-        "Double cable length for di calculator and compare voltage drop.",
-      ],
-    },
-  },
   motors: {
     clip: "848540",
     slug: "age-maintainers-generator-repair-b-roll",

@@ -1882,8 +1882,7 @@ export default function App({
                   )}
                   {["cables", "motors", "quality", "tools"].includes(route) && (
                     <>
-                      {(route === "cables" ||
-                        route === "motors" ||
+                      {(route === "motors" ||
                         route === "quality" ||
                         route === "tools") && (
                         <EngineeringFieldGuide
@@ -1893,7 +1892,6 @@ export default function App({
                           onOpenCalculator={() => {
                             setToolId(
                               {
-                                cables: "T16",
                                 motors: "T14",
                                 quality: "T33",
                                 tools: "T03",
@@ -1927,11 +1925,14 @@ export default function App({
                     </>
                   )}
                   {route === "cables" && (
-                    <FeederAssessment
-                      project={project}
-                      onChange={change}
-                      detailMode={detailMode}
-                    />
+                    <>
+                      <FeederAssessment
+                        project={project}
+                        onChange={change}
+                        detailMode={detailMode}
+                      />
+                      <WorkspaceRecording locale={locale} recording="cables" />
+                    </>
                   )}
                   {route === "renewables" && (
                     <>
