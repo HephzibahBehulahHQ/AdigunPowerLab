@@ -35,3 +35,5 @@ jobs:
         with:
           name: AdigunPowerLab
           path: dist
+          retention-days: 1
+          compression-level: 9
