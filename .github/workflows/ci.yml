@@ -31,7 +31,11 @@ jobs:
       - name: Record the validated build revision
         run: |
           node -e 'require("node:fs").writeFileSync("dist/release.json", JSON.stringify({commit: process.env.GITHUB_SHA}) + "\n")'
+      - name: Verify public metadata before artifact upload
+        run: test -s dist/.well-known/hb-product.json
       - uses: actions/upload-artifact@v4
         with:
           name: AdigunPowerLab
           path: dist
+
+          include-hidden-files: true
