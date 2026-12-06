@@ -77,6 +77,7 @@ import { PowerGridTransmissionLesson } from "./PowerGridTransmissionLesson";
 import { PowerGridDistanceLesson } from "./PowerGridDistanceLesson";
 import { PowerGridTransformerLesson } from "./PowerGridTransformerLesson";
 import { PowerGridRegionalLesson } from "./PowerGridRegionalLesson";
+import { PowerGridNeutralLesson } from "./PowerGridNeutralLesson";
 import { PowerGridFoundations } from "./PowerGridFoundations";
 import { PowerGridBot, type TransmissionVoltageProposal } from "./PowerGridBot";
 import {
@@ -1072,6 +1073,7 @@ export function PowerGridLab({
           setSaved(false);
         }}
       />
+      <PowerGridNeutralLesson locale={locale} />
       <PowerGridTransformerLesson locale={locale} />
       <PowerGridBot
         locale={locale}

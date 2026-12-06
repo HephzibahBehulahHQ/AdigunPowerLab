@@ -2754,4 +2754,10 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Di footage show dem moving new turbine runner enter Fort Randall powerhouse during repair. E show equipment handling, no be generator wey dey run.",
     ],
   "Play video": ["Video abspielen", "Fídíò ṣiṣẹ́", "Play video"],
+  "In POWERGRID LAB, open Three-phase neutral experiment. Compare balanced, unequal and one-phase currents, predict the neutral from the phasor sum, and export the isolated JSON result. This exercise does not change the transmission worksheet or customer project.":
+    [
+      "Öffnen Sie in POWERGRID LAB das Drehstrom-Neutralleiterexperiment. Vergleichen Sie gleiche, ungleiche und einphasige Ströme, bestimmen Sie den Neutralstrom aus der Zeigersumme und exportieren Sie das separate JSON-Ergebnis. Arbeitsblatt und Kundenprojekt bleiben unverändert.",
+      "Nínú POWERGRID LAB, ṣí ìdánwò neutral ìpele mẹ́ta. Wé ìṣàn dọ́gba, tí kò dọ́gba àti ìpele kan; lo àpapọ̀ phasor láti sọ ìṣàn neutral tẹ́lẹ̀, kí o sì gba JSON èsì. Kò yí worksheet transmission tàbí iṣẹ́ oníbàárà padà.",
+      "For POWERGRID LAB, open Three-phase neutral experiment. Compare balanced, unequal and one-phase currents, predict neutral with di phasor sum, and download di separate JSON result. E no change transmission worksheet or customer project.",
+    ],
 };

@@ -1,5 +1,9 @@
 # AdigunPowerLab — current status
 
+## Three-phase neutral teaching experiment — review candidate
+
+Branch`codex/grid-neutral-current-lesson` adds a POWERGRID learning view around the existingT28 engine: balanced/unequal/one-phase cases, actual phasor vectors, prediction feedback and isolated JSON export in four interface languages. No active project or account state is changed; no new dataset, AI, image/video or runtime dependency is introduced. Typecheck and4 focused model tests passed. Browser, full tests and required publication checks are pending. Existing poor-PF/transmission lessons were inspected and retained rather than duplicated.
+
 The production workspace has 20 menu destinations, 7 opt-in reference projects, 51 engineering worksheets and 1,925 distinct Component Bank records across 20 represented categories. The generated coverage manifest records supported mappings and the remaining gap to the 10,000-record target. Revision History was published at `285e26c` and verified in Chrome at 390 px. Release validation: 46281466398.
 
 ## Overview source-to-socket walkthrough
