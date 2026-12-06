@@ -542,3 +542,9 @@ VE.Direct 120 V records show their own temperature-conditioned power ratings and
 - Select **Commercial and industrial loads** to find Chromalox strip heaters by manufacturer PCN and compare wattage and connection style.
 - Select **Prime movers and generation auxiliaries** to inspect the AS480 regulator input and excitation ratings and see the supported terminal documentation.
 - Search the Chromalox PCN to select the intended voltage and connector type when one heater model has several variants.
+
+## Three-phase neutral learning experiment
+
+In POWERGRID LAB, use **Three-phase neutral experiment** to compare balanced10/10/10A, unequal10/5/0A and one-phase10/0/0A cases. Edit each fundamental RMS current from0 to100A. The nativeT28 engine uses fixed current angles0°,−120°,+120° at unity power factor. Follow the plotted phasors and distinguish their vector neutral return from the scalar sum. Harmonics and floating-neutral voltages are excluded.
+
+Predict the balanced neutral current, check the explanation, then export **neutral experiment JSON** to retain the entered currents, angles, assumptions and full-precision computed results. Values on screen are rounded to3decimal places. This separate teaching state does not edit the transmission worksheet or active customer project.
