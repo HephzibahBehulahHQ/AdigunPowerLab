@@ -920,3 +920,9 @@ Eaton PV-A22F65L candidate: TypeScript, 74 focused catalogue and Help tests, and
 Eaton 01XL and 1XL candidate: TypeScript, 75 focused catalogue and Help tests, and export parity for 1,901 records passed.
 
 Eaton 2XL candidate: TypeScript, 76 focused catalogue and Help tests, and export parity for 1,925 records passed.
+
+## Three-phase neutral teaching experiment
+
+- Typecheck and24 focused model/help tests passed; the model delegates to nativeT28. Independent cases cover balanced cancellation, one phase, unequal sqrt(75)A, phase permutation, linear scaling and invalid/overflow input bounds.
+- Native Chromium: two browser tests passed, including full-precision JSON export, unchanged42MW transmission setting, wrong/correct prediction feedback, invalid input suppression, four languages and390px keyboard/reflow.
+- Existing approved layout/account/project storage and all other experiments are retained. Full candidate CI and live verification are pending.

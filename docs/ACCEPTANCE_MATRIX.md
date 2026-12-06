@@ -531,4 +531,4 @@ VE.Direct 120 V preserves exact NEMA and GFCI article-code generations and tempe
 
 - NativeT28 model reused; fixed120° fundamental RMS currents at unity PF, ideal fixed neutral; excludes harmonic/floating-neutral solutions.
 - Independent teaching state, accessible phasor display/prediction and actual JSON export; transmission/customer state preserved.
-- Typecheck and4 model tests passed locally; browser/full required CI/live acceptance pending in this candidate.
+- Typecheck and24 model/help tests plus two native browser tests passed locally; full required CI/live acceptance pending in this candidate.
