@@ -12,7 +12,12 @@ async function serveAccountPage(
   await page.route(`${production}/**`, async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/api/account") {
-      expect(route.request().postDataJSON()).toEqual({ step: "guest" });
+      const body = route.request().postDataJSON();
+      if (body.allowStart === true) {
+        expect(body).toEqual({ step: "guest", allowStart: true });
+        expect(new URL(page.url()).hash).not.toBe("");
+        expect(new URL(page.url()).hash).not.toBe("#top");
+      } else expect(body).toEqual({ step: "guest" });
       await route.fulfill({ json: { step: "guest", remainingMs } });
       return;
     }
@@ -63,8 +68,68 @@ test("the automatically opened sign-in dialog also shows the Account icon", asyn
   baseURL,
 }) => {
   await serveAccountPage(page, baseURL, 0);
-  await page.goto(production);
+  await page.goto(`${production}/#studio`);
   const dialog = page.getByRole("dialog", { name: "AdigunPowerLab account" });
   await expect(dialog.getByRole("heading").locator("svg")).toBeVisible();
   await expect(dialog.getByLabel("Email", { exact: true })).toBeVisible();
+});
+
+test("the free landing does not start or lock a guest trial and one account dialog survives Studio entry", async ({
+  page,
+  baseURL,
+}) => {
+  const calls: { step: string; allowStart?: boolean }[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/api/account")
+      calls.push(request.postDataJSON());
+  });
+  await serveAccountPage(page, baseURL, 240000);
+  await page.goto(production);
+  await expect(page.locator(".powerlab-landing")).toBeVisible();
+  await expect.poll(() => calls.length).toBe(1);
+  expect(calls).toEqual([{ step: "guest" }]);
+  expect(
+    await page.locator("#root").evaluate((node) => (node as HTMLElement).inert),
+  ).toBe(false);
+  await expect(
+    page.getByRole("dialog", { name: "AdigunPowerLab account" }),
+  ).not.toBeVisible();
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page
+    .locator(".powerlab-landing-header")
+    .getByRole("link", { name: "Open Studio →", exact: true })
+    .click();
+  await expect
+    .poll(() => calls.filter((call) => call.allowStart === true).length)
+    .toBe(1);
+  await expect(page.locator(".app")).toBeVisible();
+  for (const name of [
+    "Elektroniker",
+    "Trading",
+    "AI",
+    "Evangelist",
+    "Politics",
+  ]) {
+    const link = page
+      .locator(".topbar")
+      .getByRole("link", { name, exact: true });
+    await expect(link).toBeInViewport({ ratio: 1 });
+  }
+  await expect(
+    page
+      .locator(".topbar")
+      .getByRole("button", { name: "Account", exact: true }),
+  ).toBeInViewport({ ratio: 1 });
+  await expect(
+    page
+      .locator(".topbar")
+      .getByRole("button", { name: "POWERGRID LAB", exact: true }),
+  ).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("dialog.product-account")).toHaveCount(1);
+  await page.locator(".powerlab-company-footer>a").click();
+  await expect(page.locator(".powerlab-landing")).toBeVisible();
+  expect(
+    await page.locator("#root").evaluate((node) => (node as HTMLElement).inert),
+  ).toBe(false);
+  await expect(page.locator("dialog.product-account")).toHaveCount(1);
 });

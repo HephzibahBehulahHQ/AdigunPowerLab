@@ -30,7 +30,7 @@ test("edits made during worker activation survive and a saved retry reloads safe
       container.dispatchEvent(new Event("controllerchange"));
     });
   });
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page
     .getByRole("button", { name: "Save and reload", exact: true })

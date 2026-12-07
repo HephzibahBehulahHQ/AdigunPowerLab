@@ -6,7 +6,7 @@ test("customer bill computes exact money, persists, downloads, prints and works 
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page
     .locator(".sidebar")
@@ -133,7 +133,7 @@ test("customer bill computes exact money, persists, downloads, prints and works 
 test("German bill decimals preserve invalid drafts across reload without exporting stale totals", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await page
     .locator(".sidebar")
     .getByRole("button", { name: "Reports & Estimates", exact: true })

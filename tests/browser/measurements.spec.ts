@@ -6,7 +6,7 @@ test("measured CSV review, durable save, backup/clean exports and failed replace
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page
     .locator(".sidebar")
@@ -140,7 +140,7 @@ test("measured CSV review, durable save, backup/clean exports and failed replace
 test("measurement assumptions follow detail mode while missing coverage stays open", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page
     .locator(".sidebar")

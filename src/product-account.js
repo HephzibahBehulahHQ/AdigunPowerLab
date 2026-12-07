@@ -20,8 +20,14 @@ const errors = {
   "wait-and-retry": "Too many requests. Wait a minute and try again.",
 };
 
+let mountedAccount;
+
 export function mountProductAccount(accountButton) {
   if (!accountButton) return;
+  if (mountedAccount) {
+    mountedAccount.bindButton(accountButton);
+    return;
+  }
   const workspace = document.querySelector("#root");
 
   const dialog = document.createElement("dialog");
@@ -70,6 +76,11 @@ export function mountProductAccount(accountButton) {
   let trialAvailable = true;
   let signedIn = false;
   let verifying = false;
+  let launcher = null;
+  let enteredStudio = false;
+  let manualDialog = false;
+  let requestRevision = 0;
+  const inStudio = () => Boolean(document.querySelector(".app"));
 
   function setVerification(active) {
     verifying = active;
@@ -86,7 +97,8 @@ export function mountProductAccount(accountButton) {
     if (active) code.focus();
   }
 
-  function showAccount() {
+  function showAccount(manual = true) {
+    manualDialog = Boolean(manual);
     form.hidden = signedIn;
     signout.hidden = !signedIn;
     guest.hidden = !trialAvailable || !workspace.inert;
@@ -100,12 +112,13 @@ export function mountProductAccount(accountButton) {
     if (typeof result.trialAvailable === "boolean")
       trialAvailable = result.trialAvailable;
     const remaining = Number(result.remainingMs) || 0;
-    workspace.inert = !signedIn && remaining <= 0;
+    workspace.inert = inStudio() && !signedIn && remaining <= 0;
     if (workspace.inert) {
-      showAccount();
+      showAccount(false);
       return;
     }
-    if (dialog.open) dialog.close();
+    if (dialog.open && (inStudio() || !manualDialog || signedIn))
+      dialog.close();
     if (remaining > 0) {
       if (!signedIn) trialAvailable = false;
       timer = setTimeout(() => {
@@ -118,6 +131,7 @@ export function mountProductAccount(accountButton) {
   }
 
   async function run(button, operation) {
+    requestRevision++;
     button.disabled = true;
     try {
       await operation();
@@ -129,12 +143,46 @@ export function mountProductAccount(accountButton) {
     }
   }
 
-  workspace.inert = true;
+  workspace.inert = inStudio();
   mode.addEventListener("change", () => {
     password.autocomplete =
       mode.value === "sign-in" ? "current-password" : "new-password";
   });
-  accountButton.addEventListener("click", showAccount);
+  function bindButton(button) {
+    launcher?.removeEventListener("click", showAccount);
+    launcher = button;
+    launcher.addEventListener("click", showAccount);
+    syncRoute();
+  }
+  async function refreshAccess(startTrial) {
+    const revision = ++requestRevision;
+    try {
+      const result = await accountRequest(
+        startTrial ? { step: "guest", allowStart: true } : { step: "guest" },
+      );
+      if (revision === requestRevision) updateAccess(result);
+    } catch {
+      if (revision !== requestRevision) return;
+      message.textContent = "Account service unavailable. Try again.";
+      workspace.inert = inStudio();
+      if (inStudio()) showAccount(false);
+    }
+  }
+  function syncRoute() {
+    if (!inStudio()) {
+      enteredStudio = false;
+      workspace.inert = false;
+      if (dialog.open && !manualDialog) dialog.close();
+      return;
+    }
+    if (enteredStudio) return;
+    enteredStudio = true;
+    workspace.inert = !signedIn;
+    void refreshAccess(true);
+  }
+  mountedAccount = { bindButton };
+  window.addEventListener("hashchange", syncRoute);
+  bindButton(accountButton);
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
@@ -188,8 +236,5 @@ export function mountProductAccount(accountButton) {
       }
     });
   });
-  void accountRequest({ step: "guest" }).then(updateAccess, () => {
-    message.textContent = "Account service unavailable. Try again.";
-    showAccount();
-  });
+  if (!inStudio()) void refreshAccess(false);
 }

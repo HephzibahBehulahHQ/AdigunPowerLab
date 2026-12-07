@@ -93,7 +93,7 @@ test("v2 migration retains project, bill, measured data and invalid legacy recov
     ]);
     return { id: p.id };
   });
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   const result = await page.evaluate(async (id) => {
     const archive = await import(
@@ -124,7 +124,7 @@ test("v2 migration retains project, bill, measured data and invalid legacy recov
 test("workspace restore preserves linked IDs as copies and rolls back every store on a collision", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   const result = await page.evaluate(async () => {
     const domain = await import(

@@ -1,5 +1,13 @@
 # Test evidence
 
+## Native landing/Studio shell candidate
+
+-511 native unit tests passed; typecheck and formatting passed.
+- Five original-route browser cases passed:320/390/768/1440 fixed Studio geometry, native neutral inputs/result, four-language experiment and existing grid/loads/reports navigation.
+- Three production-host account browser cases passed with synthetic responses only: phone Account/POWERGRID controls; expired Studio sign-in dialog; free landing lookup without trial creation, then one Studio-only lease request and one account controller across Back/reentry. Local Chromium's legacy single-process argument crashed a reused context before page creation; the same tests pass using normal Chromium processes, matching CI browser architecture.
+- Expanded Chromium/WebKit320/390/1280/1920/2048 geometry and real neutral experiment were exercised. Final screenshots/compiled asset graph, required CI and canonical live release remain gates; no deployment is claimed here.
+
+
 ### Account control visibility
 
 TypeScript and the production build passed. Chromium verified that Account and POWERGRID LAB are fully visible and do not overlap at widths of 1,440, 768, 450, 390 and 320 pixels. The two production cases cover opening sign-in and the icon in the automatically opened dialog.

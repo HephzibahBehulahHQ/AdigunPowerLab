@@ -1,0 +1,498 @@
+.powerlab-company-brands {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.powerlab-company-brands a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  color: var(--text);
+  white-space: nowrap;
+  font-size: 10px;
+  text-decoration: none;
+}
+.powerlab-company-brands a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.powerlab-company-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 4px 2px;
+}
+.powerlab-company-links a {
+  flex: none;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+}
+.powerlab-company-links a:hover,
+.powerlab-company-links a:focus-visible {
+  color: var(--cyan);
+}
+.app {
+  grid-template-rows: 76px minmax(0, 1fr) 28px;
+}
+.powerlab-company-footer {
+  grid-column: 1/-1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 10px;
+}
+.powerlab-company-footer > a {
+  flex: none;
+  color: var(--muted);
+  text-decoration: none;
+}
+.powerlab-company-footer .powerlab-company-links {
+  flex: 1;
+  justify-content: flex-end;
+}
+.app > .bot-launcher,
+.app > .bot-window {
+  bottom: 42px;
+}
+.powerlab-landing {
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 70% 10%, #15364266, transparent 55%), var(--bg);
+}
+.powerlab-landing-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px max(20px, calc((100vw - 1440px) / 2));
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.powerlab-company-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin-right: auto;
+}
+.powerlab-company-identity > a {
+  flex: none;
+}
+.powerlab-company-identity img {
+  display: block;
+  width: 90px;
+  height: 32px;
+  object-fit: contain;
+}
+.powerlab-landing-header > .button {
+  white-space: nowrap;
+  text-decoration: none;
+}
+.powerlab-landing-hero {
+  max-width: 1440px;
+  margin: auto;
+  padding: 56px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 40px;
+}
+.powerlab-product-name {
+  color: var(--cyan);
+  letter-spacing: 1.5px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.powerlab-landing-hero h1 {
+  font-size: clamp(38px, 5vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 26px 0;
+}
+.powerlab-landing-hero > div > p:not(.powerlab-product-name) {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 520px;
+}
+.powerlab-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0;
+}
+.powerlab-landing-actions > a {
+  text-decoration: none;
+}
+.powerlab-flow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--cyan);
+  font-size: 34px;
+  padding: 30px 0;
+}
+.powerlab-flow span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  background: var(--surface2);
+}
+.powerlab-flow i {
+  font-size: 20px;
+  font-style: normal;
+  color: var(--muted);
+}
+.powerlab-landing-preview {
+  min-width: 0;
+}
+.powerlab-landing-preview > h2 {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 550;
+  margin: 0 0 15px;
+}
+.powerlab-landing-preview .pg-neutral-lesson {
+  margin: 0;
+}
+.powerlab-landing-preview svg {
+  max-width: 100%;
+}
+.powerlab-landing-preview .pg-panel {
+  border-color: var(--border-light);
+  box-shadow: 0 0 70px #22d3ee09;
+}
+.powerlab-landing-paths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1440px;
+  margin: 0 auto 54px;
+  padding: 0 28px;
+}
+.powerlab-landing-paths > a {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.powerlab-landing-paths > a:hover,
+.powerlab-landing-paths > a:focus-visible {
+  border-color: var(--cyan);
+  background: var(--surface2);
+}
+.powerlab-landing-paths h2 {
+  font-size: 17px;
+  margin: 0 0 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.powerlab-landing-paths p {
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+.powerlab-landing-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--border);
+  padding: 24px max(20px, calc((100vw - 1440px) / 2));
+  font-size: 12px;
+  color: var(--muted);
+}
+.powerlab-landing-footer .powerlab-company-links {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+@media (max-width: 1400px) {
+  .topbar .powerlab-company-brands .company-brand-name {
+    display: none;
+  }
+  .topbar .powerlab-company-brands a {
+    font-size: 16px;
+    min-width: 24px;
+    justify-content: center;
+  }
+  .topbar .powerlab-company-brands {
+    gap: 4px;
+  }
+  .topbar .brand {
+    gap: 9px;
+  }
+}
+@media (max-width: 1100px) {
+  .powerlab-landing-header .company-brand-name {
+    display: none;
+  }
+  .powerlab-landing-header .powerlab-company-brands a {
+    font-size: 18px;
+    min-width: 26px;
+    justify-content: center;
+  }
+  .powerlab-landing-hero {
+    gap: 24px;
+    padding-top: 34px;
+  }
+  .powerlab-landing-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .app {
+    grid-template-rows: 65px minmax(0, 1fr) 28px;
+  }
+  .topbar .brand > div {
+    display: none;
+  }
+  .topbar .brand .powerlab-company-brands {
+    display: flex;
+  }
+  .topbar .project-switch {
+    display: none;
+  }
+  .topbar > .language-select {
+    width: 63px !important;
+    padding-left: 4px;
+  }
+  .topbar {
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .topbar .brand {
+    gap: 5px;
+  }
+  .topbar .powerlab-company-brands {
+    gap: 2px;
+  }
+  .topbar .powerlab-company-brands a {
+    min-width: 24px;
+    font-size: 14px;
+  }
+  .topbar .powerlab-account-launch {
+    width: 28px;
+    min-width: 28px;
+    padding: 4px;
+  }
+  .powerlab-company-footer {
+    padding: 0 7px;
+    gap: 8px;
+  }
+  .powerlab-company-footer > a {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .powerlab-company-footer .powerlab-company-links {
+    justify-content: flex-start;
+  }
+  .powerlab-company-footer .powerlab-company-links a {
+    font-size: 10px;
+  }
+  .powerlab-landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 20px;
+    gap: 20px;
+  }
+  .powerlab-landing-hero h1 {
+    max-width: 600px;
+    font-size: clamp(42px, 8vw, 64px);
+  }
+  .powerlab-flow {
+    padding: 14px 0;
+    font-size: 25px;
+  }
+  .powerlab-flow span {
+    width: 48px;
+    height: 48px;
+  }
+  .powerlab-landing-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .powerlab-landing-header .powerlab-company-identity {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+  }
+  .powerlab-landing-header > .language-select {
+    margin-right: auto;
+  }
+  .powerlab-landing-header > .button {
+    margin-left: auto;
+  }
+  .powerlab-landing-paths {
+    padding: 0 20px;
+    gap: 12px;
+  }
+  .powerlab-landing-paths > a {
+    padding: 18px;
+  }
+}
+@media (max-width: 460px) {
+  .powerlab-landing-paths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .powerlab-landing-header .powerlab-company-identity img {
+    width: 64px;
+  }
+  .powerlab-landing-header .powerlab-company-brands {
+    gap: 5px;
+  }
+  .powerlab-landing-hero h1 {
+    font-size: 42px;
+  }
+  .powerlab-landing-hero > div > p:not(.powerlab-product-name) {
+    font-size: 16px;
+  }
+  .powerlab-flow {
+    gap: 9px;
+  }
+  .powerlab-flow span {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media print {
+  .powerlab-company-footer {
+    display: none !important;
+  }
+}
+.powerlab-landing-header .powerlab-account-launch {
+  width: auto;
+  min-width: 76px;
+  height: 36px;
+  padding: 0 7px;
+  gap: 6px;
+  display: inline-flex;
+  font-size: 12px;
+}
+.powerlab-landing-header .landing-grid-entry {
+  font-size: 11px;
+  padding: 8px;
+  white-space: nowrap;
+}
+.powerlab-landing-header .powerlab-open-studio {
+  order: 10;
+}
+@media (max-width: 800px) {
+  .powerlab-landing-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+  }
+  .powerlab-landing-header .powerlab-company-identity {
+    grid-column: 1/-1;
+  }
+  .powerlab-landing-header > .language-select {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+  }
+  .powerlab-landing-header > .powerlab-account-launch {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .powerlab-landing-header > .landing-grid-entry {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .powerlab-landing-header > .powerlab-open-studio {
+    grid-column: 2/4;
+    grid-row: 3;
+    justify-self: end;
+    margin: 0;
+  }
+  .powerlab-landing-header .powerlab-company-identity {
+    gap: 8px;
+  }
+  .powerlab-landing-header .powerlab-company-identity > .icon-button {
+    width: 28px;
+    min-width: 28px;
+    padding: 4px;
+  }
+}
+@media (max-width: 800px) {
+  .app > .sidebar {
+    position: fixed;
+    top: 65px;
+    bottom: 28px;
+  }
+}
+@media (max-width: 600px) {
+  .app {
+    grid-template-rows: 96px minmax(0, 1fr) 28px;
+  }
+  .app > .sidebar {
+    top: 96px;
+  }
+  .app > .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px auto;
+    grid-template-rows: 40px 44px;
+    gap: 4px 7px;
+    padding: 4px 7px;
+  }
+  .topbar > .brand {
+    grid-column: 1/-1;
+    grid-row: 1;
+    justify-content: center;
+    gap: 10px;
+  }
+  .topbar > .brand .brand-divider,
+  .topbar > .spacer {
+    display: none;
+  }
+  .topbar .powerlab-company-brands a {
+    min-width: 32px;
+    min-height: 36px;
+    font-size: 17px;
+  }
+  .topbar > .language-select {
+    grid-column: 1;
+    grid-row: 2;
+    width: 83px !important;
+    height: 44px;
+  }
+  .topbar > .powerlab-account-launch {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .topbar > .powerlab-account-launch span {
+    display: none;
+  }
+  .topbar > .powergrid-entry {
+    grid-column: 3;
+    grid-row: 2;
+    min-height: 44px;
+    max-width: none;
+  }
+}

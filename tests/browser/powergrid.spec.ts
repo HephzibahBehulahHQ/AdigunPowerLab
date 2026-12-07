@@ -954,7 +954,7 @@ test("poor power factor lesson loads a worked case and resets edited inputs", as
 test("radial feeder imports only reviewed project demand and records provenance", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   const project = createProject("Downstream design fixture");
   project.coincidence = 1;
   project.growthPercent = 0;

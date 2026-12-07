@@ -2,7 +2,7 @@ import { test, expect } from "./fixtures";
 import { readFile } from "node:fs/promises";
 import { tools } from "../../src/tools";
 async function ready(page: import("@playwright/test").Page) {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
 }
 async function addLoad(
@@ -1157,7 +1157,7 @@ test("Overview pairs credited facility photos and playable video with working ca
     .click();
   await expect(page).toHaveURL(/#POWERGRID$/);
   await expect(page.locator(".pg-lab")).toBeVisible();
-  await page.goto("/");
+  await page.goto("/#/overview");
   await ready(page);
   await feature
     .getByRole("button", { name: "Feeder voltage drop", exact: true })

@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
+import "./product-shell.css";
 import { mountProductAccount } from "./product-account.js";
 class Boundary extends React.Component<
   { children: React.ReactNode },
