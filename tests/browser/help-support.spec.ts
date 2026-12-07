@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
-async function ready(page: Page, url = "/") {
+async function ready(page: Page, url = "/#/overview") {
   await page.goto(url);
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
 }

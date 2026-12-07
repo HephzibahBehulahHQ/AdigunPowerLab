@@ -177,6 +177,9 @@ test("local BOT refuses a new load with a duplicate name", async ({ page }) => {
   ).toHaveCount(0);
   await expect(row).toHaveCount(1);
 
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
+
   await row
     .getByRole("button", { name: "Edit Duplicate BOT load", exact: true })
     .click();
@@ -733,6 +736,9 @@ test("local BOT rejects nonnumeric load edits without a proposal or mutation", a
   ).toHaveCount(0);
   await expect(row).toHaveCount(1);
 
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
+
   await row
     .getByRole("button", {
       name: "Edit BOT invalid edit target",
@@ -774,6 +780,9 @@ test("local BOT rejects missing exact-name edit targets without a proposal or mu
   ).toHaveCount(0);
   await expect(row).toHaveCount(1);
 
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
+
   await row
     .getByRole("button", {
       name: "Edit Existing BOT target",
@@ -814,6 +823,9 @@ test("local BOT rejects zero quantity edits without a proposal or mutation", asy
     bot.getByRole("button", { name: "Apply confirmed changes", exact: true }),
   ).toHaveCount(0);
   await expect(row).toHaveCount(1);
+
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
 
   await row
     .getByRole("button", {
@@ -862,6 +874,9 @@ test("local BOT protects amps-entered ratings from kW-only edits", async ({
   ).toHaveCount(0);
   await expect(row).toHaveCount(1);
 
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
+
   await row
     .getByRole("button", { name: "Edit Amps mode target", exact: true })
     .click();
@@ -896,6 +911,9 @@ test("local BOT rejects an empty load name without proposing a change", async ({
     bot.getByRole("button", { name: "Apply confirmed changes", exact: true }),
   ).toHaveCount(0);
   await expect(row).toHaveCount(1);
+
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
 
   await row
     .getByRole("button", { name: "Edit Empty name target", exact: true })
@@ -936,6 +954,9 @@ test("local BOT rejects renaming a load to an existing name", async ({
   ).toHaveCount(0);
   await expect(source).toHaveCount(1);
   await expect(target).toHaveCount(1);
+
+  // Use the native minimize control before editing the underlying workspace.
+  await bot.getByRole("button", { name: "Minimize", exact: true }).click();
 
   await source
     .getByRole("button", { name: "Edit Rename source", exact: true })
