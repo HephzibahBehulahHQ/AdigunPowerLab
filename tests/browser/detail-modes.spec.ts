@@ -48,7 +48,7 @@ test("detail switching preserves invalid drafts, advanced assumptions, exact mod
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   const dialog = await newLoad(page);
   await dialog.getByLabel("Quantity", { exact: true }).fill("2");
@@ -132,7 +132,7 @@ test("detail switching preserves invalid drafts, advanced assumptions, exact mod
 test("failed, incomplete and unsupported checks remain visible in both views", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   let dialog = await newLoad(page);
   await dialog.getByRole("button", { name: "Add load", exact: true }).click();
@@ -193,7 +193,7 @@ test("failed, incomplete and unsupported checks remain visible in both views", a
 test("mode controls and essential explanations work in all four languages without changing project data", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   const add = await newLoad(page);
   await add.getByRole("button", { name: "Add load", exact: true }).click();

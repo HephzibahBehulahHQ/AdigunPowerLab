@@ -1,5 +1,15 @@
 # Test evidence
 
+Native canvas review:511unit tests, typecheck/lint and production build pass; eight native creation/review/apply/selection cases cover320×568 through2048×1152, including short568px-high laptops; native graph connections/cycle rejection/save/reload and real SVG/PDF export pass. Original detail-mode/data-preservation and bundled recording playback checks pass. Compiled Chromium/WebKit at320/390/1280/1920/2048 verify the actual SVG fits its grid, drawers open/close, five brands/nine links, four locales and neutral-experiment output. Required CI and production acceptance are still pending for this incremental canvas correction.
+
+## Native landing/Studio shell candidate
+
+-511 native unit tests passed; typecheck and formatting passed.
+
+- Five original-route browser cases passed:320/390/768/1440 fixed Studio geometry, native neutral inputs/result, four-language experiment and existing grid/loads/reports navigation.
+- Three production-host account browser cases passed with synthetic responses only: phone Account/POWERGRID controls; expired Studio sign-in dialog; free landing lookup without trial creation, then one Studio-only lease request and one account controller across Back/reentry. Local Chromium's legacy single-process argument crashed a reused context before page creation; the same tests pass using normal Chromium processes, matching CI browser architecture.
+- Expanded Chromium/WebKit320/390/1280/1920/2048 geometry and real neutral experiment were exercised. Final screenshots/compiled asset graph, required CI and canonical live release remain gates; no deployment is claimed here.
+
 ### Account control visibility
 
 TypeScript and the production build passed. Chromium verified that Account and POWERGRID LAB are fully visible and do not overlap at widths of 1,440, 768, 450, 390 and 320 pixels. The two production cases cover opening sign-in and the icon in the automatically opened dialog.
@@ -17,7 +27,6 @@ The workflow YAML parsed successfully. TypeScript and the production build passe
 ### Combined-cycle release browser gate correction
 
 Exact main cd84e34 stopped in [run 44941752932](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/44941752932) with the Settings restore region already unmounted. The restore workflow opens the restored active project and routes to Overview. The corrected case waits for a saved initial project and for Overview after restore, then verifies the saved transmission case and its separate recovered copy. TypeScript and three consecutive focused Windows Chromium assertions passed. The local runner stalled during teardown.
-
 
 ## POWERGRID LAB Milestone 2 radial feeder workflow
 
@@ -514,10 +523,10 @@ N−1 comparison passed TypeScript, 14 focused numerical and localization tests,
 
 Run `node scripts/verify-matpower-case9.mjs <input-file> <solution-file>` using the upstream [t_case9_pf.m](https://raw.githubusercontent.com/MATPOWER/matpower/8.1/lib/t/t_case9_pf.m) and [soln9_pf.mat](https://raw.githubusercontent.com/MATPOWER/matpower/8.1/lib/t/soln9_pf.mat). The script imports the project solver and reads the published MATLAB v5 solution matrices without requiring MATLAB, Octave, or packages.
 
-| Upstream fixture | SHA-256 |
-| --- | --- |
-| `t_case9_pf.m` | `5ac7438cfc9ef249e85639efbd824121210aab7956730e2b37b7a37b416f7d94` |
-| `soln9_pf.mat` | `ffa8e28cb1fc0e2b60ea52f21de40c8b15353ff37b7aaa97f93501ca514d126d` |
+| Upstream fixture | SHA-256                                                            |
+| ---------------- | ------------------------------------------------------------------ |
+| `t_case9_pf.m`   | `5ac7438cfc9ef249e85639efbd824121210aab7956730e2b37b7a37b416f7d94` |
+| `soln9_pf.mat`   | `ffa8e28cb1fc0e2b60ea52f21de40c8b15353ff37b7aaa97f93501ca514d126d` |
 
 On 21 November 2026 the case converged in four iterations with a maximum mismatch of 1.59 × 10⁻¹² pu. Across all nine buses and both ends of all nine branches, maximum absolute errors were 2.65 × 10⁻¹³ pu, 5.91 × 10⁻¹² degrees, 8.33 × 10⁻¹¹ MW and 3.08 × 10⁻¹⁰ Mvar. This reference exercises line charging and multiple PV buses under base-case conditions. Separate analytical tests exercise transformer phase shift and binding reactive limits.
 
@@ -768,6 +777,7 @@ Coverage generation, TypeScript, and seven component-bank tests passed. The cove
 The iSW tranche passed TypeScript and eight component-bank checks, including rated current and voltage, terminal numbering, export parity and all-category coverage.
 
 Readiness inspection passed TypeScript, 28 focused tests and Chromium verification of visible worksheet readiness and the missing order-code field.
+
 - Readiness promotion: GitHub browser validation exposed a positional details selector after the new source panel. The version-history test now selects its own summary. Both affected Chromium scenarios passed locally.
 
 PV topology passed TypeScript, 29 focused tests and Chromium rejection of an indirect short after saving and reopening the project.
@@ -783,6 +793,7 @@ Wire export passed TypeScript, existing report/PDF checks, Help checks and Chrom
 Archive verification: TypeScript, six archive unit tests and Chromium copy restore passed. The restored project retained the catalogue snapshot and indexed wire exactly and passed native project validation.
 
 Generated and compared all 291 per-model CSV/JSON pairs and the ID index against the complete runtime catalogue. Diff check passed.
+
 - Export promotion ead01df: generated and compared all 291 per-model CSV/JSON pairs and their index against the catalogue. All matched.
 
 The iCT tranche passed TypeScript and 11 component-bank checks. Coverage includes exact AC-7a/AC-7b values, contact and coil markings, and JSON parity.

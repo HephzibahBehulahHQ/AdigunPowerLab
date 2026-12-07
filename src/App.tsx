@@ -1,4 +1,9 @@
 import {
+  PowerLabLanding,
+  PowerLabBrands,
+  PowerLabCompanyLinks,
+} from "./features/PowerLabLanding";
+import {
   useCallback,
   useEffect,
   useMemo,
@@ -271,6 +276,8 @@ const routes = [
   { id: "help", label: "Help and Guide", icon: LifeBuoy, group: "Resources" },
 ];
 function routeFromHash(hash: string): string {
+  if (hash === "" || hash === "#top") return "landing";
+  if (hash === "#studio") return "diagram";
   if (hash === "#POWERGRID") return "powergrid";
   const route = hash.startsWith("#/") ? hash.slice(2) : "";
   return routes.some((entry) => entry.id === route) ? route : "overview";
@@ -308,6 +315,10 @@ export default function App({
   const [loaded, setLoaded] = useState(false);
   const [records, setRecords] = useState<ProjectRecord[]>([]);
   const [route, setRoute] = useState(() => routeFromHash(location.hash));
+  useEffect(() => {
+    document.body.classList.toggle("powerlab-home", route === "landing");
+    return () => document.body.classList.remove("powerlab-home");
+  }, [route]);
   useEffect(() => {
     const syncRoute = () => setRoute(routeFromHash(location.hash));
     window.addEventListener("hashchange", syncRoute);
@@ -484,9 +495,10 @@ export default function App({
     const closeSmall = () => {
       if (media.matches) setSidebar(false);
     };
+    closeSmall();
     media.addEventListener("change", closeSmall);
     return () => media.removeEventListener("change", closeSmall);
-  }, []);
+  }, [route]);
   useEffect(() => {
     writePreference("locale", locale);
     document.documentElement.lang = locale;
@@ -1233,6 +1245,18 @@ export default function App({
       </>
     );
   }
+  if (route === "landing")
+    return (
+      <LanguageContext.Provider value={locale}>
+        <PowerLabLanding
+          locale={locale}
+          onLocale={setLocale}
+          onTheme={() => setTheme(theme === "light" ? "dark" : "light")}
+          onOpenGrid={() => go("powergrid")}
+          accountLauncherRef={accountLauncherRef}
+        />
+      </LanguageContext.Provider>
+    );
   const current = routes.find((r) => r.id === route) ?? routes[0];
   const showWorkspaceInspector =
     route !== "history" && Boolean(selectedObject || showTrace);
@@ -1254,7 +1278,7 @@ export default function App({
           <div className="brand">
             <a
               className="corporate-logo"
-              href="https://hephzibahbehulahhq.github.io/"
+              href="https://hephzibahbehulah.com/"
               target="_blank"
               rel="noreferrer"
               aria-label="Hephzibah Behulah"
@@ -1270,6 +1294,7 @@ export default function App({
               </h1>
               <p>BY HB ELEKTRONIKER</p>
             </div>
+            <PowerLabBrands />
             <span className="brand-divider" />
           </div>
           {route !== "powergrid" && (
@@ -1316,7 +1341,11 @@ export default function App({
             </span>
           )}
           <span className="spacer" />
-          <button className="command-button" onClick={openCommands}>
+          <button
+            className="command-button"
+            aria-label={t("Search")}
+            onClick={openCommands}
+          >
             <Search size={16} />
             <span>{t("Search")}</span>
             <kbd>⌘ K</kbd>
@@ -1334,7 +1363,7 @@ export default function App({
             ))}
           </select>
           <button
-            className="icon-button"
+            className="icon-button powerlab-settings-launch"
             title={t("Settings")}
             onClick={() => go("settings")}
           >
@@ -1848,7 +1877,13 @@ export default function App({
                           />
                         </Suspense>
                       )}
-                      <WorkspaceRecording locale={locale} recording="diagram" />
+                      <details className="diagram-recording-disclosure">
+                        <summary>{t("Help & Support")}</summary>
+                        <WorkspaceRecording
+                          locale={locale}
+                          recording="diagram"
+                        />
+                      </details>
                     </>
                   )}
                   {route === "simulation" && (
@@ -2538,6 +2573,12 @@ export default function App({
             </footer>
           )}
         </div>
+        <footer className="powerlab-company-footer">
+          <a href="#top" aria-label="AdigunPowerLab landing">
+            AdigunPowerLab
+          </a>
+          <PowerLabCompanyLinks locale={locale} />
+        </footer>
         {route !== "powergrid" && (
           <button
             className={"bot-launcher " + (botOpen ? "hidden" : "")}

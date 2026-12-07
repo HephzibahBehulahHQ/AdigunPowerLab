@@ -66,6 +66,39 @@ export function TopologyEditor({
   const [modal, setModal] = useState<"board" | "circuit" | "note" | null>(null);
   const [error, setError] = useState("");
   const [exporting, setExporting] = useState(false);
+  const [mobile, setMobile] = useState(
+    () => window.matchMedia("(max-width: 900px), (max-height: 700px)").matches,
+  );
+  const [controlsOpen, setControlsOpen] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const controlsButton = useRef<HTMLButtonElement>(null);
+  const inspectorButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 900px), (max-height: 700px)");
+    const update = () => {
+      setMobile(query.matches);
+      setControlsOpen(false);
+      setInspectorOpen(false);
+    };
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!mobile || (!controlsOpen && !inspectorOpen)) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (controlsOpen) {
+        setControlsOpen(false);
+        controlsButton.current?.focus();
+      }
+      if (inspectorOpen) {
+        setInspectorOpen(false);
+        inspectorButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [mobile, controlsOpen, inspectorOpen]);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{
     kind: "node" | "pan";
@@ -105,6 +138,10 @@ export function TopologyEditor({
   }, [selectedId, allNodes]);
   function select(id: string) {
     setSelected(id);
+    if (mobile) {
+      setControlsOpen(false);
+      setInspectorOpen(true);
+    }
     const next = allNodes.find((item) => item.id === id);
     if (next) onSelect(next.objectId);
   }
@@ -206,186 +243,241 @@ export function TopologyEditor({
     </>
   );
   return (
-    <>
-      <div className="topology-toolbar">
-        <button className="button" onClick={() => setModal("board")}>
-          {t("Add board")}
-        </button>
-        <button
-          className="button"
-          disabled={!project.boards.length}
-          title={!project.boards.length ? t("Add a board first") : undefined}
-          onClick={() => setModal("circuit")}
-        >
-          {t("Add circuit")}
-        </button>
-        <button className="button" onClick={() => setModal("note")}>
-          {t("Add note")}
-        </button>
-        <button
-          className={"button " + (panMode ? "selected" : "")}
-          aria-pressed={panMode}
-          onClick={() => setPanMode(!panMode)}
-        >
-          {t("Pan")}
-        </button>
-        <button
-          className="button"
-          aria-label={t("Zoom in")}
-          onClick={() => setZoom((value) => Math.min(64, value * 1.4))}
-        >
-          +
-        </button>
-        <button
-          className="button"
-          aria-label={t("Zoom out")}
-          onClick={() => setZoom((value) => Math.max(0.2, value / 1.4))}
-        >
-          −
-        </button>
-        <button
-          className="button"
-          onClick={() => {
-            setZoom(1);
-            setPan({ x: 0, y: 0 });
-          }}
-        >
-          {t("Fit view")}
-        </button>
-        <button
-          className="button"
-          onClick={() =>
-            saveView({ ...settings, positions: autoLayoutPositions(project) })
-          }
-        >
-          {t("Auto-layout")}
-        </button>
-        <button
-          className={"button " + (flow ? "selected" : "")}
-          aria-pressed={flow}
-          onClick={() => setFlow(!flow)}
-        >
-          {t("Flow animation")}
-        </button>
-        <button
-          className="button"
-          onClick={() =>
-            downloadFile(
-              safeName(project.name) + "-single-line.svg",
-              diagramSVG(snapshot),
-              "image/svg+xml",
-            )
-          }
-        >
-          {t("Export SVG")}
-        </button>
-        <button
-          className="button"
-          disabled={exporting}
-          onClick={async () => {
-            setExporting(true);
-            setError("");
-            const frozen = structuredClone(snapshot);
-            try {
-              const { createDiagramPdf } =
-                await import("../import-export/diagramPdf");
-              const blob = await createDiagramPdf(frozen);
-              downloadFile(
-                safeName(frozen.projectName) + "-single-line.pdf",
-                blob,
-              );
-            } catch (cause) {
-              setError((cause as Error).message);
-            } finally {
-              setExporting(false);
-            }
-          }}
-        >
-          {t(exporting ? "Generating PDF…" : "Export diagram PDF")}
-        </button>
-      </div>
-      <div className="form-grid diagram-navigation-controls">
-        <Field label={t("Select diagram object")}>
-          <select
-            value={node?.id ?? ""}
-            onChange={(e) => select(e.target.value)}
-          >
-            {selectOptions}
-          </select>
-        </Field>
-        <Field label={t("Isolate board")}>
-          <select
-            value={isolate}
-            onChange={(e) => {
-              setIsolate(e.target.value);
-              setZoom(1);
-              setPan({ x: 0, y: 0 });
+    <div className="diagram-studio">
+      <section className="diagram-controls">
+        <div className="diagram-mobile-actions">
+          <button
+            ref={controlsButton}
+            className="button"
+            aria-expanded={controlsOpen}
+            aria-controls="diagram-controls-body"
+            onClick={() => {
+              setControlsOpen(!controlsOpen);
+              setInspectorOpen(false);
             }}
           >
-            <option value="">{t("All boards")}</option>
-            {project.boards.map((board) => (
-              <option value={board.id} key={board.id}>
-                {board.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
-      <details className="diagram-settings" open={detailMode === "engineering"}>
-        <summary>{t("Diagram settings")}</summary>
-        <div className="form-grid">
-          <Field label={t("Diagram page size")}>
-            <select
-              value={settings.pageSize}
-              onChange={(e) =>
+            {t("Diagram settings")}
+          </button>
+          <button
+            ref={inspectorButton}
+            className="button"
+            aria-expanded={inspectorOpen}
+            aria-controls="diagram-native-inspector"
+            disabled={!node}
+            onClick={() => {
+              setInspectorOpen(!inspectorOpen);
+              setControlsOpen(false);
+            }}
+          >
+            {t("Inspect selected object")}
+          </button>
+        </div>
+        <div
+          id="diagram-controls-body"
+          className="diagram-controls-body"
+          hidden={mobile && !controlsOpen}
+        >
+          {mobile && (
+            <button
+              className="button diagram-drawer-close"
+              onClick={() => {
+                setControlsOpen(false);
+                controlsButton.current?.focus();
+              }}
+            >
+              {t("Close")}
+            </button>
+          )}
+          <div className="topology-toolbar">
+            <button className="button" onClick={() => setModal("board")}>
+              {t("Add board")}
+            </button>
+            <button
+              className="button"
+              disabled={!project.boards.length}
+              title={
+                !project.boards.length ? t("Add a board first") : undefined
+              }
+              onClick={() => setModal("circuit")}
+            >
+              {t("Add circuit")}
+            </button>
+            <button className="button" onClick={() => setModal("note")}>
+              {t("Add note")}
+            </button>
+            <button
+              className={"button " + (panMode ? "selected" : "")}
+              aria-pressed={panMode}
+              onClick={() => setPanMode(!panMode)}
+            >
+              {t("Pan")}
+            </button>
+            <button
+              className="button"
+              aria-label={t("Zoom in")}
+              onClick={() => setZoom((value) => Math.min(64, value * 1.4))}
+            >
+              +
+            </button>
+            <button
+              className="button"
+              aria-label={t("Zoom out")}
+              onClick={() => setZoom((value) => Math.max(0.2, value / 1.4))}
+            >
+              −
+            </button>
+            <button
+              className="button"
+              onClick={() => {
+                setZoom(1);
+                setPan({ x: 0, y: 0 });
+              }}
+            >
+              {t("Fit view")}
+            </button>
+            <button
+              className="button"
+              onClick={() =>
                 saveView({
                   ...settings,
-                  pageSize: e.target.value as DiagramSettings["pageSize"],
+                  positions: autoLayoutPositions(project),
                 })
               }
             >
-              <option value="a4">A4</option>
-              <option value="a3">A3</option>
-            </select>
-          </Field>
-          <Field label={t("Diagram orientation")}>
-            <select
-              value={settings.orientation}
-              onChange={(e) =>
-                saveView({
-                  ...settings,
-                  orientation: e.target.value as DiagramSettings["orientation"],
-                })
+              {t("Auto-layout")}
+            </button>
+            <button
+              className={"button " + (flow ? "selected" : "")}
+              aria-pressed={flow}
+              onClick={() => setFlow(!flow)}
+            >
+              {t("Flow animation")}
+            </button>
+            <button
+              className="button"
+              onClick={() =>
+                downloadFile(
+                  safeName(project.name) + "-single-line.svg",
+                  diagramSVG(snapshot),
+                  "image/svg+xml",
+                )
               }
             >
-              <option value="landscape">{t("Landscape")}</option>
-              <option value="portrait">{t("Portrait")}</option>
-            </select>
-          </Field>
+              {t("Export SVG")}
+            </button>
+            <button
+              className="button"
+              disabled={exporting}
+              onClick={async () => {
+                setExporting(true);
+                setError("");
+                const frozen = structuredClone(snapshot);
+                try {
+                  const { createDiagramPdf } =
+                    await import("../import-export/diagramPdf");
+                  const blob = await createDiagramPdf(frozen);
+                  downloadFile(
+                    safeName(frozen.projectName) + "-single-line.pdf",
+                    blob,
+                  );
+                } catch (cause) {
+                  setError((cause as Error).message);
+                } finally {
+                  setExporting(false);
+                }
+              }}
+            >
+              {t(exporting ? "Generating PDF…" : "Export diagram PDF")}
+            </button>
+          </div>
+          <div className="form-grid diagram-navigation-controls">
+            <Field label={t("Select diagram object")}>
+              <select
+                value={node?.id ?? ""}
+                onChange={(e) => select(e.target.value)}
+              >
+                {selectOptions}
+              </select>
+            </Field>
+            <Field label={t("Isolate board")}>
+              <select
+                value={isolate}
+                onChange={(e) => {
+                  setIsolate(e.target.value);
+                  setZoom(1);
+                  setPan({ x: 0, y: 0 });
+                }}
+              >
+                <option value="">{t("All boards")}</option>
+                {project.boards.map((board) => (
+                  <option value={board.id} key={board.id}>
+                    {board.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+          <details
+            className="diagram-settings"
+            open={detailMode === "engineering"}
+          >
+            <summary>{t("Diagram settings")}</summary>
+            <div className="form-grid">
+              <Field label={t("Diagram page size")}>
+                <select
+                  value={settings.pageSize}
+                  onChange={(e) =>
+                    saveView({
+                      ...settings,
+                      pageSize: e.target.value as DiagramSettings["pageSize"],
+                    })
+                  }
+                >
+                  <option value="a4">A4</option>
+                  <option value="a3">A3</option>
+                </select>
+              </Field>
+              <Field label={t("Diagram orientation")}>
+                <select
+                  value={settings.orientation}
+                  onChange={(e) =>
+                    saveView({
+                      ...settings,
+                      orientation: e.target
+                        .value as DiagramSettings["orientation"],
+                    })
+                  }
+                >
+                  <option value="landscape">{t("Landscape")}</option>
+                  <option value="portrait">{t("Portrait")}</option>
+                </select>
+              </Field>
+            </div>
+            <div className="check-row">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={settings.showLabels}
+                  onChange={(e) =>
+                    saveView({ ...settings, showLabels: e.target.checked })
+                  }
+                />
+                {t("Show connection labels")}
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={settings.showRatings}
+                  onChange={(e) =>
+                    saveView({ ...settings, showRatings: e.target.checked })
+                  }
+                />
+                {t("Show component ratings")}
+              </label>
+            </div>
+          </details>
         </div>
-        <div className="check-row">
-          <label>
-            <input
-              type="checkbox"
-              checked={settings.showLabels}
-              onChange={(e) =>
-                saveView({ ...settings, showLabels: e.target.checked })
-              }
-            />
-            {t("Show connection labels")}
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={settings.showRatings}
-              onChange={(e) =>
-                saveView({ ...settings, showRatings: e.target.checked })
-              }
-            />
-            {t("Show component ratings")}
-          </label>
-        </div>
-      </details>
+      </section>
       <div className="topology-grid">
         <div>
           <div className="topology-viewport">
@@ -672,14 +764,31 @@ export function TopologyEditor({
           )}
         </div>
         {node && (
-          <ObjectEditor
-            key={`${project.id}:${project.revision}:${node.id}`}
-            project={project}
-            node={node}
-            review={review}
-            saveView={saveView}
-            change={change}
-          />
+          <aside
+            id="diagram-native-inspector"
+            className="diagram-native-inspector"
+            hidden={mobile && !inspectorOpen}
+          >
+            {mobile && (
+              <button
+                className="button diagram-drawer-close"
+                onClick={() => {
+                  setInspectorOpen(false);
+                  inspectorButton.current?.focus();
+                }}
+              >
+                {t("Close")}
+              </button>
+            )}
+            <ObjectEditor
+              key={`${project.id}:${project.revision}:${node.id}`}
+              project={project}
+              node={node}
+              review={review}
+              saveView={saveView}
+              change={change}
+            />
+          </aside>
         )}
       </div>
       {!!settings.notes.length && (
@@ -737,7 +846,7 @@ export function TopologyEditor({
           onClose={() => setPreview(null)}
         />
       )}
-    </>
+    </div>
   );
 }
 

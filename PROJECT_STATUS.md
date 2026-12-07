@@ -1,5 +1,12 @@
 # AdigunPowerLab — current status
 
+## Native landing and fixed Studio — current review candidate
+
+The root now provides a distinct educational landing around the existing three-phase neutral experiment, with working links to the original grid, single-line diagram, loads and reports routes. `#studio` aliases the existing `#/diagram`; no customer project or numerical model is replaced. Both routes use the verified mark, five visible brand links and official company/contact/social destinations. Phone navigation uses a bounded header and the existing native sidebar.
+
+The native account controller is reused once across header changes: the landing checks existing status without starting a trial or locking the page; Studio entry requests the existing signed four-minute server lease. Returning to the landing leaves it free; reentry rechecks the same server deadline. Existing verification, sign-in and project state remain intact. Three native production-host browser tests pass, including actual320px brand/account/grid controls and single-controller routing;511 native tests, typecheck and formatting pass. Required CI, expanded final visual/warm-cache and live publication acceptance remain pending.
+
+
 ## Three-phase neutral teaching experiment — review candidate
 
 Branch`codex/grid-neutral-current-lesson` adds a POWERGRID learning view around the existingT28 engine: balanced/unequal/one-phase cases, actual phasor vectors, prediction feedback and isolated JSON export in four interface languages. No active project or account state is changed; no new dataset, AI, image/video or runtime dependency is introduced. Typecheck and24 focused model/help tests passed. Two native browser tests passed (desktop export/state isolation and four-language390px inputs/phasors/keyboard/reflow). Full tests and required publication checks are pending. Existing poor-PF/transmission lessons were inspected and retained rather than duplicated.

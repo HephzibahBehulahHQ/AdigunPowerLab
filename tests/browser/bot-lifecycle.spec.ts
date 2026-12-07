@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 async function ready(page: Page) {
-  await page.goto("/");
+  await page.goto("/#/overview");
   expect(new URL(page.url()).origin).toBe(
     new URL(test.info().project.use.baseURL ?? "http://127.0.0.1:4176").origin,
   );

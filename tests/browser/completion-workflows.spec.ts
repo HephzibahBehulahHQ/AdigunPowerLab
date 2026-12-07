@@ -17,7 +17,7 @@ async function route(page: Page, name: string) {
     .click();
 }
 async function seed(page: Page) {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   const p = createProject("Workflow validation"),
     board = createBoard({ name: "Main distribution" }),

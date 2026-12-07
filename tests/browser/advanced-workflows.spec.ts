@@ -13,7 +13,7 @@ async function route(page: Page, name: string) {
     .click();
 }
 async function home(page: Page) {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page.locator(".project-switch").click();
   await page

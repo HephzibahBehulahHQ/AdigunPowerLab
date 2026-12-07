@@ -2,7 +2,7 @@ import { test, expect } from "./fixtures";
 import { readFile } from "node:fs/promises";
 import type { Page } from "@playwright/test";
 
-function url(path = "/") {
+function url(path = "/#/overview") {
   return new URL(path, test.info().project.use.baseURL).href;
 }
 

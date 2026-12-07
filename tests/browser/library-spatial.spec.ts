@@ -22,7 +22,7 @@ async function route(page: Page, name: string) {
     .click();
 }
 async function seed(page: Page) {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   const p = createProject("Library and spatial validation"),
     board = createBoard({ name: "Validation board" }),
@@ -295,7 +295,7 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   page,
 }) => {
   test.setTimeout(90_000);
-  await page.goto("/");
+  await page.goto("/#/overview");
   await route(page, "Component Bank");
   await expect(page).toHaveURL(/#\/library$/);
   const catalogue = page.getByRole("region", {

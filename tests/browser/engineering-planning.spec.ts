@@ -6,7 +6,7 @@ async function fixture(
   page: Page,
   kind: "calendar" | "feeder" | "dispatch" | "source",
 ) {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.evaluate(async (kind) => {

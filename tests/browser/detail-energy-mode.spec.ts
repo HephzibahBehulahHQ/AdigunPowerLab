@@ -94,7 +94,7 @@ test("scenario baseline details follow the global detail mode", async ({
 test("dated comparison details follow the global detail mode", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
 
   await page

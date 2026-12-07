@@ -4,7 +4,7 @@ import { test, expect } from "./fixtures";
 test("reviewed report sections and model BOM create real exports and a persistent priced estimate", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page
     .getByRole("button", { name: "Add load", exact: true })
@@ -124,7 +124,7 @@ test("reviewed report sections and model BOM create real exports and a persisten
 test("German numeric input commits comma decimals and invalid required text cannot submit", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page
     .getByRole("combobox", { name: "Language", exact: true })

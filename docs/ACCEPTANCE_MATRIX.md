@@ -1,5 +1,17 @@
 # AdigunPowerLab acceptance audit
 
+## Native landing/Studio shell candidate
+
+| Requirement | Evidence / remaining gate |
+|---|---|
+| Distinct educational landing, native experiment, no customer-project replacement | Native neutral engine reused; result/report and locale browser cases pass |
+| Preserve original product routes and new Studio entry | `#POWERGRID`, `#/diagram`, `#/loads`, `#/reports` retained; `#studio` aliases diagram |
+| Visible five-brand identity and official footer | Actual phone/laptop geometry exercised; final visual/asset acceptance remains required |
+| Four-minute trial begins only on Studio entry | Existing signed server lease unchanged; three native UI lifecycle tests pass |
+| Preserve native engineering models, customer data and independent deployment |511 native unit tests pass; no provider/configuration/route/binding changes |
+| Production publication | Pending required CI and existing sole publisher/live stamp verification |
+
+
 ## Backup restore acceptance correction
 
 The workspace recovery check starts with a persisted active project and waits for Overview after restore. It verifies transmission recovery through the separate recovered-copy workflow rather than transient Settings feedback.

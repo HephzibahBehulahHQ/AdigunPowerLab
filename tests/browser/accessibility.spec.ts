@@ -17,7 +17,7 @@ test("phone-width PowerGrid toolbar keeps the save and export controls named", a
 test("load dialog keeps keyboard focus inside and restores the opening control", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   const open = page.getByRole("button", { name: "Add load", exact: true });
   await open.click();
   const dialog = page.getByRole("dialog", { name: "Add load", exact: true });
@@ -52,7 +52,7 @@ test("load dialog keeps keyboard focus inside and restores the opening control",
 test("command search shortcuts open and restore keyboard focus", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   const opener = page.getByRole("button", { name: "Add load", exact: true });
   const dialog = page.getByRole("dialog", { name: "Search", exact: true });
   const search = dialog.getByPlaceholder("Search tools, loads and pages", {
@@ -73,7 +73,7 @@ test("command search shortcuts open and restore keyboard focus", async ({
 test("navigation width has a keyboard alternative to dragging", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   const separator = page.getByRole("separator", {
     name: "Navigation width",
     exact: true,

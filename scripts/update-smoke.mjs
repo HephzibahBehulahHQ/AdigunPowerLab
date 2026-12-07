@@ -142,7 +142,7 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(target.href);
+  await page.goto(target.href + "#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -156,7 +156,7 @@ try {
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   const olderTab = await context.newPage();
   olderTab.on("pageerror", (error) => errors.push(error.message));
-  await olderTab.goto(target.href);
+  await olderTab.goto(target.href + "#/overview");
   await expect(olderTab.locator(".save-badge")).toContainText("Saved locally");
   await olderTab.waitForFunction(() => !!navigator.serviceWorker.controller);
   await olderTab.evaluate(() => {
@@ -324,7 +324,7 @@ try {
     priorRequestsBeforeImport,
     "Old tab must resolve its lazy module through the previous cache",
   );
-  await olderTab.goto(new URL("index.html", target).href);
+  await olderTab.goto(new URL("index.html", target).href + "#/overview");
   await expect(
     olderTab.locator('meta[name="analytical-build"]'),
   ).toHaveAttribute("content", "recovered");

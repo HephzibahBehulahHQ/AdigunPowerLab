@@ -42,7 +42,7 @@ async function exported(page: Page): Promise<Project> {
 test("home circuits, locked phase balancing, and independent scenario copy", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await reference(page, "Home · three-phase household");
   const initial = await exported(page);
@@ -162,7 +162,7 @@ test("home circuits, locked phase balancing, and independent scenario copy", asy
 test("workshop SVG download, PV energy reconciliation, and feasible overnight EV plan", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/overview");
   await expect(page.locator(".overview-banner")).toBeVisible();
   await reference(page, "Workshop · motor and lighting");
   await route(page, "Single-Line Studio");

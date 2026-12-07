@@ -34,6 +34,8 @@ try {
   });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(appURL);
+  await page.locator(".powerlab-landing").waitFor();
+  await page.goto(appURL + "#/overview");
   await page.locator(".overview-banner").waitFor();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
