@@ -3,6 +3,8 @@ for (const [width, height] of [
   [320, 568],
   [390, 844],
   [768, 768],
+  [1280, 568],
+  [1920, 568],
   [1280, 900],
   [1920, 1080],
   [2048, 1152],
@@ -32,7 +34,7 @@ for (const [width, height] of [
     ).toBe(true);
     const controls = page.locator("#diagram-controls-body"),
       inspector = page.locator("#diagram-native-inspector");
-    if (width <= 900) {
+    if (width <= 900 || height <= 700) {
       await expect(controls).toBeHidden();
       await expect(inspector).toBeHidden();
       await page
@@ -62,13 +64,13 @@ for (const [width, height] of [
     await expect(page.locator(".topology-viewport")).toContainText(
       "Viewport board",
     );
-    if (width <= 900) {
+    if (width <= 900 || height <= 700) {
       await page.keyboard.press("Escape");
       await expect(controls).toBeHidden();
     }
     await page.locator(".topology-node").first().click();
     await expect(inspector).toBeVisible();
-    if (width <= 900) {
+    if (width <= 900 || height <= 700) {
       const b = (await inspector.boundingBox())!;
       expect(b.x).toBeGreaterThanOrEqual(0);
       expect(b.x + b.width).toBeLessThanOrEqual(width + 1);

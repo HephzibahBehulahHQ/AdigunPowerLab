@@ -559,7 +559,7 @@
 .diagram-studio [hidden] {
   display: none !important;
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 700px) {
   .topology-workspace .main-content:has(> .diagram-studio) {
     padding: 8px;
     gap: 6px;
@@ -661,7 +661,10 @@
   padding: 6px;
   color: var(--muted);
 }
-.diagram-recording-disclosure[open] > .panel {
+.topology-workspace
+  .main-content:has(> .diagram-studio)
+  > .diagram-recording-disclosure[open]
+  > .panel {
   position: absolute;
   bottom: 100%;
   left: 0;
@@ -673,7 +676,7 @@
   border: 1px solid var(--border);
   padding: 10px;
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 700px) {
   .topology-workspace .main-content:has(> .diagram-studio) > .page-heading {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 100px 32px;

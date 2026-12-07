@@ -1,6 +1,6 @@
 # Test evidence
 
-Native canvas review:511unit tests, typecheck/lint and production build pass; six native creation/review/apply/selection cases cover320×568 through2048×1152; native graph connections/cycle rejection/save/reload and real SVG/PDF export pass. Original detail-mode/data-preservation and bundled recording playback checks pass. Compiled Chromium/WebKit at320/390/1280/1920/2048 verify the actual SVG fits its grid, drawers open/close, five brands/nine links, four locales and neutral-experiment output. Required CI and production acceptance are still pending for this incremental canvas correction.
+Native canvas review:511unit tests, typecheck/lint and production build pass; eight native creation/review/apply/selection cases cover320×568 through2048×1152, including short568px-high laptops; native graph connections/cycle rejection/save/reload and real SVG/PDF export pass. Original detail-mode/data-preservation and bundled recording playback checks pass. Compiled Chromium/WebKit at320/390/1280/1920/2048 verify the actual SVG fits its grid, drawers open/close, five brands/nine links, four locales and neutral-experiment output. Required CI and production acceptance are still pending for this incremental canvas correction.
 
 ## Native landing/Studio shell candidate
 

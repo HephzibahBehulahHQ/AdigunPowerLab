@@ -67,14 +67,14 @@ export function TopologyEditor({
   const [error, setError] = useState("");
   const [exporting, setExporting] = useState(false);
   const [mobile, setMobile] = useState(
-    () => window.matchMedia("(max-width: 900px)").matches,
+    () => window.matchMedia("(max-width: 900px), (max-height: 700px)").matches,
   );
   const [controlsOpen, setControlsOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const controlsButton = useRef<HTMLButtonElement>(null);
   const inspectorButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 900px)");
+    const query = window.matchMedia("(max-width: 900px), (max-height: 700px)");
     const update = () => {
       setMobile(query.matches);
       setControlsOpen(false);
