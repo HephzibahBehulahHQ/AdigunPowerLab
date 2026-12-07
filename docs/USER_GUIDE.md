@@ -1,5 +1,7 @@
 # AdigunPowerLab user guide
 
+Single-Line Studio keeps the diagram in the remaining screen space. On narrow screens, Diagram settings opens the existing creation, zoom, layout and export controls; Inspect selected object opens the native editable inspector. Close or Escape dismisses either drawer. The native walkthrough remains available under the lower Help & Support disclosure.
+
 ## Landing and Studio
 
 The home page includes a real three-phase current experiment. Select a case or edit the phase currents to compare the neutral phasor and result. Its JSON report is separate from your customer project. **Open Studio →** opens the existing Single-Line Studio. **POWERGRID LAB**, Loads and Reports open their native workspaces. Browser Back and Forward retain the normal routes; `#studio` is also supported.
@@ -7,7 +9,6 @@ The home page includes a real three-phase current experiment. Select a case or e
 All five brand icons remain beside the company mark on phones. Open the existing workspace navigation to reach the original tools; panels scroll inside the fixed Studio. Company, contact and social destinations are in the footer.
 
 The landing is free. On the public product, entering Studio starts the existing four-minute trial. Leaving or reloading does not replace the server deadline. When it ends, use your PowerLab account to continue; your local project is retained.
-
 
 On the public site, select **Account** in the top bar to open sign-in. On a narrow screen, the person icon next to **POWERGRID LAB** opens the same form.
 

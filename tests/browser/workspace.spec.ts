@@ -1104,6 +1104,8 @@ test("workspace walkthroughs play their bundled recordings", async ({
         /with-inspector/,
       );
     }
+    if (route === "diagram")
+      await page.locator(".diagram-recording-disclosure > summary").click();
     const video = page.getByRole("region", { name: title }).locator("video");
     await expect(video).toBeVisible();
     await video.evaluate((element: HTMLVideoElement) => {

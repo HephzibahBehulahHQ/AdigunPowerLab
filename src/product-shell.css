@@ -496,3 +496,235 @@
     max-width: none;
   }
 }
+/* Native single-line editing uses remaining Studio height; learning notes scroll internally. */
+.topology-workspace .main-content:has(> .diagram-studio) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topology-workspace
+  .main-content:has(> .diagram-studio)
+  > :not(.diagram-studio) {
+  flex: none;
+}
+.diagram-studio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.diagram-controls,
+.diagram-controls-body {
+  display: contents;
+}
+.diagram-mobile-actions {
+  display: none;
+}
+.diagram-studio .topology-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+.diagram-studio .topology-grid > div:first-child {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.diagram-studio .topology-viewport {
+  height: 100%;
+  min-height: 200px;
+  flex-shrink: 0;
+}
+.diagram-native-inspector {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.diagram-native-inspector .topology-inspector {
+  max-height: none;
+  overflow: visible;
+}
+.diagram-studio > [class="panel panel-pad"] {
+  max-height: 120px;
+  overflow: auto;
+  flex: none;
+}
+.diagram-studio [hidden] {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  .topology-workspace .main-content:has(> .diagram-studio) {
+    padding: 8px;
+    gap: 6px;
+  }
+  .topology-workspace .main-content:has(> .diagram-studio) > .page-heading {
+    gap: 6px;
+    margin-bottom: 0;
+    align-items: center;
+  }
+  .topology-workspace
+    .main-content:has(> .diagram-studio)
+    > .page-heading
+    .eyebrow {
+    display: none;
+  }
+  .topology-workspace .main-content:has(> .diagram-studio) > .page-heading h2 {
+    font-size: 18px;
+    margin: 0;
+  }
+  .topology-workspace
+    .main-content:has(> .diagram-studio)
+    > .page-heading
+    .detail-mode-control {
+    margin: 0;
+  }
+  .diagram-controls {
+    display: block;
+    position: relative;
+    flex: none;
+  }
+  .diagram-mobile-actions {
+    display: flex;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .diagram-mobile-actions > .button {
+    min-height: 40px;
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+  }
+  .diagram-controls-body {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 35;
+    max-height: min(65dvh, 500px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--surface);
+    box-shadow: 0 12px 30px #0008;
+  }
+  .diagram-drawer-close {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 8px;
+    min-height: 40px;
+  }
+  .diagram-studio .topology-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .diagram-studio .topology-viewport {
+    height: 100%;
+    min-height: 180px;
+  }
+  .diagram-native-inspector {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: min(100%, 380px);
+    max-height: 100%;
+    z-index: 34;
+    overflow: auto;
+    background: var(--surface);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px #0008;
+  }
+}
+.topology-workspace
+  .main-content:has(> .diagram-studio)
+  > .diagram-recording-disclosure {
+  position: relative;
+  flex: none;
+  min-height: 28px;
+  font-size: 12px;
+  margin: 0;
+}
+.diagram-recording-disclosure > summary {
+  cursor: pointer;
+  padding: 6px;
+  color: var(--muted);
+}
+.diagram-recording-disclosure[open] > .panel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 36;
+  max-height: 60dvh;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+@media (max-width: 900px) {
+  .topology-workspace .main-content:has(> .diagram-studio) > .page-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px 32px;
+    gap: 6px;
+    min-height: 34px;
+  }
+  .topology-workspace .main-content:has(> .diagram-studio) > .page-heading h2 {
+    font-size: 14px;
+    line-height: 17px;
+    overflow-wrap: anywhere;
+  }
+  .topology-workspace
+    .main-content:has(> .diagram-studio)
+    > .page-heading
+    > .detail-mode-control {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .topology-workspace
+    .main-content:has(> .diagram-studio)
+    > .page-heading
+    > .detail-mode-control
+    > span {
+    display: none;
+  }
+  .topology-workspace
+    .main-content:has(> .diagram-studio)
+    > .page-heading
+    > .detail-mode-control
+    > select {
+    min-width: 0;
+    width: 100%;
+    min-height: 32px;
+    padding: 4px;
+    font-size: 11px;
+  }
+  .topology-workspace
+    .main-content:has(> .diagram-studio)
+    > .page-heading
+    > .help-launch {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 6px;
+    font-size: 0;
+    gap: 0;
+  }
+  .diagram-studio .topology-viewport {
+    min-height: 160px;
+  }
+}

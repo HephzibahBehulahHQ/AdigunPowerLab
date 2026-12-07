@@ -1877,7 +1877,13 @@ export default function App({
                           />
                         </Suspense>
                       )}
-                      <WorkspaceRecording locale={locale} recording="diagram" />
+                      <details className="diagram-recording-disclosure">
+                        <summary>{t("Help & Support")}</summary>
+                        <WorkspaceRecording
+                          locale={locale}
+                          recording="diagram"
+                        />
+                      </details>
                     </>
                   )}
                   {route === "simulation" && (
