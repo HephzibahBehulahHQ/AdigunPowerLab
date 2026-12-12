@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { Locale } from "../i18n";
+import { translate, type Locale } from "../i18n";
 import {
   calculateNeutralLesson,
   neutralLessonReport,
@@ -274,7 +274,7 @@ export function PowerGridNeutralLesson({
           <button
             className="button"
             onClick={() => help.current?.close()}
-            aria-label="Close"
+            aria-label={translate("Close", locale)}
           >
             ×
           </button>

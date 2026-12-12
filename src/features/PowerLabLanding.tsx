@@ -1,6 +1,6 @@
 import { useRef, type RefCallback } from "react";
 import { CircleUserRound, Sun } from "lucide-react";
-import type { Locale } from "../i18n";
+import { translate, type Locale } from "../i18n";
 import { languages } from "../i18n";
 import { PowerGridNeutralLesson } from "./PowerGridNeutralLesson";
 const brands = [
@@ -288,7 +288,7 @@ export function PowerLabLanding({
         <dialog ref={paths} className="powerlab-path-dialog">
           <button
             className="button"
-            aria-label="Close"
+            aria-label={translate("Close", locale)}
             onClick={() => paths.current?.close()}
           >
             ×
@@ -343,7 +343,7 @@ export function PowerLabLanding({
         <dialog ref={contacts} className="powerlab-contact-dialog">
           <button
             className="button"
-            aria-label="Close"
+            aria-label={translate("Close", locale)}
             onClick={() => contacts.current?.close()}
           >
             ×
