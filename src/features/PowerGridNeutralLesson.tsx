@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { Locale } from "../i18n";
+import { useRef, useState } from "react";
+import { translate, type Locale } from "../i18n";
 import {
   calculateNeutralLesson,
   neutralLessonReport,
@@ -86,7 +86,14 @@ const presets = [
   ["10", "5", "0"],
   ["10", "0", "0"],
 ] as const;
-export function PowerGridNeutralLesson({ locale }: { locale: Locale }) {
+export function PowerGridNeutralLesson({
+  locale,
+  compact = false,
+}: {
+  locale: Locale;
+  compact?: boolean;
+}) {
+  const help = useRef<HTMLDialogElement>(null);
   const text = copy[locale];
   const [raw, setRaw] = useState<readonly string[]>(presets[0]);
   const [answer, setAnswer] = useState<number | null>(null);
@@ -103,11 +110,11 @@ export function PowerGridNeutralLesson({ locale }: { locale: Locale }) {
   const scale = reading ? 80 / Math.max(1, ...currents, reading.neutralA) : 1;
   return (
     <section
-      className="panel panel-pad pg-panel"
+      className={`panel panel-pad pg-panel${compact ? " pg-neutral-compact" : ""}`}
       aria-labelledby="pg-neutral-title"
     >
       <h3 id="pg-neutral-title">{text[0]}</h3>
-      <p>{text[1]}</p>
+      {!compact && <p>{text[1]}</p>}
       <div className="actions">
         {presets.map((preset, index) => (
           <button
@@ -229,8 +236,8 @@ export function PowerGridNeutralLesson({ locale }: { locale: Locale }) {
               </dd>
             </div>
           </dl>
-          <p>{text[10]}</p>
-          <p>
+          {!compact && <p>{text[10]}</p>}
+          <p className="pg-neutral-formula">
             <code>IN = |IL1 + IL2 + IL3| · 0°, −120°, +120°</code>
           </p>
           <button
@@ -252,22 +259,53 @@ export function PowerGridNeutralLesson({ locale }: { locale: Locale }) {
           {text[8]}
         </p>
       )}
-      <p>{text[11]}</p>
-      <div className="actions">
-        {[0, 30].map((value) => (
+      {compact && (
+        <button
+          className="button neutral-help"
+          aria-label={text[0]}
+          title={text[0]}
+          onClick={() => help.current?.showModal()}
+        >
+          ?
+        </button>
+      )}
+      {compact && (
+        <dialog ref={help} className="neutral-help-dialog" aria-label={text[0]}>
           <button
             className="button"
-            type="button"
-            aria-pressed={answer === value}
-            onClick={() => setAnswer(value)}
-            key={value}
+            onClick={() => help.current?.close()}
+            aria-label={translate("Close", locale)}
           >
-            {value} A
+            ×
           </button>
-        ))}
-      </div>
-      {answer !== null && <p role="status">{text[answer === 0 ? 12 : 13]}</p>}
-      <p className="muted">{text[15]}</p>
+          <h3>{text[0]}</h3>
+          <p>{text[1]}</p>
+          <p>{text[10]}</p>
+          <p>{text[15]}</p>
+        </dialog>
+      )}
+      {!compact && (
+        <>
+          <p>{text[11]}</p>
+          <div className="actions">
+            {[0, 30].map((value) => (
+              <button
+                className="button"
+                type="button"
+                aria-pressed={answer === value}
+                onClick={() => setAnswer(value)}
+                key={value}
+              >
+                {value} A
+              </button>
+            ))}
+          </div>
+          {answer !== null && (
+            <p role="status">{text[answer === 0 ? 12 : 13]}</p>
+          )}
+          <p className="muted">{text[15]}</p>
+        </>
+      )}
     </section>
   );
 }

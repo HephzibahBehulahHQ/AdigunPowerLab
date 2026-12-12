@@ -1,5 +1,17 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "On phones, open navigation to use the native Search and Theme buttons. Search opens real commands, tools or project loads; choosing a tool opens its worksheet. Language and theme preferences persist between the home page and Studio. On laptops, use header Search and Settings for theme.":
+    [
+      "Öffnen Sie auf dem Telefon die Navigation für die nativen Schaltflächen Suche und Darstellung. Die Suche öffnet echte Befehle, Rechner oder Projektlasten; ein Rechner-Ergebnis öffnet sein Arbeitsblatt. Sprache und Darstellung bleiben zwischen Startseite und Studio erhalten. Auf dem Laptop verwenden Sie die Suche im Kopfbereich und die Darstellung in Einstellungen.",
+      "Lórí fóònù, ṣí navigation láti lo Search àti Theme ti Studio. Search ṣí command, tool tàbí ẹrù iṣẹ́ gidi; yíyan tool ṣí worksheet rẹ̀. Àṣàyàn èdè àti àwọ̀ iboju wà láàárín ojúlé àkọ́kọ́ àti Studio. Lórí laptop, lo Search nínú header àti Settings fún theme.",
+      "For phone, open navigation to use di native Search and Theme buttons. Search open real commands, tools or project loads; choosing tool open im worksheet. Language and theme choices stay between home page and Studio. For laptop, use header Search and Settings for theme.",
+    ],
+  "On the home page, open the footer workspace reference view to watch or download the native T01 Studio film with English captions. The real worksheet compares 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and exports its actual JSON result.":
+    [
+      "Öffnen Sie auf der Startseite die Arbeitsbereich-Referenz in der Fußleiste, um den nativen T01-Studio-Film mit englischen Untertiteln anzusehen oder herunterzuladen. Das echte Arbeitsblatt vergleicht 230 V / 23 Ω = 10 A mit 230 V / 46 Ω = 5 A und exportiert das tatsächliche JSON-Ergebnis.",
+      "Lórí ojúlé àkọ́kọ́, ṣí workspace reference ní footer láti wo tàbí gba fíìmù Studio T01 pẹ̀lú àkọlé Gẹ̀ẹ́sì. Worksheet gidi fi 230 V / 23 Ω = 10 A wé 230 V / 46 Ω = 5 A, ó sì gba àbájáde JSON gidi.",
+      "For home page, open di footer workspace reference view to watch or download di native T01 Studio film with English captions. Di real worksheet compare 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and export di actual JSON result.",
+    ],
   "In History & Issues, save a project change before comparing revisions. Use Refresh revisions to reload the saved list and play the walkthrough below it.":
     [
       "Speichern Sie vor dem Vergleich eine Projektänderung. Aktualisieren Sie die Liste der gespeicherten Revisionen und sehen Sie das Video darunter an.",

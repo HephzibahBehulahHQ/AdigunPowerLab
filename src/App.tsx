@@ -1405,6 +1405,24 @@ export default function App({
               <PanelLeftClose size={17} />
             </button>
           </div>
+          <div className="powerlab-native-utilities">
+            <button
+              type="button"
+              className="button native-search-launch"
+              onClick={openCommands}
+            >
+              <Search size={16} aria-hidden="true" />
+              {t("Search")}
+            </button>
+            <button
+              type="button"
+              className="button native-theme-launch"
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            >
+              <Sun size={16} aria-hidden="true" />
+              {t("Theme")}
+            </button>
+          </div>
           <nav aria-label="Main navigation">
             {["Workspace", "Engineering", "Energy & Planning", "Resources"].map(
               (group) => (

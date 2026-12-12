@@ -1,6 +1,6 @@
-import type { RefCallback } from "react";
+import { useRef, type RefCallback } from "react";
 import { CircleUserRound, Sun } from "lucide-react";
-import type { Locale } from "../i18n";
+import { translate, type Locale } from "../i18n";
 import { languages } from "../i18n";
 import { PowerGridNeutralLesson } from "./PowerGridNeutralLesson";
 const brands = [
@@ -23,6 +23,7 @@ const links = [
 ] as const;
 const copy = {
   en: {
+    film: "Native Studio film (English captions) — download MP4",
     account: "Account",
     theme: "Change theme",
     title: "From power station to socket.",
@@ -50,6 +51,7 @@ const copy = {
     home: "Landing",
   },
   de: {
+    film: "Studio-Film (englische Untertitel) — MP4 herunterladen",
     account: "Konto",
     theme: "Darstellung wechseln",
     title: "Vom Kraftwerk bis zur Steckdose.",
@@ -77,6 +79,7 @@ const copy = {
     home: "Startseite",
   },
   yo: {
+    film: "Fíìmù Studio (àkọlé Gẹ̀ẹ́sì) — gba MP4",
     account: "Àkọọ́lẹ̀",
     theme: "Yí àwọ̀ ojú òpó padà",
     title: "Láti ibùdó agbára dé ilé.",
@@ -104,6 +107,7 @@ const copy = {
     home: "Ojú ìbẹ̀rẹ̀",
   },
   pcm: {
+    film: "Studio film (English captions) — download MP4",
     account: "Account",
     theme: "Change theme",
     title: "From power station reach socket.",
@@ -185,6 +189,8 @@ export function PowerLabLanding({
   accountLauncherRef?: RefCallback<HTMLButtonElement>;
 }) {
   const c = copy[locale];
+  const paths = useRef<HTMLDialogElement>(null);
+  const contacts = useRef<HTMLDialogElement>(null);
   return (
     <div className="powerlab-landing" lang={locale}>
       <header className="powerlab-landing-header">
@@ -276,28 +282,82 @@ export function PowerLabLanding({
           </div>
           <div className="powerlab-landing-preview">
             <h2>{c.preview}</h2>
-            <PowerGridNeutralLesson locale={locale} />
+            <PowerGridNeutralLesson locale={locale} compact />
           </div>
         </section>
-        <section className="powerlab-landing-paths">
-          {[
-            ["#POWERGRID", c.gridTitle, c.gridBody],
-            ["#/diagram", c.studio, c.studioBody],
-            ["#/loads", c.loads, c.loadsBody],
-            ["#/reports", c.reports, c.reportsBody],
-          ].map(([href, title, body]) => (
-            <a key={href} href={href}>
-              <h2>
-                {title} <span aria-hidden="true">↗</span>
-              </h2>
-              <p>{body}</p>
-            </a>
-          ))}
-        </section>
+        <dialog
+          ref={paths}
+          className="powerlab-path-dialog"
+          aria-label={c.film}
+        >
+          <button
+            className="button"
+            aria-label={translate("Close", locale)}
+            onClick={() => paths.current?.close()}
+          >
+            ×
+          </button>
+          <video
+            aria-label={c.film}
+            controls
+            preload="none"
+            poster="./media/powerlab-native-studio-poster.png"
+            style={{ width: "100%", display: "block", marginTop: 12 }}
+          >
+            <source src="./media/powerlab-native-studio.mp4" type="video/mp4" />
+            <track
+              default
+              kind="captions"
+              src="./media/powerlab-native-studio.vtt"
+              srcLang="en"
+              label="English"
+            />
+          </video>
+          <a href="./media/powerlab-native-studio.mp4" download>
+            {c.film}
+          </a>
+          <section className="powerlab-landing-paths">
+            {[
+              ["#POWERGRID", c.gridTitle, c.gridBody],
+              ["#/diagram", c.studio, c.studioBody],
+              ["#/loads", c.loads, c.loadsBody],
+              ["#/reports", c.reports, c.reportsBody],
+            ].map(([href, title, body]) => (
+              <a key={href} href={href}>
+                <h2>
+                  {title} <span aria-hidden="true">↗</span>
+                </h2>
+                <p>{body}</p>
+              </a>
+            ))}
+          </section>
+        </dialog>
       </main>
       <footer className="powerlab-landing-footer">
-        <span>AdigunPowerLab · Hephzibah Behulah</span>
-        <PowerLabCompanyLinks locale={locale} />
+        <span>HB · Elektroniker · AdigunPowerLab</span>
+        <button className="button" onClick={() => paths.current?.showModal()}>
+          {c.gridTitle} · {c.loads}
+        </button>
+        <button
+          className="button"
+          onClick={() => contacts.current?.showModal()}
+        >
+          {c.contact} / Social
+        </button>
+        <dialog
+          ref={contacts}
+          className="powerlab-contact-dialog"
+          aria-label={c.contact}
+        >
+          <button
+            className="button"
+            aria-label={translate("Close", locale)}
+            onClick={() => contacts.current?.close()}
+          >
+            ×
+          </button>
+          <PowerLabCompanyLinks locale={locale} />
+        </dialog>
       </footer>
     </div>
   );
