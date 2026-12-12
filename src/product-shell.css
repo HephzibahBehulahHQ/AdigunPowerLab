@@ -1030,3 +1030,8 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 }
+@media (max-height: 450px) {
+  .powerlab-landing-hero > div:first-child > :not(h1) {
+    display: none;
+  }
+}
