@@ -262,9 +262,11 @@ export function PowerGridNeutralLesson({
       {compact && (
         <button
           className="button neutral-help"
+          aria-label={text[0]}
+          title={text[0]}
           onClick={() => help.current?.showModal()}
         >
-          {text[0]} · ?
+          ?
         </button>
       )}
       {compact && (

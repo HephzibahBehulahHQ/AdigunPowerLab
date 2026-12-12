@@ -114,3 +114,32 @@ test("all landing paths enter existing native tools and four locales retain the 
   await page.reload();
   await expect(page.locator(".app")).toBeVisible();
 });
+
+test("German neutral readings keep export and help clear of the short landscape footer", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto("/");
+  await page.locator(".language-select").selectOption("de");
+  const preview = page.locator(".powerlab-landing-preview");
+  const footer = (await page
+    .locator(".powerlab-landing-footer")
+    .boundingBox())!;
+  for (const control of await preview.locator("input, button").all()) {
+    const box = await control.boundingBox();
+    if (!box) continue;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(569);
+    expect(box.y + box.height).toBeLessThanOrEqual(footer.y + 1);
+  }
+  await preview
+    .getByRole("button", { name: "Nur eine Phase", exact: true })
+    .click();
+  await expect(preview.locator('[data-neutral-result="neutral"]')).toHaveText(
+    "10 A",
+  );
+  await preview.locator(".neutral-help").click();
+  await expect(page.locator(".neutral-help-dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".neutral-help-dialog")).not.toBeVisible();
+});

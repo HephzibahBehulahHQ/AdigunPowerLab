@@ -1040,3 +1040,16 @@
     display: block;
   }
 }
+@media (max-height: 450px) and (min-width: 500px) {
+  .pg-neutral-compact .pg-foundation-readings > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .pg-neutral-compact .pg-foundation-readings dt {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  .pg-neutral-compact .pg-foundation-readings dd {
+    margin-top: 1px;
+  }
+}

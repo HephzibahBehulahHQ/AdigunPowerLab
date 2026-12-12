@@ -544,3 +544,7 @@ VE.Direct 120 V preserves exact NEMA and GFCI article-code generations and tempe
 - NativeT28 model reused; fixed120° fundamental RMS currents at unity PF, ideal fixed neutral; excludes harmonic/floating-neutral solutions.
 - Independent teaching state, accessible phasor display/prediction and actual JSON export; transmission/customer state preserved.
 - Typecheck and24 model/help tests plus two native browser tests passed locally; full required CI/live acceptance pending in this candidate.
+
+### Fixed native landing and actual Studio film — 2026-12-12 candidate
+
+The existing native T28 phasors, presets, three current inputs, readings and JSON export must fit with company/brand chrome at 1440×900, 390×844, 320×568, 568×320 and 844×390. Supporting explanations, reference links and official destinations occupy dismissible native dialogs. Native Studio entry/return, signed server trial and saved-project behavior are preserved. Browser coverage exercises real results, export and control geometry. The product-owned 26.32s, 1440×900 native Studio film demonstrates actual T01 inputs, visible 10 A / 5 A results and verified JSON export with aligned English captions; source/hash evidence is in `NATIVE_STUDIO_FILM.json`. Required exact-head checks and production publication remain pending.
