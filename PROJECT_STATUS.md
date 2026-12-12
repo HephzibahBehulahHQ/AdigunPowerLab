@@ -657,3 +657,7 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 ## Viewport follow-up — 2026-12-12 candidate
 
 The published landing was verified to scroll at desktop, phone and short landscape sizes. The candidate reuses the native neutral experiment in a compact layout and moves supporting prose/reference/contact links to dismissible dialogs. No engine, account, trial, saved-project, service-worker or publisher changes. Local typecheck passes; full acceptance and publication remain pending.
+
+## Owner control gate — 2026-12-12 candidate
+
+The landing's existing language/theme preferences persist through reload and Studio navigation. Studio keeps its native language, account gateway, desktop command search and Settings theme selector; phones now expose native Search and Theme actions within the existing navigation panel. Both actions reuse existing handlers and preferences without changing models, projects or authentication. Desktop1440/mobile390 persistence and real T01 search-result regressions pass. The actual production server trial was measured at240000ms, expired to0, and refused renewal on the same in-memory signed cookie. Owner-authenticated sign-in/verification remain untested. Exact-head release gates remain pending.

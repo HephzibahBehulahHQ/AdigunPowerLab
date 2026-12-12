@@ -548,3 +548,7 @@ VE.Direct 120 V preserves exact NEMA and GFCI article-code generations and tempe
 ### Fixed native landing and actual Studio film — 2026-12-12 candidate
 
 The existing native T28 phasors, presets, three current inputs, readings and JSON export must fit with company/brand chrome at 1440×900, 390×844, 320×568, 568×320 and 844×390. Supporting explanations, reference links and official destinations occupy dismissible native dialogs. Native Studio entry/return, signed server trial and saved-project behavior are preserved. Browser coverage exercises real results, export and control geometry. The product-owned 26.32s, 1440×900 native Studio film demonstrates actual T01 inputs, visible 10 A / 5 A results and verified JSON export with aligned English captions; source/hash evidence is in `NATIVE_STUDIO_FILM.json`. Required exact-head checks and production publication remain pending.
+
+### Owner language/theme/account/search addition
+
+Landing language and theme must change the supported interface and actual palette and persist through reload/navigation. Native Studio retains language, actual account/session flow and meaningful command/tool/project search; theme remains in Settings, with Search/Theme utilities reachable through phone navigation. Desktop/mobile persistence and real T01 search-result tests pass locally. Actual server trial expiry/no renewal was verified; owner-authenticated flows remain unverified. Exact-head checks and live release acceptance remain pending.
