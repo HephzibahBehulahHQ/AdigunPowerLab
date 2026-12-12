@@ -1,14 +1,37 @@
 import { expect, test } from "./fixtures";
-for (const width of [320, 390, 768, 1440]) {
-  test(`landing and native Studio preserve five brands and a fixed viewport at ${width}px`, async ({
+for (const [width, height] of [
+  [320, 568],
+  [390, 844],
+  [568, 320],
+  [844, 390],
+  [768, 900],
+  [1440, 900],
+]) {
+  test(`landing and native Studio preserve five brands and a fixed viewport at ${width}×${height}`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width, height: 900 });
+    await page.setViewportSize({ width, height });
     await page.goto("/");
     await expect(
       page.getByRole("heading", { name: "From power station to socket." }),
     ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollHeight <= innerHeight &&
+          document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
     const preview = page.locator(".powerlab-landing-preview");
+    for (const control of await preview.locator("input, button").all()) {
+      const box = await control.boundingBox();
+      if (!box) continue;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+      expect(box.y + box.height).toBeLessThanOrEqual(
+        (await page.locator(".powerlab-landing-footer").boundingBox())!.y + 1,
+      );
+    }
     await preview
       .getByRole("button", { name: "Unequal loads", exact: true })
       .click();
@@ -43,7 +66,7 @@ for (const width of [320, 390, 768, 1440]) {
       Math.round(
         (await footer.boundingBox())!.y + (await footer.boundingBox())!.height,
       ),
-    ).toBe(900);
+    ).toBe(height);
     expect(
       await page.evaluate(
         () =>
