@@ -1108,3 +1108,19 @@
     grid-row: 3;
   }
 }
+
+.powerlab-native-utilities {
+  display: none;
+}
+@media (max-width: 800px) {
+  .powerlab-native-utilities {
+    display: flex;
+    gap: 6px;
+    padding: 0 10px 8px;
+  }
+  .powerlab-native-utilities > .button {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+  }
+}

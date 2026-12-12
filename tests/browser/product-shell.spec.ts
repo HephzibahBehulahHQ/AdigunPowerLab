@@ -156,3 +156,48 @@ for (const [width, height] of [
     await expect(page.locator(".neutral-help-dialog")).not.toBeVisible();
   });
 }
+
+for (const width of [1440, 390]) {
+  test(`language, theme and meaningful native search persist across landing and Studio at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page
+      .locator('.powerlab-landing-header button[aria-label="Change theme"]')
+      .click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.locator(".language-select").selectOption("de");
+    await page.reload();
+    await expect(page.locator(".language-select")).toHaveValue("de");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.locator(".powerlab-open-studio").click();
+    await expect(page.locator(".topbar .language-select")).toHaveValue("de");
+    await page.locator(".topbar .language-select").selectOption("en");
+    if (width < 800) {
+      await page
+        .getByRole("button", { name: "Open navigation", exact: true })
+        .click();
+      await page.locator(".native-theme-launch").click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      await page.locator(".native-search-launch").click();
+    } else {
+      await page.locator(".powerlab-settings-launch").click();
+      await page.getByLabel("Theme", { exact: true }).selectOption("dark");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      await page.locator(".topbar .command-button").click();
+    }
+    const search = page.getByPlaceholder("Search tools, loads and pages");
+    await search.fill("T01");
+    await page.getByRole("button", { name: /^T01 ·/ }).click();
+    await expect(page.locator(".tool-workspace h2")).toHaveText("Ohm’s law");
+    await expect(
+      page.locator(".tool-workspace form").getByLabel(/^Voltage/),
+    ).toBeVisible();
+    await page.locator(".powerlab-company-footer>a").click();
+    await page.reload();
+    await expect(page.locator(".powerlab-landing")).toBeVisible();
+    await expect(page.locator(".language-select")).toHaveValue("en");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+}

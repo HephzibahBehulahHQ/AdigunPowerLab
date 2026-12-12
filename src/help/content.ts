@@ -546,6 +546,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Choose a comfortable view without changing the meaning of your engineering inputs.",
     steps: [
       "Choose English, Deutsch, Yorùbá or Nigerian Pidgin in the header. Settings controls supply defaults, theme, detail mode, motion, layout widths and recovery. Language does not change currency or engineering criteria.",
+      "On phones, open navigation to use the native Search and Theme buttons. Search opens real commands, tools or project loads; choosing a tool opens its worksheet. Language and theme preferences persist between the home page and Studio. On laptops, use header Search and Settings for theme.",
       "Simple mode explains core quantities; Engineering mode exposes more detail. Failed or incomplete checks remain visible. Paused motion stops decorative effects and playback. Reset layout restores the default widths.",
       "Ctrl/Cmd+K opens search, Ctrl/Cmd+S saves, Ctrl/Cmd+Z undoes and Ctrl/Cmd+Shift+Z redoes outside text fields. Escape closes a dialog. Tab moves between controls; the split handles support arrows, Home and End.",
     ],
