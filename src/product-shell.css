@@ -1058,3 +1058,33 @@
     row-gap: 3px;
   }
 }
+.pg-neutral-compact {
+  line-height: 1.2;
+}
+.pg-neutral-compact .pg-foundation-readings {
+  line-height: 1.15;
+}
+.pg-neutral-compact .pg-foundation-readings dd {
+  margin: 0;
+}
+.pg-neutral-compact > button {
+  height: auto;
+}
+@media (min-height: 451px) {
+  .pg-neutral-compact {
+    grid-template-rows: max-content max-content max-content minmax(
+        0,
+        1fr
+      ) max-content max-content;
+  }
+  .pg-neutral-compact > svg {
+    height: 100%;
+    max-height: clamp(80px, 23vh, 220px);
+    align-self: center;
+  }
+}
+@media (max-width: 800px), (max-height: 450px) {
+  .powerlab-landing-hero > div:first-child > h1 {
+    letter-spacing: normal;
+  }
+}

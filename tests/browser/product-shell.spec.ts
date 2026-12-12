@@ -135,6 +135,14 @@ for (const [width, height] of [
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
       expect(box.y + box.height).toBeLessThanOrEqual(footer.y + 1);
+      expect(box.y + box.height).toBeLessThanOrEqual(
+        (await preview.locator(".pg-neutral-compact").boundingBox())!.y +
+          (await preview.locator(".pg-neutral-compact").boundingBox())!.height +
+          1,
+      );
+      expect(
+        await control.evaluate((e) => e.scrollHeight <= e.clientHeight + 1),
+      ).toBe(true);
     }
     await preview
       .getByRole("button", { name: "Nur eine Phase", exact: true })
