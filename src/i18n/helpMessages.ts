@@ -1,5 +1,11 @@
 /** English keys with German, Yoruba and Nigerian Pidgin translations. */
 export const helpMessages: Record<string, [string, string, string]> = {
+  "On the home page, open the footer workspace reference view to watch or download the native T01 Studio film with English captions. The real worksheet compares 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and exports its actual JSON result.":
+    [
+      "Öffnen Sie auf der Startseite die Arbeitsbereich-Referenz in der Fußleiste, um den nativen T01-Studio-Film mit englischen Untertiteln anzusehen oder herunterzuladen. Das echte Arbeitsblatt vergleicht 230 V / 23 Ω = 10 A mit 230 V / 46 Ω = 5 A und exportiert das tatsächliche JSON-Ergebnis.",
+      "Lórí ojúlé àkọ́kọ́, ṣí workspace reference ní footer láti wo tàbí gba fíìmù Studio T01 pẹ̀lú àkọlé Gẹ̀ẹ́sì. Worksheet gidi fi 230 V / 23 Ω = 10 A wé 230 V / 46 Ω = 5 A, ó sì gba àbájáde JSON gidi.",
+      "For home page, open di footer workspace reference view to watch or download di native T01 Studio film with English captions. Di real worksheet compare 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and export di actual JSON result.",
+    ],
   "In History & Issues, save a project change before comparing revisions. Use Refresh revisions to reload the saved list and play the walkthrough below it.":
     [
       "Speichern Sie vor dem Vergleich eine Projektänderung. Aktualisieren Sie die Liste der gespeicherten Revisionen und sehen Sie das Video darunter an.",

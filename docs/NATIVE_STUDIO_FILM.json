@@ -1,0 +1,100 @@
+{
+  "url": "https://adigunpowerlab.hephzibahbehulah.com/",
+  "baseline": "70f5124748330b124efb39ac14798e45d865f007",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "captions": [
+    {
+      "time": 1.068,
+      "text": "Open the existing PowerLab Studio."
+    },
+    {
+      "time": 6.105,
+      "text": "Engineering Toolbox: find the native T01 Ohm\u2019s law worksheet."
+    },
+    {
+      "time": 9.389,
+      "text": "Enter 230 volts and 23 ohms, then calculate."
+    },
+    {
+      "time": 12.362,
+      "text": "The native worksheet calculates 10 amperes."
+    },
+    {
+      "time": 14.586,
+      "text": "Double the resistance to 46 ohms at the same voltage."
+    },
+    {
+      "time": 17.3,
+      "text": "The calculated current falls to 5 amperes."
+    },
+    {
+      "time": 19.797,
+      "text": "Export the real worksheet inputs and calculated results as JSON."
+    },
+    {
+      "time": 22.154,
+      "text": "Return to the free educational landing."
+    }
+  ],
+  "export": {
+    "tool": "T01",
+    "inputs": {
+      "voltage": 230,
+      "resistance": 46
+    },
+    "result": {
+      "values": [
+        {
+          "label": "Voltage",
+          "value": 230,
+          "unit": "V"
+        },
+        {
+          "label": "Current",
+          "value": 5,
+          "unit": "A"
+        },
+        {
+          "label": "Resistance",
+          "value": 46,
+          "unit": "\u03a9"
+        },
+        {
+          "label": "Power",
+          "value": 1150,
+          "unit": "W"
+        }
+      ],
+      "formula": "V = IR; P = VI = I\u00b2R = V\u00b2/R",
+      "notes": [
+        "Passive, non-negative steady DC quantities. Ideal open-circuit resistance has no finite numerical value."
+      ],
+      "warnings": [],
+      "sources": [],
+      "status": "calculated"
+    }
+  },
+  "notes": "Actual production UI. Real server guest trial; no mocks, source model changes, fabricated results or narration. Cursor follows actual pointer events.",
+  "durationSeconds": 26.32,
+  "format": "1440\u00d7900 MP4/H.264, no audio or invented narrator; separate English WebVTT captions",
+  "assets": [
+    {
+      "path": "public/media/powerlab-native-studio-poster.png",
+      "sha256": "0840b8c9b94e5923e70bb702d798b4c25ba8d60a9833dbf2255d5025c5d188fb",
+      "bytes": 179407
+    },
+    {
+      "path": "public/media/powerlab-native-studio.mp4",
+      "sha256": "d690a5c2dd75912397d39d9800d82d70f27c5935bbdec69dbbc935445f5e9ab9",
+      "bytes": 551807
+    },
+    {
+      "path": "public/media/powerlab-native-studio.vtt",
+      "sha256": "01d01199e7f2aaa8c96381d0ae66efbe7bdd0a75c2ad153fa8aa8afaba96b081",
+      "bytes": 645
+    }
+  ]
+}

@@ -23,6 +23,7 @@ const links = [
 ] as const;
 const copy = {
   en: {
+    film: "Native Studio film (English captions) — download MP4",
     account: "Account",
     theme: "Change theme",
     title: "From power station to socket.",
@@ -50,6 +51,7 @@ const copy = {
     home: "Landing",
   },
   de: {
+    film: "Studio-Film (englische Untertitel) — MP4 herunterladen",
     account: "Konto",
     theme: "Darstellung wechseln",
     title: "Vom Kraftwerk bis zur Steckdose.",
@@ -77,6 +79,7 @@ const copy = {
     home: "Startseite",
   },
   yo: {
+    film: "Fíìmù Studio (àkọlé Gẹ̀ẹ́sì) — gba MP4",
     account: "Àkọọ́lẹ̀",
     theme: "Yí àwọ̀ ojú òpó padà",
     title: "Láti ibùdó agbára dé ilé.",
@@ -104,6 +107,7 @@ const copy = {
     home: "Ojú ìbẹ̀rẹ̀",
   },
   pcm: {
+    film: "Studio film (English captions) — download MP4",
     account: "Account",
     theme: "Change theme",
     title: "From power station reach socket.",
@@ -289,6 +293,25 @@ export function PowerLabLanding({
           >
             ×
           </button>
+          <video
+            aria-label={c.film}
+            controls
+            preload="none"
+            poster="./media/powerlab-native-studio-poster.png"
+            style={{ width: "100%", display: "block", marginTop: 12 }}
+          >
+            <source src="./media/powerlab-native-studio.mp4" type="video/mp4" />
+            <track
+              default
+              kind="captions"
+              src="./media/powerlab-native-studio.vtt"
+              srcLang="en"
+              label="English"
+            />
+          </video>
+          <a href="./media/powerlab-native-studio.mp4" download>
+            {c.film}
+          </a>
           <section className="powerlab-landing-paths">
             {[
               ["#POWERGRID", c.gridTitle, c.gridBody],
