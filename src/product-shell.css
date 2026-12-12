@@ -1011,3 +1011,22 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+@media (max-width: 800px), (max-height: 450px) {
+  .powerlab-landing-hero > div:first-child {
+    display: block;
+  }
+  .powerlab-landing-hero > div:first-child > .powerlab-product-name {
+    display: none;
+  }
+  .powerlab-landing-hero > div:first-child > h1 {
+    display: block;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+@media (max-height: 450px) and (min-width: 500px) {
+  .powerlab-landing-hero {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

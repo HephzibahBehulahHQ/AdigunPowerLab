@@ -78,6 +78,8 @@ test("all landing paths enter existing native tools and four locales retain the 
     ).toHaveText("10 A");
   }
   for (const href of ["#POWERGRID", "#/diagram", "#/loads", "#/reports"]) {
+    await page.locator(".powerlab-landing-footer > button").first().click();
+    await expect(page.locator(".powerlab-path-dialog")).toBeVisible();
     await page.locator(`.powerlab-landing-paths a[href="${href}"]`).click();
     await expect(page.locator(".app")).toBeVisible();
     expect(new URL(page.url()).hash).toBe(href);
