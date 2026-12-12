@@ -653,3 +653,7 @@ iC60N 2b49aee published in Pages run 45285905960 and the public root returned HT
 - Five Eaton PV-A22F65L articles add 1,500 V DC ratings, 22 × 65 mm dimensions, and power loss at 70% and 100% of rated current. The candidate contains 1,883 records.
 - Eighteen Eaton 01XL and 1XL fuse links add 1,500 V DC ratings, blade and bolted terminals, and indicator positions. The candidate contains 1,901 records.
 - Twenty-four Eaton 2XL fuse links add 1,500 V DC ratings, indicator options, and standard 2XL and revised 3L bolt patterns. The candidate contains 1,925 records.
+
+## Viewport follow-up — 2026-12-12 candidate
+
+The published landing was verified to scroll at desktop, phone and short landscape sizes. The candidate reuses the native neutral experiment in a compact layout and moves supporting prose/reference/contact links to dismissible dialogs. No engine, account, trial, saved-project, service-worker or publisher changes. Local typecheck passes; full acceptance and publication remain pending.

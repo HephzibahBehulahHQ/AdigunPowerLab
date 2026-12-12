@@ -86,7 +86,13 @@ const presets = [
   ["10", "5", "0"],
   ["10", "0", "0"],
 ] as const;
-export function PowerGridNeutralLesson({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+export function PowerGridNeutralLesson({
+  locale,
+  compact = false,
+}: {
+  locale: Locale;
+  compact?: boolean;
+}) {
   const help = useRef<HTMLDialogElement>(null);
   const text = copy[locale];
   const [raw, setRaw] = useState<readonly string[]>(presets[0]);
@@ -253,24 +259,51 @@ export function PowerGridNeutralLesson({ locale, compact = false }: { locale: Lo
           {text[8]}
         </p>
       )}
-      {compact && <button className="button neutral-help" onClick={() => help.current?.showModal()}>{text[0]} · ?</button>}
-      {compact && <dialog ref={help} className="neutral-help-dialog"><button className="button" onClick={() => help.current?.close()} aria-label="Close">×</button><h3>{text[0]}</h3><p>{text[1]}</p><p>{text[10]}</p><p>{text[15]}</p></dialog>}
-      {!compact && <><p>{text[11]}</p>
-      <div className="actions">
-        {[0, 30].map((value) => (
+      {compact && (
+        <button
+          className="button neutral-help"
+          onClick={() => help.current?.showModal()}
+        >
+          {text[0]} · ?
+        </button>
+      )}
+      {compact && (
+        <dialog ref={help} className="neutral-help-dialog">
           <button
             className="button"
-            type="button"
-            aria-pressed={answer === value}
-            onClick={() => setAnswer(value)}
-            key={value}
+            onClick={() => help.current?.close()}
+            aria-label="Close"
           >
-            {value} A
+            ×
           </button>
-        ))}
-      </div>
-      {answer !== null && <p role="status">{text[answer === 0 ? 12 : 13]}</p>}
-      <p className="muted">{text[15]}</p></>}
+          <h3>{text[0]}</h3>
+          <p>{text[1]}</p>
+          <p>{text[10]}</p>
+          <p>{text[15]}</p>
+        </dialog>
+      )}
+      {!compact && (
+        <>
+          <p>{text[11]}</p>
+          <div className="actions">
+            {[0, 30].map((value) => (
+              <button
+                className="button"
+                type="button"
+                aria-pressed={answer === value}
+                onClick={() => setAnswer(value)}
+                key={value}
+              >
+                {value} A
+              </button>
+            ))}
+          </div>
+          {answer !== null && (
+            <p role="status">{text[answer === 0 ? 12 : 13]}</p>
+          )}
+          <p className="muted">{text[15]}</p>
+        </>
+      )}
     </section>
   );
 }

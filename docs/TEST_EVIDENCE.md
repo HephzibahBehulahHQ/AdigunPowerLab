@@ -937,3 +937,7 @@ Eaton 2XL candidate: TypeScript, 76 focused catalogue and Help tests, and export
 - Typecheck and24 focused model/help tests passed; the model delegates to nativeT28. Independent cases cover balanced cancellation, one phase, unequal sqrt(75)A, phase permutation, linear scaling and invalid/overflow input bounds.
 - Native Chromium: two browser tests passed, including full-precision JSON export, unchanged42MW transmission setting, wrong/correct prediction feedback, invalid input suppression, four languages and390px keyboard/reflow.
 - Existing approved layout/account/project storage and all other experiments are retained. Full candidate CI and live verification are pending.
+
+## Fixed native landing follow-up — 2026-12-12
+
+Production baseline 70f5124 overflowed vertically at all five required viewports (1525px at 1440×900, 2577px at 390×844, 2698px at 320×568, 2242px at 568×320, 1758px at 844×390). The follow-up preserves the native T28 component, inputs, presets, phasors, readings and export. Explanations, workspace references and official destinations use dismissible native dialogs. Local geometry now fits each viewport; final interaction, screenshot, CI and publication checks remain pending.

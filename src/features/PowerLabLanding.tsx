@@ -281,27 +281,52 @@ export function PowerLabLanding({
             <PowerGridNeutralLesson locale={locale} compact />
           </div>
         </section>
-        <dialog ref={paths} className="powerlab-path-dialog"><button className="button" aria-label="Close" onClick={() => paths.current?.close()}>×</button><section className="powerlab-landing-paths">
-          {[
-            ["#POWERGRID", c.gridTitle, c.gridBody],
-            ["#/diagram", c.studio, c.studioBody],
-            ["#/loads", c.loads, c.loadsBody],
-            ["#/reports", c.reports, c.reportsBody],
-          ].map(([href, title, body]) => (
-            <a key={href} href={href}>
-              <h2>
-                {title} <span aria-hidden="true">↗</span>
-              </h2>
-              <p>{body}</p>
-            </a>
-          ))}
-        </section></dialog>
+        <dialog ref={paths} className="powerlab-path-dialog">
+          <button
+            className="button"
+            aria-label="Close"
+            onClick={() => paths.current?.close()}
+          >
+            ×
+          </button>
+          <section className="powerlab-landing-paths">
+            {[
+              ["#POWERGRID", c.gridTitle, c.gridBody],
+              ["#/diagram", c.studio, c.studioBody],
+              ["#/loads", c.loads, c.loadsBody],
+              ["#/reports", c.reports, c.reportsBody],
+            ].map(([href, title, body]) => (
+              <a key={href} href={href}>
+                <h2>
+                  {title} <span aria-hidden="true">↗</span>
+                </h2>
+                <p>{body}</p>
+              </a>
+            ))}
+          </section>
+        </dialog>
       </main>
       <footer className="powerlab-landing-footer">
         <span>HB · Elektroniker · AdigunPowerLab</span>
-        <button className="button" onClick={() => paths.current?.showModal()}>{c.gridTitle} · {c.loads}</button>
-        <button className="button" onClick={() => contacts.current?.showModal()}>{c.contact} / Social</button>
-        <dialog ref={contacts} className="powerlab-contact-dialog"><button className="button" aria-label="Close" onClick={() => contacts.current?.close()}>×</button><PowerLabCompanyLinks locale={locale} /></dialog>
+        <button className="button" onClick={() => paths.current?.showModal()}>
+          {c.gridTitle} · {c.loads}
+        </button>
+        <button
+          className="button"
+          onClick={() => contacts.current?.showModal()}
+        >
+          {c.contact} / Social
+        </button>
+        <dialog ref={contacts} className="powerlab-contact-dialog">
+          <button
+            className="button"
+            aria-label="Close"
+            onClick={() => contacts.current?.close()}
+          >
+            ×
+          </button>
+          <PowerLabCompanyLinks locale={locale} />
+        </dialog>
       </footer>
     </div>
   );
