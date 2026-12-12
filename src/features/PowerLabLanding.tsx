@@ -285,7 +285,11 @@ export function PowerLabLanding({
             <PowerGridNeutralLesson locale={locale} compact />
           </div>
         </section>
-        <dialog ref={paths} className="powerlab-path-dialog">
+        <dialog
+          ref={paths}
+          className="powerlab-path-dialog"
+          aria-label={c.film}
+        >
           <button
             className="button"
             aria-label={translate("Close", locale)}
@@ -340,7 +344,11 @@ export function PowerLabLanding({
         >
           {c.contact} / Social
         </button>
-        <dialog ref={contacts} className="powerlab-contact-dialog">
+        <dialog
+          ref={contacts}
+          className="powerlab-contact-dialog"
+          aria-label={c.contact}
+        >
           <button
             className="button"
             aria-label={translate("Close", locale)}

@@ -1072,10 +1072,9 @@
 }
 @media (min-height: 451px) {
   .pg-neutral-compact {
-    grid-template-rows: max-content max-content max-content minmax(
-        0,
-        1fr
-      ) max-content max-content;
+    grid-template-rows:
+      max-content max-content max-content minmax(0, 1fr)
+      max-content max-content;
   }
   .pg-neutral-compact > svg {
     height: 100%;

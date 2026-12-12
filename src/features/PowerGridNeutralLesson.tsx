@@ -270,7 +270,7 @@ export function PowerGridNeutralLesson({
         </button>
       )}
       {compact && (
-        <dialog ref={help} className="neutral-help-dialog">
+        <dialog ref={help} className="neutral-help-dialog" aria-label={text[0]}>
           <button
             className="button"
             onClick={() => help.current?.close()}
