@@ -1035,3 +1035,8 @@
     display: none;
   }
 }
+@media (max-width: 800px), (max-height: 450px) {
+  .powerlab-landing-hero > div:first-child > h1:not(.powerlab-product-name) {
+    display: block;
+  }
+}
