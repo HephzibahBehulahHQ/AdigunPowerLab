@@ -1053,3 +1053,8 @@
     margin-top: 1px;
   }
 }
+@media (min-height: 451px) {
+  .pg-neutral-compact {
+    row-gap: 3px;
+  }
+}
