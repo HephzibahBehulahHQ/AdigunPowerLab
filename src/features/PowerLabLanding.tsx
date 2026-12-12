@@ -1,4 +1,4 @@
-import type { RefCallback } from "react";
+import { useRef, type RefCallback } from "react";
 import { CircleUserRound, Sun } from "lucide-react";
 import type { Locale } from "../i18n";
 import { languages } from "../i18n";
@@ -185,6 +185,8 @@ export function PowerLabLanding({
   accountLauncherRef?: RefCallback<HTMLButtonElement>;
 }) {
   const c = copy[locale];
+  const paths = useRef<HTMLDialogElement>(null);
+  const contacts = useRef<HTMLDialogElement>(null);
   return (
     <div className="powerlab-landing" lang={locale}>
       <header className="powerlab-landing-header">
@@ -276,10 +278,10 @@ export function PowerLabLanding({
           </div>
           <div className="powerlab-landing-preview">
             <h2>{c.preview}</h2>
-            <PowerGridNeutralLesson locale={locale} />
+            <PowerGridNeutralLesson locale={locale} compact />
           </div>
         </section>
-        <section className="powerlab-landing-paths">
+        <dialog ref={paths} className="powerlab-path-dialog"><button className="button" aria-label="Close" onClick={() => paths.current?.close()}>×</button><section className="powerlab-landing-paths">
           {[
             ["#POWERGRID", c.gridTitle, c.gridBody],
             ["#/diagram", c.studio, c.studioBody],
@@ -293,11 +295,13 @@ export function PowerLabLanding({
               <p>{body}</p>
             </a>
           ))}
-        </section>
+        </section></dialog>
       </main>
       <footer className="powerlab-landing-footer">
-        <span>AdigunPowerLab · Hephzibah Behulah</span>
-        <PowerLabCompanyLinks locale={locale} />
+        <span>HB · Elektroniker · AdigunPowerLab</span>
+        <button className="button" onClick={() => paths.current?.showModal()}>{c.gridTitle} · {c.loads}</button>
+        <button className="button" onClick={() => contacts.current?.showModal()}>{c.contact} / Social</button>
+        <dialog ref={contacts} className="powerlab-contact-dialog"><button className="button" aria-label="Close" onClick={() => contacts.current?.close()}>×</button><PowerLabCompanyLinks locale={locale} /></dialog>
       </footer>
     </div>
   );
