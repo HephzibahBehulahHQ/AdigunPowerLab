@@ -1087,3 +1087,24 @@
     letter-spacing: normal;
   }
 }
+.pg-neutral-compact > .actions > .button {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+}
+@media (max-width: 800px) {
+  .powerlab-landing-header > .powerlab-account-launch {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
+  }
+  .powerlab-landing-header > .landing-grid-entry {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .powerlab-landing-header > .powerlab-open-studio {
+    grid-column: 2/4;
+    grid-row: 3;
+  }
+}
