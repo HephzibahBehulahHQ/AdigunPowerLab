@@ -25,7 +25,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Open Project in the toolbar. New starts a named project; Open returns to saved projects. Rename and Duplicate help organize separate studies.",
       "Open Settings and enter the supply, voltage, timezone and currency. Choose Add load to enter equipment from its nameplate or measurement.",
       "Use the left navigation to change workspaces. Collapse groups or open the navigation button on a small screen. Select a load to inspect it; Calculation trace explains its result.",
-      "On the public site, use the Account button in the top bar to open sign-in. On small screens, look for the person icon next to POWERGRID LAB.",
+      "On the landing page, open Settings then Account. Inside Studio, use Account in the top bar. Existing sign-in and the server trial deadline remain unchanged.",
     ],
     example:
       "For a small workshop, enter the lights and heater first. Check installed power, design demand and daily energy in Overview before adding more equipment.",
@@ -309,7 +309,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
     steps: [
       "In Engineering Reference, use the Three-phase AC current button below the equations to open T04 and check the worked example in the video.",
       "Play the walkthrough below the toolbox to find T03 and compare current at power factors of 1 and 0.8.",
-      "On the home page, open the footer workspace reference view to watch or download the native T01 Studio film with English captions. The real worksheet compares 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and exports its actual JSON result.",
+      "On the landing page, use Product film for the native Studio recording, or Three-phase experiment for the actual neutral-current model, phasors and JSON export. Search and Explore workspaces open existing native destinations.",
       "Open a tool, read its description and enter your values in the displayed units. Load worked example fills labelled training values; it does not describe your installation.",
       "Choose Calculate, then inspect the result, formula, assumptions, sources and warnings. Reset clears that worksheet's inputs and result.",
       "Copy or export the calculated result when available. A supported Apply action previews project changes for review; a calculation alone does not change your project.",

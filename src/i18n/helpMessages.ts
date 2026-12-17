@@ -6,11 +6,11 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Lórí fóònù, ṣí navigation láti lo Search àti Theme ti Studio. Search ṣí command, tool tàbí ẹrù iṣẹ́ gidi; yíyan tool ṣí worksheet rẹ̀. Àṣàyàn èdè àti àwọ̀ iboju wà láàárín ojúlé àkọ́kọ́ àti Studio. Lórí laptop, lo Search nínú header àti Settings fún theme.",
       "For phone, open navigation to use di native Search and Theme buttons. Search open real commands, tools or project loads; choosing tool open im worksheet. Language and theme choices stay between home page and Studio. For laptop, use header Search and Settings for theme.",
     ],
-  "On the home page, open the footer workspace reference view to watch or download the native T01 Studio film with English captions. The real worksheet compares 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and exports its actual JSON result.":
+  "On the landing page, use Product film for the native Studio recording, or Three-phase experiment for the actual neutral-current model, phasors and JSON export. Search and Explore workspaces open existing native destinations.":
     [
-      "Öffnen Sie auf der Startseite die Arbeitsbereich-Referenz in der Fußleiste, um den nativen T01-Studio-Film mit englischen Untertiteln anzusehen oder herunterzuladen. Das echte Arbeitsblatt vergleicht 230 V / 23 Ω = 10 A mit 230 V / 46 Ω = 5 A und exportiert das tatsächliche JSON-Ergebnis.",
-      "Lórí ojúlé àkọ́kọ́, ṣí workspace reference ní footer láti wo tàbí gba fíìmù Studio T01 pẹ̀lú àkọlé Gẹ̀ẹ́sì. Worksheet gidi fi 230 V / 23 Ω = 10 A wé 230 V / 46 Ω = 5 A, ó sì gba àbájáde JSON gidi.",
-      "For home page, open di footer workspace reference view to watch or download di native T01 Studio film with English captions. Di real worksheet compare 230 V / 23 Ω = 10 A with 230 V / 46 Ω = 5 A and export di actual JSON result.",
+      "Auf der Startseite öffnet Produktfilm die native Studio-Aufnahme. Das Drehstromexperiment bietet das echte Neutralstrommodell, Zeiger und JSON-Export. Suche und Arbeitsbereiche öffnen vorhandene native Ziele.",
+      "Lórí ojú ìbẹ̀rẹ̀, lo Fíìmù ọja fún gbigbasilẹ Studio gidi, tàbí Ìdánwò ìpele mẹ́ta fún àwòṣe ìṣàn neutral gidi, phasor àti JSON. Wá àti Àwọn ibi iṣẹ́ ṣí ibi iṣẹ́ gidi tó wà tẹ́lẹ̀.",
+      "For landing page, use Product film for di native Studio recording, or Three-phase experiment for actual neutral-current model, phasors and JSON export. Search and Explore workspaces open di existing native destinations.",
     ],
   "In History & Issues, save a project change before comparing revisions. Use Refresh revisions to reload the saved list and play the walkthrough below it.":
     [
@@ -1034,11 +1034,11 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí Ètò kí o tẹ ìpèsè, fọ́ltèjì, agbègbè àkókò àti owó sílẹ̀. Yan Fi ẹrù kún láti tẹ dátà ẹ̀rọ láti àkọlé ẹ̀rọ tàbí ìwọ̀n rẹ̀ sílẹ̀.",
       "Open Settings and enter supply, voltage, timezone and currency. Choose Add load to enter equipment data from the nameplate or measurement.",
     ],
-  "On the public site, use the Account button in the top bar to open sign-in. On small screens, look for the person icon next to POWERGRID LAB.":
+  "On the landing page, open Settings then Account. Inside Studio, use Account in the top bar. Existing sign-in and the server trial deadline remain unchanged.":
     [
-      "Öffnen Sie auf der öffentlichen Website die Anmeldung über die Kontoschaltfläche oben. Auf kleinen Bildschirmen steht das Personensymbol neben POWERGRID LAB.",
-      "Lórí ojúlé gbangba, lo bọ́tìnì Àkọọ́lẹ̀ lókè láti wọlé. Lórí ojú-ìbojú kékeré, wo àmì ènìyàn lẹ́gbẹ̀ẹ́ POWERGRID LAB.",
-      "For di public site, use Account button for di top bar to open sign-in. For small screen, look for di person icon beside POWERGRID LAB.",
+      "Auf der Startseite öffnen Sie Einstellungen und dann Konto. Im Studio verwenden Sie Konto in der oberen Leiste. Anmeldung und serverseitige Testfrist bleiben unverändert.",
+      "Lórí ojú ìbẹ̀rẹ̀, ṣí Ètò kí o sì yan Àkọọ́lẹ̀. Nínú Studio, lo Àkọọ́lẹ̀ ní òkè. Ìwọlé àti àkókò ìdánwò olupin kò yí padà.",
+      "For landing page, open Settings then Account. Inside Studio, use Account for top bar. Existing sign-in and server trial deadline remain di same.",
     ],
   "Use the left navigation to change workspaces. Collapse groups or open the navigation button on a small screen. Select a load to inspect it; Calculation trace explains its result.":
     [

@@ -144,7 +144,8 @@ export function PowerLabBrands() {
         <a
           key={name}
           href={`https://hephzibahbehulah.com/brands/${name.toLowerCase()}`}
-          target="_blank" rel="noopener noreferrer"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={name}
           title={name}
         >

@@ -1,5 +1,12 @@
 # AdigunPowerLab — current status
 
+## Standalone cinematic landing — private review candidate
+
+The root now follows the approved AdigunSPs resting frame: local licensed full-screen footage, five functional corporate links, top-right and central Studio entry, bottom icon dock and slim icon footer. Its existing native three-phase neutral-current model, phasor diagram and real JSON export are available on demand, alongside its own native Studio film, search, workspace routes, settings and credits. All runtime code/media/fonts/licenses are in this repository; corporate links are optional navigation. Previous landing remains at `?cinema=0`; native account/trial/Studio code is preserved.
+
+Focused desktop/phone/landscape interaction checks, native balanced/one-phase results and actual download passed; typecheck/build passed. Production merge/publication and thirteen manual/backend release gates remain pending. No real-account/cross-user privacy claim is made from local browser checks. See `development/cinematic-verification.json` and `docs/CINEMATIC_LANDING.md`.
+
+
 ## Native landing and fixed Studio — current review candidate
 
 The root now provides a distinct educational landing around the existing three-phase neutral experiment, with working links to the original grid, single-line diagram, loads and reports routes. `#studio` aliases the existing `#/diagram`; no customer project or numerical model is replaced. Both routes use the verified mark, five visible brand links and official company/contact/social destinations. Phone navigation uses a bounded header and the existing native sidebar.

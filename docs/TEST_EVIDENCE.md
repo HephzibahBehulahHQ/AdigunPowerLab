@@ -947,3 +947,7 @@ The full native unit suite passed 511/511. After adding translated film Help, th
 ### Added owner control gate
 
 Two browser regressions pass at1440 and390px: landing light theme and German locale persist on reload and Studio entry; Studio locale and actual theme choices persist; mobile navigation exposes the existing native search and theme handlers; T01 search opens the genuine Ohm's law worksheet. Native account launcher/real dialog regressions remain intact. Production baseline70f5124's real server trial was tested with strict TLS:240000ms initially,0 after245 seconds, and0/trialAvailable=false on attempted reentry using the same signed cookie held only in memory. This verifies server expiry/no renewal, not owner-authenticated sign-in or email verification. No cookie/token was saved in evidence. Final publication checks remain pending.
+
+## Cinematic private review candidate
+
+The local standalone entrance was checked at1440×900,320×568 and568×320. Native three-phase balanced/one-phase outputs, phasors and JSON export, real movie playback/pause, city/native scene selection, search/reset, four written languages, safe optional brand links and both original Studio entry routes passed the focused browser script. Scope and observed results are recorded in `development/cinematic-verification.json`. Typecheck and build passed. No account session, backend write, customer project or physical installation was used. Production release and real-account/privacy acceptance remain pending.
