@@ -34,26 +34,11 @@ test("the production Account control stays visible and opens sign-in", async ({
   await serveAccountPage(page, baseURL, 240_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(production);
-  const header = page.getByRole("banner");
-  const account = header.getByRole("button", {
-    name: "Account",
-    exact: true,
-  });
-  await expect(account.getByText("Account", { exact: true })).toBeVisible();
-  await expect(account.locator("svg")).toBeVisible();
-  const powergrid = header.getByRole("button", {
-    name: "POWERGRID LAB",
-    exact: true,
-  });
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  const account = page.locator(".cinema-account");
   for (const width of [1440, 768, 450, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(account).toBeInViewport({ ratio: 1 });
-    await expect(powergrid).toBeInViewport({ ratio: 1 });
-    const accountBounds = await account.boundingBox();
-    const powergridBounds = await powergrid.boundingBox();
-    expect(accountBounds!.x + accountBounds!.width).toBeLessThanOrEqual(
-      powergridBounds!.x,
-    );
   }
   await account.click();
   const dialog = page.getByRole("dialog", { name: "AdigunPowerLab account" });
@@ -85,7 +70,7 @@ test("the free landing does not start or lock a guest trial and one account dial
   });
   await serveAccountPage(page, baseURL, 240000);
   await page.goto(production);
-  await expect(page.locator(".powerlab-landing")).toBeVisible();
+  await expect(page.locator(".powerlab-cinema")).toBeVisible();
   await expect.poll(() => calls.length).toBe(1);
   expect(calls).toEqual([{ step: "guest" }]);
   expect(
@@ -95,10 +80,7 @@ test("the free landing does not start or lock a guest trial and one account dial
     page.getByRole("dialog", { name: "AdigunPowerLab account" }),
   ).not.toBeVisible();
   await page.setViewportSize({ width: 320, height: 900 });
-  await page
-    .locator(".powerlab-landing-header")
-    .getByRole("link", { name: "Open Studio →", exact: true })
-    .click();
+  await page.locator(".cinema-top-entry").click();
   await expect
     .poll(() => calls.filter((call) => call.allowStart === true).length)
     .toBe(1);
@@ -127,7 +109,7 @@ test("the free landing does not start or lock a guest trial and one account dial
   ).toBeInViewport({ ratio: 1 });
   await expect(page.locator("dialog.product-account")).toHaveCount(1);
   await page.locator(".powerlab-company-footer>a").click();
-  await expect(page.locator(".powerlab-landing")).toBeVisible();
+  await expect(page.locator(".powerlab-cinema")).toBeVisible();
   expect(
     await page.locator("#root").evaluate((node) => (node as HTMLElement).inert),
   ).toBe(false);

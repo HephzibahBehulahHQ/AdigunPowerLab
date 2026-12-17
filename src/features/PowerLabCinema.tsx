@@ -372,17 +372,19 @@ export function PowerLabCinema(props: Props) {
               <Sun />
               {c[11]}
             </button>
-            {accountLauncherRef && (
-              <button
-                ref={accountLauncherRef}
-                onClick={() => dialog.current?.close()}
-                aria-label={c[9]}
-              >
-                <CircleUserRound />
-                {c[9]}
-              </button>
-            )}
           </div>
+        )}
+        {accountLauncherRef && (
+          <button
+            ref={accountLauncherRef}
+            hidden={panel !== 6}
+            className="cinema-account"
+            onClick={() => dialog.current?.close()}
+            aria-label={c[9]}
+          >
+            <CircleUserRound />
+            {c[9]}
+          </button>
         )}
         {panel === 7 && (
           <>
