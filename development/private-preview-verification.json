@@ -1,0 +1,12 @@
+{
+  "baseURL": "https://adigunpowerlab-cinematic-preview-20261217.balancedgnat256.chatgpt.site",
+  "ownerPlatformAuthorizationOnly": true,
+  "scope": "Own repository cinematic shell, native PowerGridNeutralLesson engine/phasors/JSON, unchanged workspace entry. No account injection, customer edits or physical certification.",
+  "checks": [
+    "Approved SPs structure +pointer-reachable controls desktop1440×900/phone320×568/landscape568×320, no overflow, reduced-motion paused",
+    "Actual native three-phase model:balanced10A→neutral0A, one-phase10A→neutral10A, real phasors and JSON export, reset",
+    "Five optional brand links/nine footer links; search+reset; actual city/native movie selection and pause/play; four written languages; both native entry controls"
+  ],
+  "errors": [],
+  "status": "passed"
+}

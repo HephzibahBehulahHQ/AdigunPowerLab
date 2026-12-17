@@ -1,0 +1,32 @@
+{
+  "product": "AdigunPowerLab",
+  "repository": "HephzibahBehulahHQ/AdigunPowerLab",
+  "draftPullRequest": "https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/320",
+  "sourceHead": "3055111dc1a3e147d680bcfdb4abd994d1cdd5a0",
+  "packageHead": "0fae1384d5a9fbf4b03a0dec5bf87dd5178a6a0b",
+  "siteProjectId": "appgprj_6b246b6e54448191ad808d0ded5ddc49",
+  "deploymentId": "appgdep_6b246f8bd1cc81919582abfa4a1dd486",
+  "savedVersionId": "appgprj_6b246b6e54448191ad808d0ded5ddc49~appgver_dfbaa3dc6b008191ad469c896c178685",
+  "url": "https://adigunpowerlab-cinematic-preview-20261217.balancedgnat256.chatgpt.site",
+  "audience": "owner-only",
+  "deploymentStatus": "succeeded",
+  "actualRemoteCheck": "passed",
+  "remoteEvidence": "development/private-preview-verification.json",
+  "tested": {
+    "fullUnitTests": 511,
+    "unitFiles": 38,
+    "lint": "passed",
+    "build": "passed",
+    "accountFixtures": "3cases passed; one system Chromium single-process context-close crash required isolated rerun; not real-account/backend certification",
+    "gateRecordStructure": "passed",
+    "strictProductionGate": "blocked,all13pending; expected"
+  },
+  "requiredCI": {
+    "runId": 50182638667,
+    "sourceHead": "3055111dc1a3e147d680bcfdb4abd994d1cdd5a0",
+    "status": "in_progress at receipt creation; do not infer success"
+  },
+  "standalone": "All code, native lesson, city/native films including WebM+MP4, fonts and licenses are independently bundled inside this repository. Optional corporate navigation only; no runtime product-repo dependency.",
+  "production": "Draft unmerged; no production deployment authorized/performed.",
+  "recordedAt": "2026-12-17T23:27:59.229713+00:00"
+}
