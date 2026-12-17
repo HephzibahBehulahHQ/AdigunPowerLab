@@ -220,6 +220,14 @@ export function PowerLabCinema(props: Props) {
         <source
           src={
             native
+              ? "./media/powerlab-native-studio.webm"
+              : "./assets/cinema/chicago-aerial.webm"
+          }
+          type="video/webm"
+        />
+        <source
+          src={
+            native
               ? "./media/powerlab-native-studio.mp4"
               : "./assets/cinema/chicago-aerial.mp4"
           }
@@ -316,6 +324,10 @@ export function PowerLabCinema(props: Props) {
             poster="./media/powerlab-native-studio-poster.png"
             aria-label={c[2]}
           >
+            <source
+              src="./media/powerlab-native-studio.webm"
+              type="video/webm"
+            />
             <source src="./media/powerlab-native-studio.mp4" type="video/mp4" />
             <track
               default

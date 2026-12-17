@@ -147,9 +147,21 @@ try {
     .getByLabel("Background scene", { exact: true })
     .selectOption("native");
   assert.equal(
-    await p.locator(".cinema-background source").getAttribute("src"),
-    "./media/powerlab-native-studio.mp4",
+    await p.locator(".cinema-background source").first().getAttribute("src"),
+    "./media/powerlab-native-studio.webm",
   );
+  await p.keyboard.press("Escape");
+  await p
+    .getByRole("button", { name: "Background motion", exact: true })
+    .click();
+  await p.waitForFunction(() => {
+    const v = document.querySelector(".cinema-background");
+    return v && !v.paused && v.currentTime > 0.1;
+  });
+  await p
+    .getByRole("button", { name: "Background motion", exact: true })
+    .click();
+  await p.getByRole("button", { name: "Settings", exact: true }).click();
   await p.getByLabel("Background scene", { exact: true }).selectOption("city");
   for (const loc of ["de", "yo", "pcm", "en"]) {
     await p.locator(".cinema-settings select").first().selectOption(loc);
@@ -162,6 +174,8 @@ try {
   await p.goto(base);
   await p.locator(".cinema-enter").click();
   await p.waitForFunction(() => location.hash === "#/diagram");
+  await p.goto(base + "/#studio");
+  await p.locator(".app").waitFor();
   report.checks.push(
     "Five optional brand links/nine footer links; search+reset; actual city/native movie selection and pause/play; four written languages; both native entry controls",
   );
