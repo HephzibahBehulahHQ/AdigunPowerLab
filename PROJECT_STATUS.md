@@ -1,3 +1,7 @@
+## First-visit power-film correction
+
+New unconfigured visits begin with the real hydroelectric generation movie. An explicit scene selection is saved locally; city, native Studio and substation/transmission films remain selectable. The native engineering model and account/backend code are unchanged. Root approved this product-fit correction under the owner’s delegated release authority; release still requires exact-head CI and the existing publisher.
+
 # AdigunPowerLab — current status
 
 ## Standalone cinematic landing — private review candidate

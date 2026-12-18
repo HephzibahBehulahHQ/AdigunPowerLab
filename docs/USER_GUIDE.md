@@ -4,7 +4,7 @@ Single-Line Studio keeps the diagram in the remaining screen space. On narrow sc
 
 ## Cinematic landing film choices
 
-On the landing page, open **Settings → Background scene**. The original city default and native Studio film remain available. **Hydroelectric generation** adds real footage of the Robert Moses Niagara power plant; **Substation and transmission** adds real switchyard, transformer and power-line footage. These are documentary background movies, not live readings or output from the neutral-current model. Open **About and credits** for creators, sources and Pexels licensing. Both formats and posters are bundled locally. Play/pause, native learning, search and workspace/account actions keep their existing behaviour.
+On the landing page, open **Settings → Background scene**. Fresh visits begin with hydroelectric generation; your explicit scene choice is retained on this browser. The city and native Studio films remain selectable. **Hydroelectric generation** adds real footage of the Robert Moses Niagara power plant; **Substation and transmission** adds real switchyard, transformer and power-line footage. These are documentary background movies, not live readings or output from the neutral-current model. Open **About and credits** for creators, sources and Pexels licensing. Both formats and posters are bundled locally. Play/pause, native learning, search and workspace/account actions keep their existing behaviour.
 
 ## Landing and Studio
 
