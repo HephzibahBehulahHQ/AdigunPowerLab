@@ -1,0 +1,75 @@
+{
+  "product": "AdigunPowerLab",
+  "publicURL": "https://adigunpowerlab.hephzibahbehulah.com/",
+  "correctionPR": "https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/321",
+  "reviewedSourceCommit": "dd09cee00dc95f44582ecfd34f57eae3d6b7ba40",
+  "reviewedSourceTree": "a7acd3a6d56ccfbc87f4c3634aa77f7afcf3ed7e",
+  "privatePackage": "a232952bed21e92cb728203399a23bf61ec070f3",
+  "privateDeployment": "appgdep_6b2480ea4220819197d76262f7b18039",
+  "privateURL": "https://adigunpowerlab-cinematic-preview-20261217.balancedgnat256.chatgpt.site",
+  "privateRemoteProof": "powerlab-private-verified.json",
+  "privateFirstVisitProof": "powerlab-private-first-visit-verified.json",
+  "requiredPRCI": 50194096208,
+  "state": "Canonical public Cloudflare Worker live and verified; separate GitHub Pages publication unavailable",
+  "scope": "Standalone cinematic frontend, real licensed generation/transmission movies, actual existing native neutral/phasor/JSON lesson. Fresh unconfigured visits begin with hydro generation; explicit user-selected city/native/other scene persists. Original native engineering/auth/backend code unchanged.",
+  "canonicalGates": "13 pending; strict validator remains strict. Separate PowerLab-only exact-source owner-delegated root approval applies only to reviewed frontend/media increment; no real-account/cross-user/backend certification.",
+  "localValidation": {
+    "build": "passed",
+    "lint": "passed",
+    "unitTests": 511,
+    "nativePhasorJSONSearchGeometry": "passed",
+    "movieCases": 24,
+    "freshHydroExplicitCityReload": "passed"
+  },
+  "privateAccess": "owner-only custom policy, one allowed user, no groups/external viewers; unchanged",
+  "runtimeDependencies": "All code/media/fonts/licences/native content local to this repository. Optional corporate outbound navigation only.",
+  "verifiedAt": "2026-12-18T01:23:26.384941+00:00",
+  "mergeCommit": "e11a542bf955e19e0f020a0988dab088ad849a8e",
+  "mainValidation": {
+    "runId": 50196235069,
+    "finalStatus": "success",
+    "successfulAttempt": 2,
+    "successfulJobId": 154812285199,
+    "initialFailure": "One unchanged existing manufacturer catalogue export test exceeded its90-second whole-test budget;186browser tests passed. The same exact tree had already passed full PR CI.",
+    "isolatedRecheck": "Exact existing catalogue test passed1.1min on unchanged source; no assertion or timeout changes.",
+    "rerun": "Only failed main job rerun through normal GitHub API; all required main checks then passed."
+  },
+  "publisher": {
+    "runId": 50199912070,
+    "overallConclusion": "failure",
+    "prepare": {
+      "jobId": 154818361679,
+      "conclusion": "success"
+    },
+    "canonicalCloudflareWorker": {
+      "jobId": 154818443313,
+      "conclusion": "success",
+      "normalArtifactDeploy": "passed",
+      "liveWorkerReleaseVerifier": "passed"
+    },
+    "separateGitHubPages": {
+      "jobId": 154818443239,
+      "conclusion": "failure",
+      "reason": "Existing GET repository Pages metadata returned404 at Require GitHub Actions as the Pages source; no Pages publication occurred.",
+      "providerChangesMade": false
+    }
+  },
+  "publicFiles": {
+    "path": "public-files-verification.json",
+    "status": "passed",
+    "count": 113,
+    "normalization": "Only generated service-worker cache build timestamp; all other bytes exact"
+  },
+  "publicRuntime": {
+    "path": "public-runtime-verification.json",
+    "status": "passed",
+    "viewports": ["1440x900", "320x568"],
+    "freshHydroDefault": true,
+    "explicitCityReload": true,
+    "actualMoviePlayback": true,
+    "nativePhasorsAndJSON": true,
+    "originalAccountControlsAndRealGuestFlow": true,
+    "injectedNativeAccountSession": false
+  },
+  "proofsBranch": "docs/power-generation-production-proof"
+}

@@ -1,0 +1,35 @@
+{
+  "product": "AdigunPowerLab",
+  "repository": "HephzibahBehulahHQ/AdigunPowerLab",
+  "pullRequest": "https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/321",
+  "sourceHead": "dd09cee00dc95f44582ecfd34f57eae3d6b7ba40",
+  "packageHead": "a232952bed21e92cb728203399a23bf61ec070f3",
+  "siteProjectId": "appgprj_6b246b6e54448191ad808d0ded5ddc49",
+  "deploymentId": "appgdep_6b2480ea4220819197d76262f7b18039",
+  "savedVersionId": "appgprj_6b246b6e54448191ad808d0ded5ddc49~appgver_6b9d7cee6f40819199274b75283f5160",
+  "url": "https://adigunpowerlab-cinematic-preview-20261217.balancedgnat256.chatgpt.site",
+  "audience": "owner-only, unchanged custom policy with one user and no groups or external visitors",
+  "deploymentStatus": "succeeded",
+  "deployedAt": "2026-12-18T00:40:21.238395Z",
+  "actualRemoteCheck": "passed actual normal-CA HTTPS desktop/phone",
+  "remoteEvidence": "private-runtime-verification.json",
+  "firstVisitEvidence": "private-first-visit-verification.json",
+  "freshDefault": "hydro-generation",
+  "explicitSceneChoicePersisted": true,
+  "preservedExistingScenes": ["city", "native"],
+  "unitTests": 511,
+  "fourLanguages": "en/de/yo/pcm",
+  "requiredPRCI": {
+    "runId": 50194096208,
+    "status": "success"
+  },
+  "mainValidation": {
+    "runId": 50196235069,
+    "mergeCommit": "e11a542bf955e19e0f020a0988dab088ad849a8e",
+    "status": "success on attempt2"
+  },
+  "productionStatus": "Canonical public Cloudflare Worker live and verified; separate Pages metadata404 remains. See production release receipt.",
+  "privateAccountLimit": "Original account controller is enabled on production hostname/buildflag only; this private host is not live product-account certification.",
+  "canonicalGates": "Strict unchanged thirteen gates remain pending; separate PowerLab-only exact-source owner-delegated root approval covers reviewed frontend/media only, not account/backend certification.",
+  "standalone": "All code/media/fonts/licences/native content bundled in own product repository; optional corporate outbound links only."
+}

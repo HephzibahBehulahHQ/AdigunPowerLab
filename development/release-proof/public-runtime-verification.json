@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-18T01:21:07.246Z",
+  "baseURL": "https://adigunpowerlab.hephzibahbehulah.com/",
+  "ownerPlatformAuthorizationOnly": false,
+  "transport": "Actual HTTPS responses via normal-CA curl; platform bearer confined to this ownSitehost when provided, no native account/session fixture",
+  "scope": "PowerLab frontend movies/native-neutral/phasors/JSON/entry and existing hostname-bound account behaviour; no real-owner or cross-user service certification",
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "freshHydroDefault": true,
+      "explicitCityPreferencePreserved": true,
+      "actualHydroAndGrid1920Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "oldNativeScene": true,
+      "sourceCredits": true,
+      "fourLanguages": true,
+      "nativeNeutral0And10": true,
+      "realPhasorsAndJson": true,
+      "searchAndReset": true,
+      "bothEntriesAndAlias": true,
+      "accountControllerEnabledOnThisHostname": true,
+      "observedWorkspaceInert": false,
+      "nativeAccountSessionInjected": false
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "freshHydroDefault": true,
+      "explicitCityPreferencePreserved": true,
+      "actualHydroAndGrid1920Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "oldNativeScene": true,
+      "sourceCredits": true,
+      "fourLanguages": true,
+      "nativeNeutral0And10": true,
+      "realPhasorsAndJson": true,
+      "searchAndReset": true,
+      "bothEntriesAndAlias": true,
+      "accountControllerEnabledOnThisHostname": true,
+      "observedWorkspaceInert": false,
+      "nativeAccountSessionInjected": false
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}

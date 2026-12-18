@@ -1,0 +1,693 @@
+{
+  "checkedAt": "2026-12-18T01:19:33.229Z",
+  "origin": "https://adigunpowerlab.hephzibahbehulah.com",
+  "mergeCommit": "e11a542bf955e19e0f020a0988dab088ad849a8e",
+  "sourceCommit": "dd09cee00dc95f44582ecfd34f57eae3d6b7ba40",
+  "privatePackage": "a232952bed21e92cb728203399a23bf61ec070f3",
+  "transport": "Actual public HTTPS via curl normal CA validation; no fixtures or account/session injection",
+  "releaseMarker": {
+    "commit": "e11a542bf955e19e0f020a0988dab088ad849a8e"
+  },
+  "allReviewedFilesMatch": true,
+  "normalization": "Only known generated service-worker cache timestamp; all other bytes exact",
+  "files": [
+    {
+      "path": ".well-known/hb-product.json",
+      "sha256": "bfdefd4350a6e925738eef9d2abb69d82d03fd0750335c8b36742c885f2a966e",
+      "bytes": 306,
+      "normalization": "none"
+    },
+    {
+      "path": "app-icon-192.png",
+      "sha256": "c1f73862a2541ca825dbc6bb357595469bee32aa500aac639f086283839cbb3a",
+      "bytes": 3471,
+      "normalization": "none"
+    },
+    {
+      "path": "app-icon-512.png",
+      "sha256": "dabe6ef46650b61a9d5be2d78c2989d2afd40e403448d994dfcc5216cc1755c1",
+      "bytes": 14865,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/Billing-DPxOL9Pg.js",
+      "sha256": "b3d90404a78feeb65f0a8053857473c6471aeaf7ee50da91bb6533dd676d944a",
+      "bytes": 26780,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/Billing-oG3g_acm.css",
+      "sha256": "2ce57ea1f2601621fc87f346b8956a37fcac180e74af36a1e3e9862b6953a5e7",
+      "bytes": 7278,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/CALCULATION_METHODS-Ddi4L6_g.md",
+      "sha256": "069767555057cc5d34f7944f4d146e417c1d555f143dfdf118cdd09960f48aa1",
+      "bytes": 4485,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/LocalBot-BnJsq1tg.css",
+      "sha256": "bf742c2b05583e415cb64320fe0fab4240cb9f62945235b6de90f1cb29ae2476",
+      "bytes": 5393,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/LocalBot-DvsWcOms.js",
+      "sha256": "ca20f617bb5889a9add0d757b47493dba638c797afec63253bbe27256cbf3188",
+      "bytes": 39096,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/Measurements-BIXvKGTL.js",
+      "sha256": "1cf1bdfaf9275d47e951adc09b9e81c08a911d8004f7efb586ce9792fcb89c0f",
+      "bytes": 11199,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/Measurements-D1sWe8cH.css",
+      "sha256": "6a5f4422e7300d7aad56b197555afa348349adf7df46f66171a53f636febd499",
+      "bytes": 2837,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/PowerGridLab-CLNbA5po.js",
+      "sha256": "798047070e46e5a80a577928a47fa39b2a7e523fe5e69c7aa23402cf5979ba0a",
+      "bytes": 493814,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/ReportWorkspace-qUsSkL_r.js",
+      "sha256": "21ca3dced840bce82b7450c5f9c5766f9d54970d18d1accb1d3ff38b42a81d54",
+      "bytes": 18404,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/SpatialView-DlzZfdQG.js",
+      "sha256": "279ab6c13b332439c157339b4509901af617dc2a2c60c4c22528084677f84b16",
+      "bytes": 6770,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/Pexels-license-reference.txt",
+      "sha256": "cb781cc4c84e789e03f552a86829ddb7f18471a10722eed60812c6dbf1c13972",
+      "bytes": 1572,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/chicago-aerial.jpg",
+      "sha256": "393e51569a3900c7aabd7dfdde6c6ed126315ae87a91631cf5decc804e633326",
+      "bytes": 227202,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/chicago-aerial.mp4",
+      "sha256": "c3a20e4d212650a80eb6d07a8c740cd037aaf5fe9f14d5aaa6063af7e785aeef",
+      "bytes": 5083318,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/chicago-aerial.webm",
+      "sha256": "6879d17b4c9fabfe4449eee8135c4e9ee0a826dec5d426222eaa9fd08ccb0f72",
+      "bytes": 7262407,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/credits.json",
+      "sha256": "7e902f81a53ca13a9ec3858421267156c57230b210e5613983c979f613607451",
+      "bytes": 731,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-generation-niagara.jpg",
+      "sha256": "37f755e229c8dda4e19658041142ef18934a842b0609f03013052759f99464a9",
+      "bytes": 362382,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-generation-niagara.mp4",
+      "sha256": "cea86abcce22e076d95bca60ce6b6201bea270f8b2148cd0389d46a9532fdb10",
+      "bytes": 4473246,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-generation-niagara.webm",
+      "sha256": "2b45ac0b0fa693147ec397423b1baa7a1550d48b820a9519b645237147f33c48",
+      "bytes": 4695602,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-grid-films.json",
+      "sha256": "9efb89bdc914babdd10bb8cc7599f78d5d693c4efbf23ff72f0c3b2d9a29905f",
+      "bytes": 10491,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-transmission-substation.jpg",
+      "sha256": "3ac2368aa06a0315e4d57d86484d43acc5dd51c1df21dbd0ce3acf8b36fa3cef",
+      "bytes": 399624,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-transmission-substation.mp4",
+      "sha256": "3c5f295c283a7bde3249834ae744d474c816bedfbcc1fdcafee5f37e6b1e316d",
+      "bytes": 7781679,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/cinema/power-transmission-substation.webm",
+      "sha256": "8b36968e3c042af8efabc83c6b057c709aa6f3d9d8770df3c35ff6c23fe7b34d",
+      "bytes": 8803523,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/comparison-CmobVAJi.js",
+      "sha256": "5126651798eb8e0d79752fcec35ab437b9d067d2213f130179fb20663303bfa0",
+      "bytes": 150627,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/corporate/hephzibah-behulah-official.jpg",
+      "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
+      "bytes": 54461,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/diagramPdf-NMWdlAYk.js",
+      "sha256": "5356f71bd3cbc78e9fcce2610bd05ba6aafe6324f0375e06df6d106c45a1596c",
+      "bytes": 5159,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/distribution-consumers.png",
+      "sha256": "890cf674598cad4d0123ea40c31d892320448de9c5f9001578854f39fdd678e6",
+      "bytes": 2720078,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/electrical-test-tools.png",
+      "sha256": "16870d7edc21a10a8595e8315126da1e2451121d179cd3b30d7ca2bb81983354",
+      "bytes": 2311804,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/energy-NFxVqGKX.js",
+      "sha256": "4683ec7f9839eeac986f864210fe6e6fa3502df962a43602280a4718aa5674f1",
+      "bytes": 132217,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/fonts/DejaVuSans.LICENSE.txt",
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "bytes": 3859,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/fonts/DejaVuSans.ttf",
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "bytes": 759720,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/fonts/Rajdhani-OFL.txt",
+      "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "bytes": 4373,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/fonts/Rajdhani-SemiBold.ttf",
+      "sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da",
+      "bytes": 390340,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/grid-transformer-switchyard.png",
+      "sha256": "5c9e18fe5eec223bd05d2729f595e70921d6d3230cd429e940ada7a67c0c2462",
+      "bytes": 3294061,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/html2canvas-Bw0OShmD.js",
+      "sha256": "45da258667658d3dcf1d97298cdf19ad8e15379a0215849fb3d20c5264d85e8b",
+      "bytes": 199409,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/hydro-powerhouse-generator.png",
+      "sha256": "e0f1206056ec4dc361d74f3fae5157498dc7040b7e2d391dc4f0b7b35c87e4c6",
+      "bytes": 2879862,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/i18n-xUzVeijY.js",
+      "sha256": "413a553e1bf7fbf2a46019b835fcf15a3abd3943717d79d530202793cbd0273c",
+      "bytes": 639036,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/index-BaC3sacs.js",
+      "sha256": "f941fb891fba7d6ea53b5510fa07eb987623779ae6087951ebd42446a32f3d6e",
+      "bytes": 927113,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/index-BmEiD3eJ.css",
+      "sha256": "cb10543565a140d03f5e90b6838bb3929783bba4099a424518b97e9832af9b1a",
+      "bytes": 106629,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/index.es-CXRZ1CNi.js",
+      "sha256": "018ca346a26771d77a2c12f0bfc319f852afda4b6f0db32cc994f8fa4b74f883",
+      "bytes": 151424,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/jspdf.es.min-Ck13FCKW.js",
+      "sha256": "487c2f198da1bc8adfa48eb6da92a26e5c78fdf91e757e7faca99da742364158",
+      "bytes": 399312,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/distribution-pole-transformer.jpg",
+      "sha256": "373f74d00d3eaba2ab104cc341e6867fd6d8561168c677a2cb7d201c954cb261",
+      "bytes": 503943,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/hydro-generator.jpg",
+      "sha256": "d8ca9a1c4a3b319a6c5c6f2ff531d8d2a510baaa6814016c174dfa61c1c5e78a",
+      "bytes": 203993,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/hydro-spillway.jpg",
+      "sha256": "37e00bcd6c57cad9ed641fab0a6c83ef9d4a10612935d632e482141505b645a3",
+      "bytes": 335303,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/solar-array.jpg",
+      "sha256": "1fa851bf68151ad10e16653b8cd19a9a2c6776a17fbb54bc96434788c22865cb",
+      "bytes": 248743,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/step-up-transformer.jpg",
+      "sha256": "7ae68416fa08d002a4475185283037f942309b7aef74493607ab1835e7f314ce",
+      "bytes": 192807,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/substation-switchyard.jpg",
+      "sha256": "6264ba0c91f7d74f137c4d8c439cf6fe6ce0caab0f18f37db6a58864d087c220",
+      "bytes": 453962,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/transmission-tower-damage.jpg",
+      "sha256": "a476bfc4cbc8950c2918c22b0e4ed8c472ffec411b84fbe698a6ba2e1ea1f696",
+      "bytes": 420460,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/field-photos/wind-utility-scale.jpg",
+      "sha256": "8d4da3975ff2dbf0b3be2c017d59ceda44f80e38ab10d4d01858cc6e64e6fe5d",
+      "bytes": 172142,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/nrc-steam-generation.jpg",
+      "sha256": "ed3f7b6555aef34116cea7d7d5b096e7a7986780b20527f110ad17323203bfb5",
+      "bytes": 30343,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid/source-to-socket.webm",
+      "sha256": "9cfe1a0ded6fa910d223dc1c235328d19dbb09125c0b9b4af5c7e4ebec1ab6ff",
+      "bytes": 1062296,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergrid-hydro-station-illustration.png",
+      "sha256": "7a110d452ac04427fd2be5657d1c33d09e4d021bc87caa2dfc5c7424ce20b66c",
+      "bytes": 3682622,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergridContingency-DZVW56M4.js",
+      "sha256": "b1109d0df96279febc77433842e23bd08230489d5ec0eb985a73cf811206c1a8",
+      "bytes": 5158,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/powergridReport-DiAVxkZ0.js",
+      "sha256": "0565eccf99b117f4a8897b71b9cdcc90cfa97344e72921cefc359e1e1239ccfe",
+      "bytes": 3499,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/preload-helper-DclECHGd.js",
+      "sha256": "8674df70cbffd5753771a8dd5b08ac3b6ec29c1170468e46848760a0ffeea550",
+      "bytes": 1630,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/project-Chp2B-mw.js",
+      "sha256": "632e6e98272d0997ab2cf423643105e233762124141b8e44d51682eed80e9cd2",
+      "bytes": 117352,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/purify.es-Dqk5qvad.js",
+      "sha256": "1cedd641cf71c424a9a1da85d51ce5d898e35d915fea81ac037f16d532a769ea",
+      "bytes": 29023,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/reportSections-BjEUc0Rr.js",
+      "sha256": "c833569da981742fe1da6a8803f9a6f84046c12daad10226ec028f3fe8252d47",
+      "bytes": 17791,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/reportSnapshot-cj0kFNPH.js",
+      "sha256": "f0557f50620ecab7a2c99b2b0b5e3aeb38699f42937a2bbf57d6bf3f2aae7ccf",
+      "bytes": 1922,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/reports-D7uEpQrP.js",
+      "sha256": "30add91c16b46ed97fe8a508ea4a72ecd08c7deb8b0022bb75e53143572eeeac",
+      "bytes": 27224,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/rolldown-runtime-XKyaHtl9.js",
+      "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+      "bytes": 726,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/simulation-DNHFKEVv.js",
+      "sha256": "0113399a8405c1a96e41206f77732f0e0ef3bc31735f9efdb2ed7bee6c682ace",
+      "bytes": 118780,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/solar-plant-illustration.jpg",
+      "sha256": "2662308d7a130ddcbbe0e96ed288b2cea4898202c8ca8c58759f539185b3d385",
+      "bytes": 283293,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/thermal-gas-powerhouse.png",
+      "sha256": "2abe8e1bfcf92f1e459cf4d5759f81927d220ff7a04552018ae6a4e98f3f8836",
+      "bytes": 2897933,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/transmission-substation.png",
+      "sha256": "940c0b4548831fb6d5f806f4abf1b2130ffe8fbebfa7150dd1a033a71b154336",
+      "bytes": 3074699,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/wind-plant-illustration.jpg",
+      "sha256": "38437d4a8eb3bf226b3ff7f82fbdfedf27f941101e530442b2a76fa1f33d5d04",
+      "bytes": 224584,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/boards-circuits.jpg",
+      "sha256": "ab056169d6e69f044140d2db663befe9e262305df6598892c81f7984cb4eeee5",
+      "bytes": 11006,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/boards-circuits.webm",
+      "sha256": "0090519d72c8ceb966a22f51e4f94b5662af0d50e174cdb0d378f5ed8649cabe",
+      "bytes": 366115,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/cables-protection.jpg",
+      "sha256": "066cceac529a532ce9fdb4a8070978552defb205fab91af07650046ccca4ee94",
+      "bytes": 31576,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/cables-protection.webm",
+      "sha256": "d066382deffec57b99bdde965a7f9baf4c2a82e686b98ed4ce0a5612bcf674ff",
+      "bytes": 407404,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/costs-carbon.jpg",
+      "sha256": "c9da193e6f9e04a349a7ae2831b279883fa3c13632d3ded183b320d114e94168",
+      "bytes": 17115,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/costs-carbon.webm",
+      "sha256": "cb9588b24333e0e8f6ad447c134e621da4a3ad534852cccbdd7c2b12d4c17891",
+      "bytes": 381140,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/customer-estimate.jpg",
+      "sha256": "6263702b79f49c3e0cd9c5465f2c584dc5a8b49e79ec9c86133a822d972a2b63",
+      "bytes": 8497,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/customer-estimate.webm",
+      "sha256": "62bceba72dcd7a0dd09654c148491ae90f45660e7ca76a684965224a03863706",
+      "bytes": 306827,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/engineering-reference.jpg",
+      "sha256": "13da110cbdc67091af390361b0dc56af79c1d38eacad77339dfc2fe2a7fa7362",
+      "bytes": 4797,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/engineering-reference.webm",
+      "sha256": "60d6de2ba9a59cb8fd21b3cda4e9c914f3779fd6c1131d119ae966fd69a92d31",
+      "bytes": 315605,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/engineering-report.jpg",
+      "sha256": "34356da40c40121666981b7c122e4aa7e0227fc5e8647e491845332234aec654",
+      "bytes": 71196,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/engineering-report.webm",
+      "sha256": "2cea55ec967c33f4781d5a18d675d237af3a1ac9da4eff40b21e38bed91ce715",
+      "bytes": 182103,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/engineering-toolbox.jpg",
+      "sha256": "7504129a8a2119d437de95680c27871d4a588709cec7307710d13c5507282979",
+      "bytes": 8298,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/engineering-toolbox.webm",
+      "sha256": "82798d1e5fa583d90bfcae0972d4c36713d0bef0235dff5b558a7ba06fb9ccfc",
+      "bytes": 383130,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/ev-flexible-loads.jpg",
+      "sha256": "73e609e14056a03b48025b99d1f5a48cedf3f608db8d1377808b8f53dd31dd01",
+      "bytes": 6255,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/ev-flexible-loads.webm",
+      "sha256": "c2273556c69dcf049272004019b6da833e37f61f7b02c9d2fb231e3501cb13fd",
+      "bytes": 250747,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/help-search.jpg",
+      "sha256": "d9e750b8417f63f53ab93b19081880b0f01246500c863dd8f99a5e717d0b40b3",
+      "bytes": 82230,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/help-search.webm",
+      "sha256": "a2212cf9516d6526c2a38a47646e09dc73b0ea0c26b4cfaa6d1e3aef99b5c146",
+      "bytes": 192017,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/load-schedule.jpg",
+      "sha256": "87f956e26987a0d245d8380faabab364dbd33b5bd8d84d53f756fe43173d6122",
+      "bytes": 12187,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/load-schedule.webm",
+      "sha256": "433aeeaa45ce3adcb2efe86e8d9bbae9c98d969a3d8c779131dc0641678e63d6",
+      "bytes": 410621,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/motors-supply.jpg",
+      "sha256": "3cbaae6f481d8ac824412daa861582f09230baa7906a30083c5433ff19abdde7",
+      "bytes": 18049,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/motors-supply.webm",
+      "sha256": "5274d5a6d325f1290db48a7b10e8cb7cc1ffb7176a5f30bced62f1ab84a8bea5",
+      "bytes": 339815,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/power-quality.jpg",
+      "sha256": "451d9017d212e9c7148fec976ec09c7ae6b0b66e4af254dee20d3e404c3d17de",
+      "bytes": 16215,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/power-quality.webm",
+      "sha256": "3eba5aa543973a7c3e7503658fa676f3bb798cb3550f6f117febca606c99a0e9",
+      "bytes": 362557,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/renewables-storage.jpg",
+      "sha256": "481d2d3ed507f481f8e79f14cc6b3a78278d30fa15a2da53df93421031828e33",
+      "bytes": 14645,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/renewables-storage.webm",
+      "sha256": "7e23a28230619ae24775c16c97ec05aae620ec15e5a26acfa680ca144de75b03",
+      "bytes": 526454,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/revision-comparison.jpg",
+      "sha256": "994831381c68aa28a9d4a3df11bae53cd65fc53f57b2cc85540f9542cd7d9219",
+      "bytes": 63020,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/revision-comparison.webm",
+      "sha256": "1663b919aa493d3cf97cf2bffd80a9dd8aa6f0cbae4710590490d7fe4a1fae35",
+      "bytes": 189909,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/scenario-comparison.jpg",
+      "sha256": "16dcfcbd2e53406eb7d465d7d5663b8d9aa4827912fde720004f3d0db7ec4e70",
+      "bytes": 17777,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/scenario-comparison.webm",
+      "sha256": "3c0b97841ab520cc909295de2b68518c54ea18278f6b4802eb9a875d10bc7b3f",
+      "bytes": 369879,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/schedules-simulation.jpg",
+      "sha256": "ba4a6929a35da9f5e72ef9f8d8a7301d033025e57c784d3f1d5a8666d301dc15",
+      "bytes": 5807,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/schedules-simulation.webm",
+      "sha256": "8ede8cca4222be89c816ec100210283e66b993765f8610d8ccde9ca5e53f1267",
+      "bytes": 562843,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/single-line-studio.jpg",
+      "sha256": "97a870baa12a4cb94ca6428c3a40f713acd0cf616c9c8bbbc8fd033de6c39be0",
+      "bytes": 20095,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/single-line-studio.webm",
+      "sha256": "718bcc76957e26922bb7a5b4b52bf96e8d8b659719da4f153e6a2213c79fbdd0",
+      "bytes": 426083,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/workspace-backup.jpg",
+      "sha256": "03cb048b83ca372dc4e88d26a1fd9e565c4bd746ce743b53551009f46944447b",
+      "bytes": 78447,
+      "normalization": "none"
+    },
+    {
+      "path": "assets/workspace-demos/workspace-backup.webm",
+      "sha256": "aec0934089b574aa95b1a5848a89123414cc20a84aa0b03b791c7aedebf2b4a9",
+      "bytes": 205661,
+      "normalization": "none"
+    },
+    {
+      "path": "favicon.svg",
+      "sha256": "a1586ee1cf19c13caaadeb5f4845db896ff91cfbab4cfab0f37c94f24ee8cca3",
+      "bytes": 178,
+      "normalization": "none"
+    },
+    {
+      "path": "index.html",
+      "sha256": "5e485b0e079542378eec63508d34245940c241338f2b91ddd5438f812ed0bfbb",
+      "bytes": 1220,
+      "normalization": "none"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "0acefcead4de3e5384152f852343725660274ad577d4a8a61080c9cadcc20591",
+      "bytes": 659,
+      "normalization": "none"
+    },
+    {
+      "path": "media/powerlab-native-studio-poster.png",
+      "sha256": "0840b8c9b94e5923e70bb702d798b4c25ba8d60a9833dbf2255d5025c5d188fb",
+      "bytes": 179407,
+      "normalization": "none"
+    },
+    {
+      "path": "media/powerlab-native-studio-webm.json",
+      "sha256": "7770e99ab3657139dba93978280af7769066ac2f71451395c7146fb0de9a0632",
+      "bytes": 486,
+      "normalization": "none"
+    },
+    {
+      "path": "media/powerlab-native-studio.mp4",
+      "sha256": "d690a5c2dd75912397d39d9800d82d70f27c5935bbdec69dbbc935445f5e9ab9",
+      "bytes": 551807,
+      "normalization": "none"
+    },
+    {
+      "path": "media/powerlab-native-studio.vtt",
+      "sha256": "01d01199e7f2aaa8c96381d0ae66efbe7bdd0a75c2ad153fa8aa8afaba96b081",
+      "bytes": 645,
+      "normalization": "none"
+    },
+    {
+      "path": "media/powerlab-native-studio.webm",
+      "sha256": "8e2dceb678b05f64434c293773c483ec5afef09938fb6ccfa4dd800cc897bc2c",
+      "bytes": 777300,
+      "normalization": "none"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "8f6e36c4840fef21a4ae2870457b8c9880b41105f4793ec38c5c376fc5496eaa",
+      "bytes": 7172,
+      "normalization": "sw-cache-build-timestamp-only"
+    }
+  ]
+}
