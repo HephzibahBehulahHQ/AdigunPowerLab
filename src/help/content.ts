@@ -310,6 +310,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "In Engineering Reference, use the Three-phase AC current button below the equations to open T04 and check the worked example in the video.",
       "Play the walkthrough below the toolbox to find T03 and compare current at power factors of 1 and 0.8.",
       "On the landing page, use Product film for the native Studio recording, or Three-phase experiment for the actual neutral-current model, phasors and JSON export. Search and Explore workspaces open existing native destinations.",
+      "In landing Settings, Background scene keeps the original city and native films and adds real hydroelectric-generation and substation/transmission footage. These are documentary backgrounds, not live readings or output from the neutral-current model. About and credits lists each source and licence.",
       "Open a tool, read its description and enter your values in the displayed units. Load worked example fills labelled training values; it does not describe your installation.",
       "Choose Calculate, then inspect the result, formula, assumptions, sources and warnings. Reset clears that worksheet's inputs and result.",
       "Copy or export the calculated result when available. A supported Apply action previews project changes for review; a calculation alone does not change your project.",

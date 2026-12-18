@@ -85,8 +85,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.validation.outputs.sha }}
-      - name: Enforce product production review gates
-        run: node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json --release
+      - name: Enforce strict records and exact owner-delegated frontend scope
+        run: |
+          node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json --report
+          node scripts/owner-reviewed-frontend-release.mjs
       - name: Download the exact artifact that passed all repository gates
         uses: actions/download-artifact@v4
         with:

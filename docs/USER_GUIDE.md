@@ -2,6 +2,10 @@
 
 Single-Line Studio keeps the diagram in the remaining screen space. On narrow screens, Diagram settings opens the existing creation, zoom, layout and export controls; Inspect selected object opens the native editable inspector. Close or Escape dismisses either drawer. The native walkthrough remains available under the lower Help & Support disclosure.
 
+## Cinematic landing film choices
+
+On the landing page, open **Settings → Background scene**. The original city default and native Studio film remain available. **Hydroelectric generation** adds real footage of the Robert Moses Niagara power plant; **Substation and transmission** adds real switchyard, transformer and power-line footage. These are documentary background movies, not live readings or output from the neutral-current model. Open **About and credits** for creators, sources and Pexels licensing. Both formats and posters are bundled locally. Play/pause, native learning, search and workspace/account actions keep their existing behaviour.
+
 ## Landing and Studio
 
 The home page includes a real three-phase current experiment. Select a case or edit the phase currents to compare the neutral phasor and result. Its JSON report is separate from your customer project. **Open Studio →** opens the existing Single-Line Studio. **POWERGRID LAB**, Loads and Reports open their native workspaces. Browser Back and Forward retain the normal routes; `#studio` is also supported.

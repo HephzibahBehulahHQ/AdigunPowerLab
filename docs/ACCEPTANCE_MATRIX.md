@@ -9,6 +9,7 @@
 | Visible five-brand identity and official footer | Actual phone/laptop geometry exercised; final visual/asset acceptance remains required |
 | Four-minute trial begins only on Studio entry | Existing signed server lease unchanged; three native UI lifecycle tests pass |
 | Preserve native engineering models, customer data and independent deployment |511 native unit tests pass; no provider/configuration/route/binding changes |
+| Purpose-specific background films | Optional real hydro generation and substation/transmission footage, own licensed media; original city/native defaults preserved; preview/source and decode checks required |
 | Production publication | Pending required CI and existing sole publisher/live stamp verification |
 
 

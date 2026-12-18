@@ -23,6 +23,11 @@ import { languages, type Locale } from "../i18n";
 import { PowerLabBrands, PowerLabLegacyLanding } from "./PowerLabLanding";
 import { PowerGridNeutralLesson } from "./PowerGridNeutralLesson";
 import "./powerlab-cinema.css";
+import {
+  powerFilmScenes,
+  powerFilmNote,
+  powerFilmLicenseLabel,
+} from "./powerlab-film-scenes";
 
 const labels = {
   en: [
@@ -150,6 +155,7 @@ export function PowerLabCinema(props: Props) {
     [playing, setPlaying] = useState(false),
     [scene, setScene] = useState("city");
   const native = scene === "native";
+  const powerFilm = powerFilmScenes.find((film) => film.id === scene);
   useEffect(() => {
     const v = video.current;
     if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -209,27 +215,33 @@ export function PowerLabCinema(props: Props) {
         loop
         preload="metadata"
         poster={
-          native
-            ? "./media/powerlab-native-studio-poster.png"
-            : "./assets/cinema/chicago-aerial.jpg"
+          powerFilm
+            ? `${powerFilm.base}.jpg`
+            : native
+              ? "./media/powerlab-native-studio-poster.png"
+              : "./assets/cinema/chicago-aerial.jpg"
         }
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        aria-label={c[native ? 14 : 13]}
+        aria-label={powerFilm?.title[locale] ?? c[native ? 14 : 13]}
       >
         <source
           src={
-            native
-              ? "./media/powerlab-native-studio.webm"
-              : "./assets/cinema/chicago-aerial.webm"
+            powerFilm
+              ? `${powerFilm.base}.webm`
+              : native
+                ? "./media/powerlab-native-studio.webm"
+                : "./assets/cinema/chicago-aerial.webm"
           }
           type="video/webm"
         />
         <source
           src={
-            native
-              ? "./media/powerlab-native-studio.mp4"
-              : "./assets/cinema/chicago-aerial.mp4"
+            powerFilm
+              ? `${powerFilm.base}.mp4`
+              : native
+                ? "./media/powerlab-native-studio.mp4"
+                : "./assets/cinema/chicago-aerial.mp4"
           }
           type="video/mp4"
         />
@@ -378,6 +390,11 @@ export function PowerLabCinema(props: Props) {
               >
                 <option value="city">{c[13]}</option>
                 <option value="native">{c[14]}</option>
+                {powerFilmScenes.map((film) => (
+                  <option key={film.id} value={film.id}>
+                    {film.title[locale]}
+                  </option>
+                ))}
               </select>
             </label>
             <button onClick={onTheme}>
@@ -428,6 +445,27 @@ export function PowerLabCinema(props: Props) {
               </a>
             </p>
             <p>{sceneryNote[locale]}</p>
+            <p>{powerFilmNote[locale]}</p>
+            {powerFilmScenes.map((film) => (
+              <p key={film.id}>
+                <a href={film.source} target="_blank" rel="noopener noreferrer">
+                  {film.title[locale]} · {film.creator}
+                </a>
+                {" · "}
+                <a
+                  href={film.license}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {powerFilmLicenseLabel[locale]}
+                </a>
+              </p>
+            ))}
+            <p>
+              <a href="./assets/cinema/power-grid-films.json">
+                {powerFilmLicenseLabel[locale]} · JSON
+              </a>
+            </p>
             <p>
               <a href="./assets/fonts/Rajdhani-OFL.txt">
                 Rajdhani · SIL Open Font License

@@ -4,6 +4,8 @@
 
 The root now follows the approved AdigunSPs resting frame: local licensed full-screen footage, five functional corporate links, top-right and central Studio entry, bottom icon dock and slim icon footer. Its existing native three-phase neutral-current model, phasor diagram and real JSON export are available on demand, alongside its own native Studio film, search, workspace routes, settings and credits. All runtime code/media/fonts/licenses are in this repository; corporate links are optional navigation. Previous landing remains at `?cinema=0`; native account/trial/Studio code is preserved.
 
+Optional real hydroelectric-generation and substation/transmission background films are being added within the existing Settings scene selector. City remains the default; the native neutral-current/phasor model and every existing scene/feature remain unchanged. Actual footage is documentary scenery, not readings or model output.
+
 Focused desktop/phone/landscape interaction checks, native balanced/one-phase results and actual download passed; typecheck/build passed. Production merge/publication and thirteen manual/backend release gates remain pending. No real-account/cross-user privacy claim is made from local browser checks. See `development/cinematic-verification.json` and `docs/CINEMATIC_LANDING.md`.
 
 

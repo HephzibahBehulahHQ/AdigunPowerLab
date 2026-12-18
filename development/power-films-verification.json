@@ -1,0 +1,248 @@
+{
+  "checkedAt": "2026-12-18T00:08:16.063Z",
+  "scope": "PowerLab optional real generation/transmission footage; approved default/native model/auth preserved, no hardware or telemetry claim",
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "en",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "en",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "de",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "de",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "yo",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "yo",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "pcm",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "pcm",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "en",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "en",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "de",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "de",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "yo",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "yo",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "pcm",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "pcm",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "en",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "en",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "de",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "de",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "yo",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "yo",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "pcm",
+      "id": "hydro-generation",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "pcm",
+      "id": "substation-transmission",
+      "actual1920x1080Playback": true,
+      "framesAdvance": true,
+      "pauseResume": true,
+      "originalControls": true
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}

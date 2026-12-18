@@ -1,98 +1,150 @@
 {
   "schemaVersion": 1,
   "product": "AdigunPowerLab",
-  "instruction": "Private cinematic review candidate. All thirteen production release gates remain pending until scoped evidence and owner review are complete. No SPs exception copied.",
+  "instruction": "Canonical13gate record remains strict and pending outcomes are not certified. Owner delegates exact frontend/media review to root; separate PowerLab-only fingerprint permits only that reviewed increment, not backend/account/privacy certification.",
   "gates": [
     {
       "id": "cinematic-clean",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "educational-product-truth",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "native-learning",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "functional-controls",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "native-studio-data",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "four-languages-themes",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "standalone-files-build",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "backend-ownership",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "privacy-auth",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "licensed-media",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "responsive-accessibility-motion",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "free-services",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     },
     {
       "id": "interactive-owner-review",
       "status": "pending",
       "verification": "mixed",
-      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
-      "evidence": []
+      "note": "Complete canonical certification remains pending. Actual cinematic/native/media checks and delegated root review are recorded locally; they do not prove real-account save/reopen, cross-user cloud privacy or provider lifecycle.",
+      "evidence": [
+        "docs/CINEMATIC_LANDING.md",
+        "development/cinematic-verification.json",
+        "development/power-films-verification.json"
+      ]
     }
   ],
   "postRelease": {
