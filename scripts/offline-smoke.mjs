@@ -26,9 +26,16 @@ try {
   const page = await context.newPage();
   const errors = [];
   const networkFailures = [];
-  page.on("requestfailed", (r) =>
-    networkFailures.push({ url: r.url(), failure: r.failure() }),
-  );
+  const onlineNavigationFailures = [];
+  let offlinePhase = false;
+  page.on("requestfailed", (r) => {
+    const failure = {
+      url: r.url(),
+      resourceType: r.resourceType(),
+      failure: r.failure(),
+    };
+    (offlinePhase ? networkFailures : onlineNavigationFailures).push(failure);
+  });
   page.on("console", (m) => {
     if (m.type() === "error") console.log("browser-error", m.text());
   });
@@ -70,6 +77,18 @@ try {
       caches: !!navigator.serviceWorker.controller,
     })),
   );
+  // Leaving the cinematic landing cancels its media stream while still online.
+  // Retain that observation separately; do not relabel it an offline failure.
+  const unexpectedOnlineFailures = onlineNavigationFailures.filter(
+    ({ resourceType, failure }) =>
+      resourceType !== "media" || failure?.errorText !== "net::ERR_ABORTED",
+  );
+  if (unexpectedOnlineFailures.length)
+    throw new Error(
+      "Online setup requests failed: " +
+        JSON.stringify(unexpectedOnlineFailures),
+    );
+  offlinePhase = true;
   await context.setOffline(true);
   try {
     await page.reload();
@@ -203,6 +222,7 @@ try {
       .evaluate((e) => getComputedStyle(e).fontFamily),
     errors,
     networkFailures,
+    onlineNavigationFailures,
   };
   await writeFile(
     join(evidenceDir, "offline-verification.json"),
