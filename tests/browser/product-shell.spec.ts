@@ -11,7 +11,7 @@ for (const [width, height] of [
     page,
   }) => {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/?cinema=0");
     await expect(
       page.getByRole("heading", { name: "From power station to socket." }),
     ).toBeVisible();
@@ -83,7 +83,7 @@ for (const [width, height] of [
 test("all landing paths enter existing native tools and four locales retain the real experiment", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?cinema=0");
   for (const locale of ["en", "de", "yo", "pcm"]) {
     await page.locator(".language-select").selectOption(locale);
     await expect(page.locator(".powerlab-landing")).toHaveAttribute(
@@ -109,7 +109,7 @@ test("all landing paths enter existing native tools and four locales retain the 
     await page.locator(".powerlab-company-footer>a").click();
     await expect(page.locator(".powerlab-landing")).toBeVisible();
   }
-  await page.goto("/#studio");
+  await page.goto("/?cinema=0#studio");
   await expect(page.locator(".app")).toBeVisible();
   await page.reload();
   await expect(page.locator(".app")).toBeVisible();
@@ -123,7 +123,7 @@ for (const [width, height] of [
     page,
   }) => {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/?cinema=0");
     await page.locator(".language-select").selectOption("de");
     const preview = page.locator(".powerlab-landing-preview");
     const footer = (await page
@@ -162,7 +162,7 @@ for (const width of [1440, 390]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/?cinema=0");
     await page
       .locator('.powerlab-landing-header button[aria-label="Change theme"]')
       .click();

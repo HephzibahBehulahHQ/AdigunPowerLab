@@ -1,0 +1,15 @@
+{
+  "bundledLocally": true,
+  "file": "chicago-aerial.mp4",
+  "creator": "Life with Neil",
+  "source": "https://commons.wikimedia.org/wiki/File:EVERY_ANGLE_OF_DOWNTOWN_CHICAGO_CAPTURED_BY_DRONE!.webm",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "changes": "11.98-second excerpt resized to 1920x1080, audio excluded; local poster extracted.",
+  "sha256": "c3a20e4d212650a80eb6d07a8c740cd037aaf5fe9f14d5aaa6063af7e785aeef",
+  "webm": {
+    "file": "chicago-aerial.webm",
+    "encoding": "Locally vendored VP9/WebM transcode of the same licensed11.98s city excerpt;1920\u00d71080;audio excluded.",
+    "sha256": "6879d17b4c9fabfe4449eee8135c4e9ee0a826dec5d426222eaa9fd08ccb0f72"
+  }
+}

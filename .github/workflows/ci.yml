@@ -21,6 +21,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - name: Validate product review record (pending gates remain visible)
+        run: node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json
+      - name: Verify product-local exact reviewed frontend scope
+        run: |
+          node --test tests/owner-reviewed-frontend-release.test.mjs
+          node scripts/owner-reviewed-frontend-release.mjs
       - name: Verify tracked component bank exports
         run: node scripts/export-component-bank.mjs --check
       - run: npm test

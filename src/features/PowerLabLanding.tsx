@@ -143,7 +143,9 @@ export function PowerLabBrands() {
       {brands.map(([icon, name]) => (
         <a
           key={name}
-          href={`https://hephzibahbehulah.com/products?brand=${name}`}
+          href={`https://hephzibahbehulah.com/brands/${name.toLowerCase()}`}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={name}
           title={name}
         >
@@ -175,7 +177,7 @@ export function PowerLabCompanyLinks({ locale }: { locale: Locale }) {
     </nav>
   );
 }
-export function PowerLabLanding({
+export function PowerLabLegacyLanding({
   locale,
   onLocale,
   onTheme,
@@ -362,3 +364,5 @@ export function PowerLabLanding({
     </div>
   );
 }
+
+export { PowerLabCinema as PowerLabLanding } from "./PowerLabCinema";

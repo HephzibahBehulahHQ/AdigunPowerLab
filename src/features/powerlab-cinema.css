@@ -1,0 +1,344 @@
+@font-face {
+  font-family: PowerLabCinema;
+  src: url("/assets/fonts/Rajdhani-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+.powerlab-cinema {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #07141e;
+  color: #eefaff;
+  font-family: Arial, sans-serif;
+}
+.powerlab-cinema .cinema-background,
+.powerlab-cinema .cinema-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.powerlab-cinema .cinema-shade {
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #06172150 0%,
+    #04121c35 35%,
+    #04121cc7 100%
+  );
+  pointer-events: none;
+}
+.powerlab-cinema .cinema-header {
+  position: absolute;
+  inset: 14px 18px auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.cinema-logo {
+  display: flex;
+  width: 100px;
+  flex-shrink: 0;
+}
+.cinema-logo img {
+  width: 100%;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.powerlab-cinema .powerlab-company-brands {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.powerlab-cinema .powerlab-company-brands a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #eefaff;
+  font-size: 14px;
+  text-decoration: none;
+}
+.powerlab-cinema .cinema-top-entry {
+  margin-left: auto;
+}
+.powerlab-cinema .cinema-centre {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  max-width: 94vw;
+  background: transparent;
+  padding: 0;
+}
+.powerlab-cinema .cinema-centre h1 {
+  font:
+    600 clamp(2.5rem, 9vw, 9rem)/1 PowerLabCinema,
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: #eefaff;
+  margin: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.powerlab-cinema .cinema-icon {
+  border: 1px solid #536e7c;
+  background: #071d2ad9;
+  color: #eefaff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+.powerlab-cinema .cinema-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.powerlab-cinema .cinema-enter {
+  width: 62px;
+  height: 62px;
+  border-color: #00cadd;
+}
+.powerlab-cinema .cinema-enter svg {
+  width: 30px;
+  height: 30px;
+}
+.powerlab-cinema a:hover,
+.powerlab-cinema button:hover {
+  color: #59e8f4;
+}
+.powerlab-cinema :focus-visible {
+  outline: 3px solid #f1d36d;
+  outline-offset: 3px;
+}
+.powerlab-cinema .cinema-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+.powerlab-cinema .cinema-footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #071b25dc;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.powerlab-cinema .cinema-footer a {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #eefaff;
+  line-height: 24px;
+  min-width: 16px;
+  text-align: center;
+}
+.powerlab-cinema .cinema-dialog {
+  color: #eefaff;
+  background: #071a26f5;
+  border: 1px solid #4d7180;
+  border-radius: 22px;
+  padding: 24px;
+  width: min(900px, 92vw);
+  max-width: 92vw;
+  max-height: 84dvh;
+  overflow: auto;
+  margin: auto;
+  box-shadow: 0 20px 70px #0008;
+  font-size: 16px;
+}
+.cinema-dialog::backdrop {
+  background: #020a1199;
+  backdrop-filter: blur(8px);
+}
+.cinema-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.cinema-dialog h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.cinema-dialog video {
+  display: block;
+  width: 100%;
+  max-height: 65dvh;
+}
+.cinema-dialog input,
+.cinema-dialog select {
+  display: block;
+  margin: 10px 0 20px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #688694;
+  background: #102e3e;
+  color: #fff;
+  border-radius: 9px;
+  font-size: 16px;
+}
+.cinema-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cinema-path {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  border: 1px solid #456574;
+  border-radius: 12px;
+  color: #eafaff;
+  text-decoration: none;
+}
+.cinema-settings > button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px;
+}
+.cinema-dialog a {
+  color: #75edff;
+}
+.cinema-dialog p {
+  line-height: 1.55;
+}
+.cinema-dialog .neutral-lesson {
+  background: #0b2232;
+}
+@media (max-width: 650px) {
+  .powerlab-cinema .cinema-header {
+    inset: 12px 10px auto;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .cinema-logo {
+    width: 60px;
+  }
+  .cinema-logo img {
+    height: 24px;
+  }
+  .powerlab-cinema .powerlab-company-brands {
+    gap: 15px;
+  }
+  .powerlab-cinema .company-brand-name {
+    display: none;
+  }
+  .powerlab-cinema .powerlab-company-brands a {
+    font-size: 14px;
+  }
+  .powerlab-cinema .cinema-top-entry {
+    margin-left: 0;
+    width: 34px;
+    height: 42px;
+  }
+  .powerlab-cinema .cinema-centre {
+    gap: 12px;
+  }
+  .powerlab-cinema .cinema-centre h1 {
+    font-size: clamp(24px, 7vw, 44px);
+  }
+  .powerlab-cinema .cinema-enter {
+    width: 40px;
+    height: 44px;
+  }
+  .powerlab-cinema .cinema-enter svg {
+    width: 24px;
+    height: 24px;
+  }
+  .powerlab-cinema .cinema-dock {
+    gap: 5px;
+    bottom: 67px;
+  }
+  .powerlab-cinema .cinema-dock .cinema-icon {
+    width: 37px;
+    height: 39px;
+  }
+  .powerlab-cinema .cinema-dock svg {
+    width: 18px;
+    height: 18px;
+  }
+  .powerlab-cinema .cinema-footer {
+    gap: 17px;
+    height: 36px;
+  }
+  .powerlab-cinema .cinema-footer a {
+    font-size: 12px;
+    min-width: 12px;
+  }
+  .powerlab-cinema .cinema-dialog {
+    padding: 16px;
+  }
+  .cinema-paths {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 420px) {
+  .powerlab-cinema .cinema-dock {
+    bottom: 48px;
+  }
+  .powerlab-cinema .cinema-dock .cinema-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .powerlab-cinema .cinema-centre h1 {
+    font-size: 48px;
+  }
+  .powerlab-cinema .cinema-header {
+    inset: 6px 12px auto;
+  }
+  .powerlab-cinema .cinema-footer {
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .powerlab-cinema * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.powerlab-cinema .cinema-account:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 12px;
+}

@@ -157,3 +157,9 @@ These instructions remain active wherever they have been configured until explic
 Recover from a fresh checkout and record the result before claiming verified recovery. This instruction does not itself prove backup or recovery works.
 
 Routine updates follow the user's STATUS format with actual changes, tests, estimated hours/minutes, ETA and one next action. Use the pinned [continuation standard](https://github.com/HephzibahBehulahHQ/hb-AI-policy/blob/d42d4e04ac6ab77ebafa1d4fccb724a4dde8d02e/standards/continuation-and-reporting.md). Distinguish saved, synchronized, verified, integrated, deployed and complete.
+
+## Cinematic landing release rule
+
+Use the approved AdigunSPs resting frame: full-screen locally bundled licensed movie, official identity and five optional brand links plus top-right native entry, centered product name/entry, bottom content/media icon dock and slim icon footer. Keep descriptions, actual native learning/canvas and settings behind icons. Preserve the existing Studio/account controller and server trial deadlines. All implementation, media, fonts, licenses and educational content must live in this repository; optional corporate navigation is not a required runtime dependency. Never copy another product’s lesson or claim a generic canvas is native.
+
+The thirteen canonical production gates are copied locally in `scripts/product-release-gate.mjs` and `development/product-release-evidence.json`. CI checks record structure; the publisher checks the exact validated main revision with `--release` and rejects pending/failed gates. This draft’s thirteen gates remain pending. A private review preview is not production approval, and another product’s release exception does not apply here.

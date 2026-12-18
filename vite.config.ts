@@ -15,8 +15,17 @@ export default defineConfig({
               ? walk(join(dir, f.name))
               : [relative("dist", join(dir, f.name)).split(sep).join("/")],
           );
+        // New optional power films load only when selected, not as both formats
+        // during offline installation. Existing native/offline assets stay intact.
+        const optionalPowerFilms = new Set([
+          "assets/cinema/power-generation-niagara.webm",
+          "assets/cinema/power-generation-niagara.mp4",
+          "assets/cinema/power-transmission-substation.webm",
+          "assets/cinema/power-transmission-substation.mp4",
+        ]);
         const files = walk("dist").filter(
-          (f) => !f.endsWith(".map") && f !== "sw.js",
+          (f) =>
+            !f.endsWith(".map") && f !== "sw.js" && !optionalPowerFilms.has(f),
         );
         const version = String(Date.now());
         // This cache contains only our public static build files. Module requests

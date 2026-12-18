@@ -2,6 +2,10 @@
 
 Single-Line Studio keeps the diagram in the remaining screen space. On narrow screens, Diagram settings opens the existing creation, zoom, layout and export controls; Inspect selected object opens the native editable inspector. Close or Escape dismisses either drawer. The native walkthrough remains available under the lower Help & Support disclosure.
 
+## Cinematic landing film choices
+
+On the landing page, open **Settings → Background scene**. The original city default and native Studio film remain available. **Hydroelectric generation** adds real footage of the Robert Moses Niagara power plant; **Substation and transmission** adds real switchyard, transformer and power-line footage. These are documentary background movies, not live readings or output from the neutral-current model. Open **About and credits** for creators, sources and Pexels licensing. Both formats and posters are bundled locally. Play/pause, native learning, search and workspace/account actions keep their existing behaviour.
+
 ## Landing and Studio
 
 The home page includes a real three-phase current experiment. Select a case or edit the phase currents to compare the neutral phasor and result. Its JSON report is separate from your customer project. **Open Studio →** opens the existing Single-Line Studio. **POWERGRID LAB**, Loads and Reports open their native workspaces. Browser Back and Forward retain the normal routes; `#studio` is also supported.
@@ -10,11 +14,11 @@ All five brand icons remain beside the company mark on phones. Open the existing
 
 The landing is free. On the public product, entering Studio starts the existing four-minute trial. Leaving or reloading does not replace the server deadline. When it ends, use your PowerLab account to continue; your local project is retained.
 
-On the public site, select **Account** in the top bar to open sign-in. On a narrow screen, the person icon next to **POWERGRID LAB** opens the same form.
+On the cinematic landing, open the **Settings** icon, then **Account**. Studio retains its original Account control and authentication flow.
 
 ## POWERGRID LAB — Milestone 1
 
-Select **POWERGRID LAB →** at the right side of the top bar or open the exact address `#POWERGRID`. Refresh keeps the lab open; browser Back and Forward follow route changes. This workspace uses a separate versioned local save and does not edit the active customer project. Its schematic follows generation → step-up transformer → transmission → step-down transformer → distribution → consumer.
+On the landing, select the **Explore workspaces** icon, then **POWERGRID LAB**; inside Studio, use the existing POWERGRID control or open the exact address `#POWERGRID`. Refresh keeps the lab open; browser Back and Forward follow route changes. This workspace uses a separate versioned local save and does not edit the active customer project. Its schematic follows generation → step-up transformer → transmission → step-down transformer → distribution → consumer.
 
 In **Why step up voltage?**, edit transmitted real power, power factor, per-phase line resistance, and the two transmission voltages. The instrument cards recalculate three-phase line current, resistive line loss, loss share and power remaining after the modeled line loss. Save stores the experiment in this browser; JSON and CSV downloads contain the actual entered values and computed readings. Re-entering the lab restores the last saved experiment.
 
@@ -564,3 +568,9 @@ The home page keeps the native three-phase phasors, all three current fields, pr
 The footer workspace-reference button also opens the actual native Studio film with English captions and an MP4 download. It records the production Engineering Toolbox T01 worksheet: 230 V / 23 Ω gives 10 A; changing resistance to 46 Ω gives 5 A, followed by a real JSON result export. The complete 1440×900 native viewport and actual pointer actions are preserved. No narration is claimed. The existing diagram presentation remains supplementary.
 
 On phones, open navigation to reach native **Search** and **Theme** controls. Search uses the existing command, tool and project-load results and opens real worksheets. On laptops, use header Search and Settings → Theme. Language and theme preferences persist between the home page and Studio and on reload. Account continues to use the product's existing authorised session flow; these controls do not replace authentication or modify engineering data.
+
+## Cinematic landing review
+
+The full-screen locally bundled film has five optional corporate brand links, top and central native Studio entry, a bottom icon dock and icon footer. Hover or focus an icon for its accessible label. The dock opens the actual three-phase neutral experiment, the native product film, workspace search, background playback, workspace destinations, Settings and credits. Settings selects English, German, Yoruba or Nigerian Pidgin, changes theme and chooses city or native Studio footage. Detailed content stays in dialogs; Escape or Close returns to the uncluttered entrance. Reduced motion starts the background paused. `?cinema=0` retains the previous educational landing.
+
+The lesson uses the existing native model and isolated JSON export; it does not edit the customer project or certify electrical installations. Corporate links are optional outbound navigation, not runtime dependencies. All runtime code, assets, fonts, media and license files belong to this repository.

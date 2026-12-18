@@ -1,0 +1,285 @@
+{
+  "product": "AdigunPowerLab",
+  "purpose": "Electricalpowergeneration,substation,transmission documentary backgrounds; not model output, current conditions or live telemetry.",
+  "preservedDefault": "city",
+  "preservedExistingScenes": [
+    "city",
+    "native"
+  ],
+  "licenseReference": "Pexels-license-reference.txt",
+  "films": [
+    {
+      "id": "power-generation-niagara",
+      "title": "Footage Of Robert Moses Niagara Power Plant",
+      "description": "Aerial footage capturing the grandeur of a hydroelectric power station.",
+      "creator": "CityXcape",
+      "creatorPage": "https://www.pexels.com/@cityxcape-1143586/",
+      "sourcePage": "https://www.pexels.com/video/footage-of-robert-moses-niagara-power-plant-6419222/",
+      "license": "Pexels License (free stock footage; not Creative Commons or open-source)",
+      "duration": 14,
+      "tags": [
+        "Aerial Shot",
+        "Aerial View",
+        "Clean Energy",
+        "Dam Structure",
+        "Daylight",
+        "Electric Grid",
+        "Electricity",
+        "Energy Facility",
+        "Energy Production",
+        "Engineering",
+        "Environmentally Friendly",
+        "Geography",
+        "Green Energy",
+        "Hydro Station",
+        "Hydroelectric",
+        "Hydropower",
+        "Hydropower System",
+        "Industrial",
+        "Infrastructure",
+        "Large Scale",
+        "Lewiston",
+        "Niagara",
+        "Niagara River",
+        "North America",
+        "Outdoors",
+        "Power Plant",
+        "Power Source",
+        "Renewable Energy",
+        "River",
+        "Robert Moses",
+        "Sustainability",
+        "Sustainable Technology",
+        "Technology",
+        "Tourism",
+        "United States",
+        "Water",
+        "Water Dam",
+        "Water Reservoir"
+      ],
+      "downloadedSourceURL": "https://videos.pexels.com/video-files/6419222/6419222-hd_1920_1080_30fps.mp4",
+      "downloadedSourceFile": "pexels-6419222-original.mp4",
+      "downloadedSourceBytes": 9684897,
+      "downloadedSourceSHA256": "df80e046f3c957eb786223e923d139247b69021b9de5aac2b1ea81553974a588",
+      "licenseURL": "https://www.pexels.com/license/",
+      "sourcePageSnapshot": "pexels-6419222-source.html",
+      "sourceLicenseIdentifier": "Pexels",
+      "licenseSnapshot": "pexels-license.html",
+      "licenseFacts": [
+        "All photos and videos on Pexels are free to use.",
+        "You can modify the photos and videos from Pexels.",
+        "Official licence explicitly lists use on a website, blog or app.",
+        "Do not imply endorsement; do not redistribute/sell on stock or wallpaper platforms; do not use footage as a trademark."
+      ],
+      "adaptation": {
+        "startSeconds": 0,
+        "durationSeconds": 12,
+        "operations": "Silent12s excerpt of official downloaded1920x1080 derivative. Original full frame retained; no crop, generated imagery, overlays, simulated metrics or camera interpolation. Encoded locally as VP9/WebM+H264/MP4. Source audio removed.",
+        "width": 1920,
+        "height": 1080
+      },
+      "visualReview": {
+        "method": "Viewed high-resolution poster and contact sheet sampling source every5seconds. Root reviewed/approved specific generation/distribution subjects and clean wide composition.",
+        "contactSheet": "pexels-6419222-contact.jpg",
+        "content": "Actual hydroelectric generation infrastructure at Robert Moses Niagara Power Plant.",
+        "scope": "Licensed real footage for atmosphere. No claim that AdigunPowerLab controls this plant/grid or displays measurements from it. Substation location is not inferred."
+      },
+      "files": [
+        {
+          "file": "power-generation-niagara.webm",
+          "bytes": 4695602,
+          "sha256": "2b45ac0b0fa693147ec397423b1baa7a1550d48b820a9519b645237147f33c48",
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "vp9",
+                "width": 1920,
+                "height": 1080
+              }
+            ],
+            "format": {
+              "duration": "12.012000"
+            }
+          }
+        },
+        {
+          "file": "power-generation-niagara.mp4",
+          "bytes": 4473246,
+          "sha256": "cea86abcce22e076d95bca60ce6b6201bea270f8b2148cd0389d46a9532fdb10",
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "h264",
+                "width": 1920,
+                "height": 1080
+              }
+            ],
+            "format": {
+              "duration": "12.012000"
+            }
+          }
+        },
+        {
+          "file": "power-generation-niagara.jpg",
+          "bytes": 362382,
+          "sha256": "37f755e229c8dda4e19658041142ef18934a842b0609f03013052759f99464a9"
+        }
+      ],
+      "preparedAt": "2026-12-18T00:03:17.081800+00:00",
+      "product": "AdigunPowerLab",
+      "adaptedFilesBundledLocally": true,
+      "runtimeExternalDependency": false,
+      "productFiles": [
+        "power-generation-niagara.webm",
+        "power-generation-niagara.mp4",
+        "power-generation-niagara.jpg"
+      ]
+    },
+    {
+      "id": "power-transmission-substation",
+      "title": "Aerial View on Power Station",
+      "description": "High angle drone shot of a power station showcasing energy infrastructure.",
+      "creator": "Thanh Văn",
+      "creatorPage": "https://www.pexels.com/@thanh-van-66738811/",
+      "sourcePage": "https://www.pexels.com/video/aerial-view-on-power-station-10416553/",
+      "license": "Pexels License (free stock footage; not Creative Commons or open-source)",
+      "duration": 60,
+      "tags": [
+        "Aerial",
+        "Alternative Energy",
+        "Carbon Footprint",
+        "Clean Energy",
+        "Climate Change",
+        "Drone Shot",
+        "Earth Day",
+        "Electric Field",
+        "Electric Supply",
+        "Electric Towers",
+        "Electricity",
+        "Electricity Distribution",
+        "Electricity Generator",
+        "Electricity Provider",
+        "Energy",
+        "Energy Efficiency",
+        "Energy Policy",
+        "Energy Production",
+        "Energy Sector",
+        "Engineering",
+        "Environment",
+        "Fossil Fuels",
+        "Green Technology",
+        "Grid",
+        "Grid Management",
+        "High Voltage",
+        "Industrial Area",
+        "Industry",
+        "Infrastructure",
+        "Maintenance",
+        "Non Renewable Energy",
+        "Outdoors",
+        "Power Grid",
+        "Power Station",
+        "Pylons",
+        "Renewable Energy",
+        "Renewables",
+        "Rural",
+        "Safety",
+        "Smart Grid",
+        "Solar Power",
+        "Substation",
+        "Sustainability",
+        "Technology",
+        "Technology Innovation",
+        "Transformers",
+        "Transmission Lines",
+        "Utility Services",
+        "Wind Power"
+      ],
+      "downloadedSourceURL": "https://videos.pexels.com/video-files/10416553/10416553-hd_1920_1080_25fps.mp4",
+      "downloadedSourceFile": "pexels-10416553-original.mp4",
+      "downloadedSourceBytes": 41077917,
+      "downloadedSourceSHA256": "c4094b93e3d717062f94ec78aa3051bb976dfa8287aef21427a2f921ad4f00ba",
+      "licenseURL": "https://www.pexels.com/license/",
+      "sourcePageSnapshot": "pexels-10416553-source.html",
+      "sourceLicenseIdentifier": "Pexels",
+      "licenseSnapshot": "pexels-license.html",
+      "licenseFacts": [
+        "All photos and videos on Pexels are free to use.",
+        "You can modify the photos and videos from Pexels.",
+        "Official licence explicitly lists use on a website, blog or app.",
+        "Do not imply endorsement; do not redistribute/sell on stock or wallpaper platforms; do not use footage as a trademark."
+      ],
+      "adaptation": {
+        "startSeconds": 12,
+        "durationSeconds": 12,
+        "operations": "Silent12s excerpt of official downloaded1920x1080 derivative. Original full frame retained; no crop, generated imagery, overlays, simulated metrics or camera interpolation. Encoded locally as VP9/WebM+H264/MP4. Source audio removed.",
+        "width": 1920,
+        "height": 1080
+      },
+      "visualReview": {
+        "method": "Viewed high-resolution poster and contact sheet sampling source every5seconds. Root reviewed/approved specific generation/distribution subjects and clean wide composition.",
+        "contactSheet": "pexels-10416553-contact.jpg",
+        "content": "Actual electrical substation, transformer bays, transmission towers and distribution-grid infrastructure in a wide aerial view.",
+        "scope": "Licensed real footage for atmosphere. No claim that AdigunPowerLab controls this plant/grid or displays measurements from it. Substation location is not inferred."
+      },
+      "files": [
+        {
+          "file": "power-transmission-substation.webm",
+          "bytes": 8803523,
+          "sha256": "8b36968e3c042af8efabc83c6b057c709aa6f3d9d8770df3c35ff6c23fe7b34d",
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "vp9",
+                "width": 1920,
+                "height": 1080
+              }
+            ],
+            "format": {
+              "duration": "12.000000"
+            }
+          }
+        },
+        {
+          "file": "power-transmission-substation.mp4",
+          "bytes": 7781679,
+          "sha256": "3c5f295c283a7bde3249834ae744d474c816bedfbcc1fdcafee5f37e6b1e316d",
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "h264",
+                "width": 1920,
+                "height": 1080
+              }
+            ],
+            "format": {
+              "duration": "12.000000"
+            }
+          }
+        },
+        {
+          "file": "power-transmission-substation.jpg",
+          "bytes": 399624,
+          "sha256": "3ac2368aa06a0315e4d57d86484d43acc5dd51c1df21dbd0ce3acf8b36fa3cef"
+        }
+      ],
+      "preparedAt": "2026-12-18T00:04:41.164514+00:00",
+      "product": "AdigunPowerLab",
+      "adaptedFilesBundledLocally": true,
+      "runtimeExternalDependency": false,
+      "productFiles": [
+        "power-transmission-substation.webm",
+        "power-transmission-substation.mp4",
+        "power-transmission-substation.jpg"
+      ]
+    }
+  ]
+}

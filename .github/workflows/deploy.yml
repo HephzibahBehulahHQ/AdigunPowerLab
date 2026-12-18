@@ -82,6 +82,13 @@ jobs:
             await core.summary.addHeading('Verified publication source')
               .addRaw(`Commit: ${sha}\n\nValidation: ${run.html_url}\n\nArtifact: ${matches[0].id}\n`)
               .write();
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.validation.outputs.sha }}
+      - name: Enforce strict records and exact owner-delegated frontend scope
+        run: |
+          node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json --report
+          node scripts/owner-reviewed-frontend-release.mjs
       - name: Download the exact artifact that passed all repository gates
         uses: actions/download-artifact@v4
         with:

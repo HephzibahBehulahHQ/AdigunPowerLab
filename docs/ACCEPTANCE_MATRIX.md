@@ -9,6 +9,7 @@
 | Visible five-brand identity and official footer | Actual phone/laptop geometry exercised; final visual/asset acceptance remains required |
 | Four-minute trial begins only on Studio entry | Existing signed server lease unchanged; three native UI lifecycle tests pass |
 | Preserve native engineering models, customer data and independent deployment |511 native unit tests pass; no provider/configuration/route/binding changes |
+| Purpose-specific background films | Optional real hydro generation and substation/transmission footage, own licensed media; original city/native defaults preserved; preview/source and decode checks required |
 | Production publication | Pending required CI and existing sole publisher/live stamp verification |
 
 
@@ -552,3 +553,12 @@ The existing native T28 phasors, presets, three current inputs, readings and JSO
 ### Owner language/theme/account/search addition
 
 Landing language and theme must change the supported interface and actual palette and persist through reload/navigation. Native Studio retains language, actual account/session flow and meaningful command/tool/project search; theme remains in Settings, with Search/Theme utilities reachable through phone navigation. Desktop/mobile persistence and real T01 search-result tests pass locally. Actual server trial expiry/no renewal was verified; owner-authenticated flows remain unverified. Exact-head checks and live release acceptance remain pending.
+
+## Cinematic entrance private review
+
+| Scope | Candidate behavior | Acceptance boundary |
+| --- | --- | --- |
+| Approved visual frame | Top identity/brand links and entry; central name/entry; icon dock/footer | Desktop/phone/landscape local geometry checked; owner preview review required |
+| Native teaching | Existing neutral engine/phasors/JSON behind icon | Fixed-neutral RMS teaching model only; no customer project mutation |
+| Standalone runtime | Local product code/video/fonts/credits | Optional corporate navigation only; no required cross-product runtime requests |
+| Existing Studio/account | Original routes/controller retained | Real-account save/reopen/cross-user checks and production approval pending |
