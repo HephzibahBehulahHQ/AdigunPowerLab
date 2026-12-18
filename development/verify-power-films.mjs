@@ -70,19 +70,22 @@ try {
     );
     assert.equal(
       await p.locator(".cinema-background").getAttribute("data-scene"),
-      "city",
+      "hydro-generation",
     );
     assert.equal(
       await p.locator(".cinema-background source").first().getAttribute("src"),
-      "./assets/cinema/chicago-aerial.webm",
+      "./assets/cinema/power-generation-niagara.webm",
     );
     await p.screenshot({
       path: `/tmp/powerlab-preserved-default-${width}-${height}.png`,
     });
-    assert.deepEqual(
-      newRequests,
-      [],
-      "New documentary movies are not requested before selection",
+    assert.ok(
+      newRequests.length > 0,
+      "Fresh visits load the power-generation movie",
+    );
+    assert.ok(
+      newRequests.every((url) => url.includes("power-generation-niagara")),
+      "Unselected transmission movie is not requested",
     );
     for (const locale of ["en", "de", "yo", "pcm"]) {
       await p.locator(".cinema-dock button").nth(5).click();
@@ -202,7 +205,13 @@ try {
     );
     await p.locator(".cinema-dock button").nth(5).click();
     await p.locator(".cinema-settings select").nth(1).selectOption("city");
-    await p.locator(".cinema-dialog-top button").click();
+    await p.reload();
+    await p.locator(".powerlab-cinema").waitFor();
+    assert.equal(
+      await p.locator(".cinema-background").getAttribute("data-scene"),
+      "city",
+      "Explicit city selection survives reload",
+    );
     assert.deepEqual(outside, []);
     await ctx.close();
     console.log(`PASS power film choices ${width}x${height}`);

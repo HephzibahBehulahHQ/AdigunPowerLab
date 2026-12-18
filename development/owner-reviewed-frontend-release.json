@@ -1,8 +1,8 @@
 {
   "product": "AdigunPowerLab",
   "authorization": "owner-delegated-root-approved-powerlab-cinematic-and-power-films-v1",
-  "instruction": "Owner delegates approval to root for rule-compliant individual product releases. Root reviewed actual desktop/phone footage/layout and approved these directly relevant optional real hydro generation and substation/transmission films, preserving original city default, native film and all native engineering/account features. Only this exact reviewed frontend/media source is authorized; incomplete account/backend/privacy outcomes remain pending. No other product authorization is copied.",
-  "reviewedAt": "2026-12-18T00:13:48.131Z",
+  "instruction": "Owner delegates approval to root for rule-compliant individual product releases. Root reviewed actual desktop/phone footage/layout and approved these directly relevant optional real hydro generation and substation/transmission films, with root’s expressly approved final correction: fresh unconfigured visits start with real hydro generation, explicit saved scene choices persist, and city/native films plus all native engineering/account features remain available. Only this exact reviewed frontend/media source is authorized; incomplete account/backend/privacy outcomes remain pending. No other product authorization is copied.",
+  "reviewedAt": "2026-12-18T00:36:31.915Z",
   "reviewedPrivateURL": "https://adigunpowerlab-cinematic-preview-20261217.balancedgnat256.chatgpt.site/",
   "priorReviewedPrivatePackage": "0fae1384d5a9fbf4b03a0dec5bf87dd5178a6a0b",
   "priorSourceCommit": "3055111dc1a3e147d680bcfdb4abd994d1cdd5a0",
@@ -15,7 +15,7 @@
     "development/cinematic-verification.json"
   ],
   "scope": "PowerLab frontend and optional documentary power films only; original native neutral-current/phasor engine, Studio/account/backend/customer state unchanged. No live telemetry, generation-model, hardware or account-service certification.",
-  "sourceDigest": "16764a22b429013ebe872c9128724818b7418f29513cb56c784c8bc7639e99fc",
+  "sourceDigest": "c6f253c2a070916411ce25d78c80c27ee79ed15ad6daf9e38c0886a76e97bcbe",
   "files": [
     ".github/workflows/ci.yml",
     ".github/workflows/deploy.yml",

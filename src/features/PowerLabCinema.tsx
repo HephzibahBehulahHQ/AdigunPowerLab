@@ -153,7 +153,20 @@ export function PowerLabCinema(props: Props) {
   const [panel, setPanel] = useState(1),
     [query, setQuery] = useState(""),
     [playing, setPlaying] = useState(false),
-    [scene, setScene] = useState("city");
+    [scene, setScene] = useState(() => {
+      try {
+        const saved = localStorage.getItem("powerlab-cinema-scene");
+        return [
+          "city",
+          "native",
+          ...powerFilmScenes.map((film) => film.id),
+        ].includes(saved ?? "")
+          ? saved!
+          : "hydro-generation";
+      } catch {
+        return "hydro-generation";
+      }
+    });
   const native = scene === "native";
   const powerFilm = powerFilmScenes.find((film) => film.id === scene);
   useEffect(() => {
@@ -386,7 +399,15 @@ export function PowerLabCinema(props: Props) {
               <select
                 aria-label={c[15]}
                 value={scene}
-                onChange={(e) => setScene(e.target.value)}
+                onChange={(e) => {
+                  const choice = e.target.value;
+                  setScene(choice);
+                  try {
+                    localStorage.setItem("powerlab-cinema-scene", choice);
+                  } catch {
+                    /* Storage may be disabled; selection still works. */
+                  }
+                }}
               >
                 <option value="city">{c[13]}</option>
                 <option value="native">{c[14]}</option>
