@@ -1,8 +1,11 @@
 import "./product-account.css";
+import { selectVerifiedOwner, currentOwnerScope } from "./storage/ownerScope";
 
-async function accountRequest(data) {
+async function accountRequest(data, signal) {
   const response = await fetch("/api/account", {
     method: "POST",
+    credentials: "same-origin",
+    signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
@@ -80,6 +83,47 @@ export function mountProductAccount(accountButton) {
   let enteredStudio = false;
   let manualDialog = false;
   let requestRevision = 0;
+  let challengeId = null;
+  let controller = null;
+  const peer =
+    typeof BroadcastChannel === "function"
+      ? new BroadcastChannel("adigunpowerlab-identity-v3")
+      : null;
+  const denyKey = "adigunpowerlab/logout-denied-v3";
+  const denied = () => {
+    try {
+      return localStorage.getItem(denyKey) === "1";
+    } catch {
+      return true;
+    }
+  };
+  const markDenied = (value) => {
+    try {
+      if (value) localStorage.setItem(denyKey, "1");
+      else localStorage.removeItem(denyKey);
+    } catch {
+      /* Current document is still cleared. */
+    }
+  };
+  function invalidate(clearOwner = false) {
+    requestRevision++;
+    controller?.abort();
+    controller = null;
+    challengeId = null;
+    password.value = "";
+    code.value = "";
+    if (clearOwner) {
+      signedIn = false;
+      selectVerifiedOwner(null, true);
+    }
+  }
+  function clearPrivateWorkspace() {
+    invalidate(true);
+    clearTimeout(timer);
+    workspace.inert = inStudio();
+    setVerification(false);
+  }
+
   const inStudio = () => Boolean(document.querySelector(".app"));
 
   function setVerification(active) {
@@ -108,7 +152,21 @@ export function mountProductAccount(accountButton) {
 
   function updateAccess(result) {
     clearTimeout(timer);
-    signedIn = result.step === "signed-in";
+    const incomingSignedIn = result.step === "signed-in";
+    if (incomingSignedIn) {
+      if (
+        !result.user ||
+        result.user.is_anonymous !== false ||
+        typeof result.user.id !== "string" ||
+        !result.user.id ||
+        !Number.isInteger(result.remainingMs) ||
+        result.remainingMs <= 0 ||
+        result.remainingMs > 8 * 60 * 60_000
+      )
+        throw new Error("Unverified owner identity");
+      selectVerifiedOwner(result.user.id);
+    } else if (currentOwnerScope().userId) selectVerifiedOwner(null, true);
+    signedIn = incomingSignedIn;
     if (typeof result.trialAvailable === "boolean")
       trialAvailable = result.trialAvailable;
     const remaining = Number(result.remainingMs) || 0;
@@ -131,20 +189,27 @@ export function mountProductAccount(accountButton) {
   }
 
   async function run(button, operation) {
-    requestRevision++;
+    invalidate();
+    const revision = requestRevision;
+    controller = new AbortController();
+    const signal = controller.signal;
+    const valid = () => revision === requestRevision && !signal.aborted;
     button.disabled = true;
     try {
-      await operation();
+      await operation({ signal, valid });
     } catch (error) {
-      message.textContent =
-        errors[error.message] || "Account service unavailable. Try again.";
+      if (valid())
+        message.textContent =
+          errors[error.message] || "Account service unavailable. Try again.";
     } finally {
-      button.disabled = false;
+      if (valid()) button.disabled = false;
     }
   }
 
   workspace.inert = inStudio();
   mode.addEventListener("change", () => {
+    invalidate();
+    setVerification(false);
     password.autocomplete =
       mode.value === "sign-in" ? "current-password" : "new-password";
   });
@@ -154,20 +219,43 @@ export function mountProductAccount(accountButton) {
     launcher.addEventListener("click", showAccount);
     syncRoute();
   }
-  async function refreshAccess(startTrial) {
-    const revision = ++requestRevision;
+  async function refreshAccess(startTrial, revalidate = false) {
+    invalidate();
+    const revision = requestRevision;
+    controller = new AbortController();
+    if (revalidate) {
+      clearTimeout(timer);
+      signedIn = false;
+      selectVerifiedOwner(null, true);
+      workspace.inert = inStudio();
+    }
+    if (denied() && !startTrial) {
+      updateAccess({ step: "guest", remainingMs: 0 });
+      return;
+    }
     try {
       const result = await accountRequest(
-        startTrial ? { step: "guest", allowStart: true } : { step: "guest" },
+        revalidate
+          ? { step: "session" }
+          : startTrial
+            ? { step: "guest", allowStart: true }
+            : { step: "guest" },
+        controller.signal,
       );
-      if (revision === requestRevision) updateAccess(result);
+      if (revision !== requestRevision) return;
+      if (denied() && result.step === "signed-in") {
+        updateAccess({ step: "guest", remainingMs: 0 });
+        return;
+      }
+      updateAccess(result);
     } catch {
       if (revision !== requestRevision) return;
+      clearPrivateWorkspace();
       message.textContent = "Account service unavailable. Try again.";
-      workspace.inert = inStudio();
       if (inStudio()) showAccount(false);
     }
   }
+
   function syncRoute() {
     if (!inStudio()) {
       enteredStudio = false;
@@ -183,58 +271,108 @@ export function mountProductAccount(accountButton) {
   mountedAccount = { bindButton };
   window.addEventListener("hashchange", syncRoute);
   bindButton(accountButton);
-  close.addEventListener("click", () => dialog.close());
+  close.addEventListener("click", () => {
+    invalidate();
+    setVerification(false);
+    dialog.close();
+  });
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
+    else {
+      invalidate();
+      setVerification(false);
+    }
   });
   restart.addEventListener("click", () => {
+    invalidate();
     setVerification(false);
     message.textContent = "";
     email.focus();
   });
   guest.addEventListener("click", () =>
-    run(guest, async () => {
-      const result = await accountRequest({ step: "guest", allowStart: true });
+    run(guest, async ({ signal, valid }) => {
+      const result = await accountRequest(
+        { step: "guest", allowStart: true },
+        signal,
+      );
+      if (!valid()) return;
       trialAvailable = false;
-      if (!result.remainingMs)
-        message.textContent = "Your guest trial ended. Sign in to continue.";
+      if (result.step === "signed-in" && denied()) return;
       updateAccess(result);
     }),
   );
-  signout.addEventListener("click", () =>
-    run(signout, async () => {
-      await accountRequest({ step: "sign-out" });
-      updateAccess(await accountRequest({ step: "guest" }));
-    }),
-  );
+  signout.addEventListener("click", () => {
+    markDenied(true);
+    clearPrivateWorkspace();
+    peer?.postMessage({ type: "identity-changed" });
+    showAccount(false);
+    void run(signout, async ({ signal, valid }) => {
+      const result = await accountRequest({ step: "sign-out" }, signal);
+      if (valid() && result.step !== "signed-out")
+        throw new Error("Sign out failed");
+    });
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    void run(submit, async () => {
-      if (!verifying) {
-        await accountRequest({
-          step: "begin",
-          mode: mode.value,
-          email: email.value,
-          password: password.value,
-        });
+    const attemptChallenge = challengeId;
+    const attemptCode = code.value;
+    const credentials = {
+      mode: mode.value,
+      email: email.value,
+      password: password.value,
+    };
+    const wasVerifying = verifying;
+    void run(submit, async ({ signal, valid }) => {
+      if (!wasVerifying) {
+        const result = await accountRequest(
+          { step: "begin", ...credentials },
+          signal,
+        );
+        if (!valid()) return;
+        if (typeof result.challengeId !== "string" || !result.challengeId)
+          throw new Error("Missing email challenge");
+        challengeId = result.challengeId;
         setVerification(true);
         message.textContent = "Enter the code sent to your email.";
         return;
       }
-      const result = await accountRequest({ step: "verify", code: code.value });
+      if (!attemptChallenge) throw new Error("email-code-request-required");
+      const result = await accountRequest(
+        { step: "verify", code: attemptCode, challengeId: attemptChallenge },
+        signal,
+      );
+      if (!valid()) return;
       setVerification(false);
       mode.value = "sign-in";
-      mode.dispatchEvent(new Event("change"));
+      password.autocomplete = "current-password";
       if (result.step === "signed-in") {
-        message.textContent = "";
         updateAccess(result);
-      } else {
+        markDenied(false);
+        message.textContent = "";
+        peer?.postMessage({ type: "identity-changed" });
+      } else
         message.textContent =
           result.step === "registered"
-            ? "Account verified. Sign in with your password and a new email code."
-            : "Password updated. Sign in with your new password and email code.";
-      }
+            ? "Account created and verified. Sign in with your password and a fresh email code."
+            : "Password updated. Sign in with your new password and a fresh email code.";
     });
+  });
+  peer?.addEventListener("message", () => {
+    clearPrivateWorkspace();
+    void refreshAccess(false, true);
+  });
+  window.addEventListener("pagehide", () => clearPrivateWorkspace());
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) void refreshAccess(false, true);
+  });
+  window.addEventListener("focus", () => {
+    if (signedIn) void refreshAccess(false, true);
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === denyKey && event.newValue === "1") {
+      clearPrivateWorkspace();
+      showAccount(false);
+    }
   });
   if (!inStudio()) void refreshAccess(false);
 }

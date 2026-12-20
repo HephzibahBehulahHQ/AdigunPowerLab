@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useSyncExternalStore } from "react";
+import { currentOwnerScope, subscribeOwnerScope } from "./storage/ownerScope";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
@@ -38,13 +39,24 @@ const productAccountsEnabled =
   location.hostname === "adigunpowerlab.hephzibahbehulah.com" ||
   import.meta.env.VITE_PRODUCT_ACCOUNTS === "true";
 
-createRoot(document.getElementById("root")!).render(
-  <Boundary>
+function OwnedApplication() {
+  const owner = useSyncExternalStore(
+    subscribeOwnerScope,
+    currentOwnerScope,
+    currentOwnerScope,
+  );
+  return (
     <App
+      key={owner.instance}
       accountLauncherRef={
         productAccountsEnabled ? mountProductAccount : undefined
       }
     />
+  );
+}
+createRoot(document.getElementById("root")!).render(
+  <Boundary>
+    <OwnedApplication />
   </Boundary>,
 );
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

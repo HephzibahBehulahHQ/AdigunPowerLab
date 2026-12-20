@@ -1,3 +1,7 @@
+## Account rollout checkpoint — native identity wiring (not released)
+
+The account controller now requires the real verified UID, binds every native React workspace to an immutable account scope, sends the exact email challenge nonce, invalidates late auth responses, and clears memory/transactions before logout, cross-tab denial, and back/forward restoration. Fresh sign-in is separate from registration. No guest drafts are silently assigned. Root is independently preparing the additive cloud/profile SQL. This checkpoint is not a production or privacy certification: native browser/controller regressions, four-locale account copy, explicit guest recovery, real cloud/profile UI and full release gates are still outstanding. Dependencies were deliberately reduced to Playwright/Prettier to free shared disk; reinstall before type/build/full unit checks.
+
 ## Account isolation — 20 December 2026 WIP, not released
 
 The account rollout is being implemented independently of the cinematic-only approval. The candidate adds immutable owner-scoped browser databases and project-operation handles, document-only guests, quarantine of unassigned historical databases, and a real verified-subject/nonce-bound durable Worker session. The native client is not yet fully connected to the new protocol. No private cloud project/profile feature is claimed complete and no deployment is authorized by the old frontend record.
@@ -20,13 +24,11 @@ Optional real hydroelectric-generation and substation/transmission background fi
 
 Focused desktop/phone/landscape interaction checks, native balanced/one-phase results and actual download passed; typecheck/build passed. Production merge/publication and thirteen manual/backend release gates remain pending. No real-account/cross-user privacy claim is made from local browser checks. See `development/cinematic-verification.json` and `docs/CINEMATIC_LANDING.md`.
 
-
 ## Native landing and fixed Studio — current review candidate
 
 The root now provides a distinct educational landing around the existing three-phase neutral experiment, with working links to the original grid, single-line diagram, loads and reports routes. `#studio` aliases the existing `#/diagram`; no customer project or numerical model is replaced. Both routes use the verified mark, five visible brand links and official company/contact/social destinations. Phone navigation uses a bounded header and the existing native sidebar.
 
 The native account controller is reused once across header changes: the landing checks existing status without starting a trial or locking the page; Studio entry requests the existing signed four-minute server lease. Returning to the landing leaves it free; reentry rechecks the same server deadline. Existing verification, sign-in and project state remain intact. Three native production-host browser tests pass, including actual320px brand/account/grid controls and single-controller routing;511 native tests, typecheck and formatting pass. Required CI, expanded final visual/warm-cache and live publication acceptance remain pending.
-
 
 ## Three-phase neutral teaching experiment — review candidate
 
@@ -113,7 +115,6 @@ The Account icon fix merged in PR #270. The public hostname still served the old
 ## Backup restore acceptance correction
 
 Combined-cycle main validation run 44941752932 stopped before publication when the backup browser test raced the automatic transition from Settings to Overview. A focused test correction now waits for the restored project to open, then inspects the recovered transmission case.
-
 
 Date: 15 November 2026. Owner: Hephzibah Behulah.
 
@@ -376,7 +377,6 @@ PR #103 merged as `5270b8f413eaab814b942aac07bd41253ac08da5`; candidate [run 436
 ## Spatial and single-line selection synchronization — deployed 15 November 2026
 
 PR [#110](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/110) merged as `e29207671c11ed1e1ce7b587d86c2be5a77cec9f`. Candidate validation [run 43713873103](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43713873103) and exact-main validation [run 43714392561](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43714392561) passed. Pages publication [run 43714986294](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43714986294) succeeded for the merged SHA; artifact 14162156390. Browser coverage verifies selection carries between the single-line diagram and the perspective project graph, with the shared inspector following the selected object. It also verifies project export from the current view. This is synchronization for the existing perspective SVG graph; it is not a physical station-scale 3D scene or synchronized physical cutaway. Milestone 4 remains partial, with physical 3D scenes and performance/accessibility verification open. The custom domain could not be independently loaded from this environment after deployment; GitHub Pages workflow and artifact are the deployment evidence.
-
 
 ## Navigable PowerGrid station model — candidate (16 November 2026)
 
