@@ -1,3 +1,4 @@
+import { ownerStorage } from "../storage/ownerScope";
 import { useContext, useMemo, useState } from "react";
 import { Download, Save, RotateCcw, Sun } from "lucide-react";
 import {
@@ -327,11 +328,12 @@ function saveFile(name: string, type: string, content: string) {
 }
 
 export function PvPerformanceExperiment() {
+  const [privateStorage] = useState(() => ownerStorage());
   const locale = useContext(LanguageContext);
   const copy = (message: string) => pvTranslate(message, locale);
   const [inputs, setInputs] = useState<PvCase>(
     () =>
-      readInputs(localStorage.getItem(INPUT_KEY)) ??
+      readInputs(privateStorage.getItem(INPUT_KEY)) ??
       DEFAULT_PV_PERFORMANCE_INPUTS,
   );
   const [selectedModuleId, setSelectedModuleId] = useState(
@@ -346,7 +348,7 @@ export function PvPerformanceExperiment() {
         inputs.powerTemperatureCoefficientPerC,
   );
   const [reference, setReference] = useState<PvPerformanceInputs | null>(() =>
-    readInputs(localStorage.getItem(REFERENCE_KEY)),
+    readInputs(privateStorage.getItem(REFERENCE_KEY)),
   );
   const [saved, setSaved] = useState(false);
   const errors = useMemo(() => validatePvPerformanceInputs(inputs), [inputs]);
@@ -586,7 +588,7 @@ export function PvPerformanceExperiment() {
           className="button"
           disabled={!result}
           onClick={() => {
-            localStorage.setItem(REFERENCE_KEY, JSON.stringify(inputs));
+            privateStorage.setItem(REFERENCE_KEY, JSON.stringify(inputs));
             setReference(inputs);
           }}
         >
@@ -597,7 +599,7 @@ export function PvPerformanceExperiment() {
           className="button"
           disabled={errors.length > 0}
           onClick={() => {
-            localStorage.setItem(INPUT_KEY, JSON.stringify(inputs));
+            privateStorage.setItem(INPUT_KEY, JSON.stringify(inputs));
             setSaved(true);
           }}
         >

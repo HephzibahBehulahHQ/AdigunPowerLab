@@ -1,3 +1,4 @@
+import { currentOwnerScope, type OwnerScope } from "./ownerScope";
 import type { Project } from "../domain/types";
 import { validateProjectImport } from "../domain/project";
 import { openPowerLabDatabase as db } from "./database";
@@ -39,8 +40,9 @@ export interface ProjectRecord {
 }
 export async function listProjects(
   includeDeleted = false,
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<ProjectRecord[]> {
-  const d = await db();
+  const d = await db(owner);
   const records = await readCommitted(d, "projects", (store) => store.getAll());
   return safeRecords(records)
     .filter((p) => includeDeleted || !p.deleted)
@@ -49,8 +51,9 @@ export async function listProjects(
 export async function saveProject(
   project: Project,
   expectedRevision?: number,
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<void> {
-  const d = await db();
+  const d = await db(owner);
   return new Promise((resolve, reject) => {
     const tx = d.transaction(["projects", "history"], "readwrite");
     const store = tx.objectStore("projects");
@@ -100,8 +103,12 @@ export async function saveProject(
       );
   });
 }
-export async function setTrashed(id: string, deleted: boolean): Promise<void> {
-  const d = await db();
+export async function setTrashed(
+  id: string,
+  deleted: boolean,
+  owner: OwnerScope = currentOwnerScope(),
+): Promise<void> {
+  const d = await db(owner);
   return new Promise((resolve, reject) => {
     const tx = d.transaction("projects", "readwrite");
     const store = tx.objectStore("projects");
@@ -126,8 +133,11 @@ export async function setTrashed(id: string, deleted: boolean): Promise<void> {
       );
   });
 }
-export async function projectHistory(id: string): Promise<Project[]> {
-  const d = await db();
+export async function projectHistory(
+  id: string,
+  owner: OwnerScope = currentOwnerScope(),
+): Promise<Project[]> {
+  const d = await db(owner);
   const records = await readCommitted(d, "history", (store) => store.getAll());
   return records
     .filter(
@@ -138,19 +148,32 @@ export async function projectHistory(id: string): Promise<Project[]> {
     .sort((a: Project, b: Project) => b.revision - a.revision)
     .slice(0, 50);
 }
-export function readPreference<T>(key: string, fallback: T): T {
+export function readPreference<T>(
+  key: string,
+  fallback: T,
+  owner: OwnerScope = currentOwnerScope(),
+): T {
+  if (!owner.active) return fallback;
+  const prefix = ["locale", "theme", "motion", "sidebar"].includes(key)
+    ? "powerlab:ui:"
+    : owner.preferencePrefix;
   try {
-    return (
-      JSON.parse(localStorage.getItem("powerlab:ui:" + key) || "null") ??
-      fallback
-    );
+    return JSON.parse(localStorage.getItem(prefix + key) || "null") ?? fallback;
   } catch {
     return fallback;
   }
 }
-export function writePreference(key: string, value: unknown) {
+export function writePreference(
+  key: string,
+  value: unknown,
+  owner: OwnerScope = currentOwnerScope(),
+) {
+  if (!owner.active) return;
+  const prefix = ["locale", "theme", "motion", "sidebar"].includes(key)
+    ? "powerlab:ui:"
+    : owner.preferencePrefix;
   try {
-    localStorage.setItem("powerlab:ui:" + key, JSON.stringify(value));
+    localStorage.setItem(prefix + key, JSON.stringify(value));
   } catch {
     /* Harmless preferences may be unavailable; project storage errors are surfaced separately. */
   }

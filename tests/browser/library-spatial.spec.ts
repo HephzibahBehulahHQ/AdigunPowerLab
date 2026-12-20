@@ -9,6 +9,25 @@ import {
   createBoard,
   createCircuit,
 } from "../../src/domain/project";
+async function saveInBrowser(page: Page) {
+  await page
+    .locator(".workspace-toolbar")
+    .getByRole("button", { name: "Save", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Save project",
+    exact: true,
+  });
+  await expect(dialog.getByLabel("Project name", { exact: true })).toHaveValue(
+    /\S/,
+  );
+  await dialog
+    .getByLabel("Choose a destination", { exact: true })
+    .selectOption("browser");
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+}
+
 async function route(page: Page, name: string) {
   if (!(await page.locator(".sidebar").isVisible()))
     await page
@@ -831,10 +850,7 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   const equipment = page.getByRole("region", { name: "Project equipment" });
   await equipment.getByRole("spinbutton").fill("2");
   await equipment.getByRole("spinbutton").press("Tab");
-  await page
-    .locator(".workspace-toolbar")
-    .getByRole("button", { name: "Save", exact: true })
-    .click();
+  await saveInBrowser(page);
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.goto("/#/diagram");
   await page.getByRole("button", { name: /equipment: .*A9F74106/ }).click();
@@ -869,10 +885,7 @@ test("sourced equipment keeps its edited quantity in the saved project BOM", asy
   await equipment.getByRole("textbox").press("Tab");
   await equipment.getByRole("spinbutton").fill("24");
   await equipment.getByRole("spinbutton").press("Tab");
-  await page
-    .locator(".workspace-toolbar")
-    .getByRole("button", { name: "Save", exact: true })
-    .click();
+  await saveInBrowser(page);
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.reload();
   await expect(equipment.getByRole("textbox")).toHaveValue("Roof array");
@@ -891,10 +904,7 @@ test("sourced equipment keeps its edited quantity in the saved project BOM", asy
   await expect(inspector).toContainText(
     "Roof array [1] · positive ↔ Roof array [2] · negative",
   );
-  await page
-    .locator(".workspace-toolbar")
-    .getByRole("button", { name: "Save", exact: true })
-    .click();
+  await saveInBrowser(page);
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.reload();
   await page.getByRole("button", { name: "equipment: Roof array" }).click();
@@ -969,10 +979,7 @@ test("battery wiring persists a series link and rejects a shared terminal node",
     .getByRole("spinbutton");
   await quantity.fill("2");
   await quantity.press("Tab");
-  const save = page
-    .locator(".workspace-toolbar")
-    .getByRole("button", { name: "Save", exact: true });
-  await save.click();
+  await saveInBrowser(page);
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.goto("/#/diagram");
   await page.getByRole("button", { name: /equipment: .*BAT412060082/ }).click();
@@ -985,7 +992,7 @@ test("battery wiring persists a series link and rejects a shared terminal node",
   await expect(
     inspector.getByRole("button", { name: "Disconnect" }),
   ).toHaveCount(1);
-  await save.click();
+  await saveInBrowser(page);
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
   await page.reload();
   await page.getByRole("button", { name: /equipment: .*BAT412060082/ }).click();

@@ -1,3 +1,4 @@
+import { currentOwnerScope } from "../storage/ownerScope";
 import {
   useContext,
   useEffect,
@@ -27,13 +28,13 @@ import {
 } from "../engine/powergridRegions";
 import {
   packPowerGridScenario,
-  readSavedPowerGridScenario,
-  readPowerGridDraft,
-  storePowerGridDraft,
-  clearPowerGridDraft,
+  readSavedPowerGridScenario as ownerReadSavedPowerGridScenario,
+  readPowerGridDraft as ownerReadPowerGridDraft,
+  storePowerGridDraft as ownerStorePowerGridDraft,
+  clearPowerGridDraft as ownerClearPowerGridDraft,
   unpackPowerGridScenario,
-  readStoredPowerGridDocument,
-  savePowerGridRevision,
+  readStoredPowerGridDocument as ownerReadStoredPowerGridDocument,
+  savePowerGridRevision as ownerSavePowerGridRevision,
   type PowerGridRevision,
   POWERGRID_SCENARIO_MAX_BYTES,
   POWERGRID_SCENARIO_NAME_LIMIT,
@@ -574,6 +575,17 @@ export function PowerGridLab({
 }: {
   activeDemand?: ActiveProjectDemand;
 }) {
+  const accountScope = useRef(currentOwnerScope()).current;
+  const readSavedPowerGridScenario = () =>
+    ownerReadSavedPowerGridScenario(accountScope);
+  const readPowerGridDraft = () => ownerReadPowerGridDraft(accountScope);
+  const storePowerGridDraft = (value: PowerGridScenario) =>
+    ownerStorePowerGridDraft(value, accountScope);
+  const clearPowerGridDraft = () => ownerClearPowerGridDraft(accountScope);
+  const readStoredPowerGridDocument = () =>
+    ownerReadStoredPowerGridDocument(accountScope);
+  const savePowerGridRevision = (value: PowerGridScenario) =>
+    ownerSavePowerGridRevision(value, accountScope);
   const locale = useContext(LanguageContext);
   const text = copy[locale];
   const [

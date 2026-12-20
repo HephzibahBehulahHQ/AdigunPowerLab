@@ -19,7 +19,8 @@ export default defineConfig({
       : undefined,
   },
   webServer: {
-    command: "npm run dev -- --host 127.0.0.1 --port 4176",
+    command:
+      "VITE_PRIVATE_ACCOUNTS=true npm run dev -- --host 127.0.0.1 --port 4176",
     url: "http://127.0.0.1:4176",
     reuseExistingServer: false,
     timeout: 30000,

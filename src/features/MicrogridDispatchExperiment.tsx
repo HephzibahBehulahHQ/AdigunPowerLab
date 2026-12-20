@@ -1,3 +1,4 @@
+import { ownerStorage } from "../storage/ownerScope";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { Download, RotateCcw, Save, SunMedium } from "lucide-react";
 import {
@@ -780,10 +781,10 @@ function defaults(): Editable {
   };
 }
 
-function readSaved(): Editable {
+function readSaved(privateStorage = ownerStorage()): Editable {
   try {
     const saved: unknown = JSON.parse(
-      localStorage.getItem(INPUT_KEY) ?? "null",
+      privateStorage.getItem(INPUT_KEY) ?? "null",
     );
     if (saved && typeof saved === "object" && "demand" in saved) {
       const value = saved as Partial<Editable>;
@@ -1041,9 +1042,10 @@ export function MicrogridDispatchExperiment({
   activeDemand?: ActiveProjectDemand;
   fuelSettings?: ThermalDispatchSettings;
 }) {
+  const [privateStorage] = useState(() => ownerStorage());
   const locale = useContext(LanguageContext);
   const label = (s: string) => tr(s, locale);
-  const [state, setState] = useState<Editable>(readSaved);
+  const [state, setState] = useState<Editable>(() => readSaved(privateStorage));
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (!fuelSettings) return;
@@ -1950,7 +1952,7 @@ export function MicrogridDispatchExperiment({
           className="button"
           disabled={!result}
           onClick={() => {
-            localStorage.setItem(INPUT_KEY, JSON.stringify(state));
+            privateStorage.setItem(INPUT_KEY, JSON.stringify(state));
             setSaved(true);
           }}
         >
@@ -1978,7 +1980,7 @@ export function MicrogridDispatchExperiment({
         <button
           className="button"
           onClick={() => {
-            localStorage.removeItem(INPUT_KEY);
+            privateStorage.removeItem(INPUT_KEY);
             setState(defaults());
             setSaved(false);
           }}

@@ -1,3 +1,35 @@
+## Recovery save status ordering repair — pending renewed source review
+
+A real hosted failure was reproduced deterministically by delaying a conflicting IndexedDB abort until after Save a copy installed an independent native project. The one-line owner/current-project callback fence prevents the old failure from marking the new saved copy failed. The original winner and latest losing edits remain intact. All five native recovery browser checks pass; typecheck and renewed exact-source review remain pending. The prior account authorization receipt is stale for this source change and must not be reused. Private features remain disabled.
+
+## Separate account-source authorization draft — inactive
+
+A product-specific additive source validator now requires the complete tracked inventory, matching reviewed git commit/current bytes, unchanged canonical pending gates and an actual matching root decision. Its receipt remains inactive with no root decision. Production private cloud/profile UI stays disabled; explicitly opted-in development fixtures exercise prepared paths. The original publisher/source-tip/native checks are preserved. No new approval or hosted privacy certification is asserted.
+
+## Account form continuity follow-up — checkpoint, not released
+
+The candidate replaces the visible Action selector with Sign in/Create/Forgot buttons, a gold primary action, password visibility and reachable Close/Escape. Tab-local pending challenge identifiers survive Close/reload without persisted credentials; account change/restart/sign-out retire them. Product Help and its four locales are updated. Syntax check passes; focused native identity/browser acceptance and full exact-head checks remain pending. The existing cinematic-only release authority remains unchanged.
+
+## Native account follow-up — actual local privacy/save checks pass, not released
+
+The actual composed application passes named browser Save, native picker cancellation, successful file write/close after OS-focus revalidation, same-browser A→logout→B→A isolation/recovery, explicit guest consent held only for A and imported as a browser copy without cloud upload, and account controls in all four locales. Desktop/phone Save screenshots were captured from this synthetic-transport native run. Guest consent is bound to the exact nonce and confirmed email; unknown legacy data remains quarantined. Pending guest import is document-only and must be imported/downloaded before closing; it is not claimed to survive reload.522 native unit tests pass; hosted full browser/production/offline checks and independent owner/real-two-account hosted acceptance remain pending. No new release path or old cinematic approval change exists.
+
+## Account/profile/native-save candidate — not released
+
+Actual private profile/project RPC client and owner/session-gated Worker proxy are now connected to the additive root-applied storage. Manual Save names the native project and requires browser/file/cloud choice, with synchronous native file picker and cancellation handling. Profile files are decoded and re-encoded as private bounded PNG pixels. Root independently applied exact migrations; do not replay SQL. Native account-controller source tests and real native format boundary tests are recorded in docs/TEST_EVIDENCE.md. Full exact-head native/browser validation, four-language auth details, guest recovery UX, independent owner UI review and real two-account hosted acceptance still remain open. No old cinema approval has been repurposed; publication remains blocked until its own reviewed scope is permitted.
+
+## Account rollout checkpoint — native identity wiring (not released)
+
+The account controller now requires the real verified UID, binds every native React workspace to an immutable account scope, sends the exact email challenge nonce, invalidates late auth responses, and clears memory/transactions before logout, cross-tab denial, and back/forward restoration. Fresh sign-in is separate from registration. No guest drafts are silently assigned. Root is independently preparing the additive cloud/profile SQL. This checkpoint is not a production or privacy certification: native browser/controller regressions, four-locale account copy, explicit guest recovery, real cloud/profile UI and full release gates are still outstanding. Dependencies were deliberately reduced to Playwright/Prettier to free shared disk; reinstall before type/build/full unit checks.
+
+## Account isolation — 20 December 2026 WIP, not released
+
+The account rollout is being implemented independently of the cinematic-only approval. The candidate adds immutable owner-scoped browser databases and project-operation handles, document-only guests, quarantine of unassigned historical databases, and a real verified-subject/nonce-bound durable Worker session. The native client is not yet fully connected to the new protocol. No private cloud project/profile feature is claimed complete and no deployment is authorized by the old frontend record.
+
+ROOT independently tested and applied `20261220123822_powerlab_session_lifecycle.sql` in the existing main provider project, exact SHA256 `7518b7a04a58a81f1ecf0add29b29841c5903cf22e99ac4a40e279b4252bae54`. Both existing product registries now require actual provider session/user identity, confirmed email and JWT/provider/local expiry; member-only own-session revoke RPCs were added. Anonymous revocation is denied. Do not replay this migration. No account/password data or provider settings were recreated.
+
+Current local checks: TypeScript and eight targeted owner-scope/Worker tests pass; actual isolated PostgreSQL/PGlite lifecycle proof passed both namespaces. Full native/real-account/publication acceptance and all thirteen canonical release gates remain pending. No production source gate has been changed.
+
 ## First-visit power-film correction
 
 New unconfigured visits begin with the real hydroelectric generation movie. An explicit scene selection is saved locally; city, native Studio and substation/transmission films remain selectable. The native engineering model and account/backend code are unchanged. Root approved this product-fit correction under the owner’s delegated release authority; release still requires exact-head CI and the existing publisher.
@@ -12,13 +44,11 @@ Optional real hydroelectric-generation and substation/transmission background fi
 
 Focused desktop/phone/landscape interaction checks, native balanced/one-phase results and actual download passed; typecheck/build passed. Production merge/publication and thirteen manual/backend release gates remain pending. No real-account/cross-user privacy claim is made from local browser checks. See `development/cinematic-verification.json` and `docs/CINEMATIC_LANDING.md`.
 
-
 ## Native landing and fixed Studio — current review candidate
 
 The root now provides a distinct educational landing around the existing three-phase neutral experiment, with working links to the original grid, single-line diagram, loads and reports routes. `#studio` aliases the existing `#/diagram`; no customer project or numerical model is replaced. Both routes use the verified mark, five visible brand links and official company/contact/social destinations. Phone navigation uses a bounded header and the existing native sidebar.
 
 The native account controller is reused once across header changes: the landing checks existing status without starting a trial or locking the page; Studio entry requests the existing signed four-minute server lease. Returning to the landing leaves it free; reentry rechecks the same server deadline. Existing verification, sign-in and project state remain intact. Three native production-host browser tests pass, including actual320px brand/account/grid controls and single-controller routing;511 native tests, typecheck and formatting pass. Required CI, expanded final visual/warm-cache and live publication acceptance remain pending.
-
 
 ## Three-phase neutral teaching experiment — review candidate
 
@@ -105,7 +135,6 @@ The Account icon fix merged in PR #270. The public hostname still served the old
 ## Backup restore acceptance correction
 
 Combined-cycle main validation run 44941752932 stopped before publication when the backup browser test raced the automatic transition from Settings to Overview. A focused test correction now waits for the restored project to open, then inspects the recovered transmission case.
-
 
 Date: 15 November 2026. Owner: Hephzibah Behulah.
 
@@ -368,7 +397,6 @@ PR #103 merged as `5270b8f413eaab814b942aac07bd41253ac08da5`; candidate [run 436
 ## Spatial and single-line selection synchronization — deployed 15 November 2026
 
 PR [#110](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/110) merged as `e29207671c11ed1e1ce7b587d86c2be5a77cec9f`. Candidate validation [run 43713873103](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43713873103) and exact-main validation [run 43714392561](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43714392561) passed. Pages publication [run 43714986294](https://github.com/HephzibahBehulahHQ/AdigunPowerLab/actions/runs/43714986294) succeeded for the merged SHA; artifact 14162156390. Browser coverage verifies selection carries between the single-line diagram and the perspective project graph, with the shared inspector following the selected object. It also verifies project export from the current view. This is synchronization for the existing perspective SVG graph; it is not a physical station-scale 3D scene or synchronized physical cutaway. Milestone 4 remains partial, with physical 3D scenes and performance/accessibility verification open. The custom domain could not be independently loaded from this environment after deployment; GitHub Pages workflow and artifact are the deployment evidence.
-
 
 ## Navigable PowerGrid station model — candidate (16 November 2026)
 

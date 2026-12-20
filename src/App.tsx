@@ -1,3 +1,6 @@
+import { type CloudProject } from "./storage/privateCloud";
+import { ProjectSaveDialog } from "./features/ProjectSaveDialog";
+import { currentOwnerScope } from "./storage/ownerScope";
 import {
   PowerLabLanding,
   PowerLabBrands,
@@ -77,12 +80,12 @@ import {
   createReferenceProject,
 } from "./data/reference-projects";
 import {
-  listProjects,
-  saveProject,
-  setTrashed,
-  projectHistory,
-  readPreference,
-  writePreference,
+  listProjects as ownerListProjects,
+  saveProject as ownerSaveProject,
+  setTrashed as ownerSetTrashed,
+  projectHistory as ownerProjectHistory,
+  readPreference as ownerReadPreference,
+  writePreference as ownerWritePreference,
 } from "./storage/projects";
 import type { ProjectRecord } from "./storage/projects";
 import {
@@ -305,6 +308,32 @@ const equipment: [string, string, number, number, number][] = [
 export default function App({
   accountLauncherRef,
 }: { accountLauncherRef?: RefCallback<HTMLButtonElement> } = {}) {
+  const owner = useRef(currentOwnerScope()).current;
+  const listProjects = useCallback(
+    (deleted = false) => ownerListProjects(deleted, owner),
+    [owner],
+  );
+  const saveProject = useCallback(
+    (value: Project, revision?: number) =>
+      ownerSaveProject(value, revision, owner),
+    [owner],
+  );
+  const setTrashed = useCallback(
+    (id: string, deleted: boolean) => ownerSetTrashed(id, deleted, owner),
+    [owner],
+  );
+  const projectHistory = useCallback(
+    (id: string) => ownerProjectHistory(id, owner),
+    [owner],
+  );
+  const readPreference = useCallback(
+    <T,>(key: string, fallback: T) => ownerReadPreference(key, fallback, owner),
+    [owner],
+  );
+  const writePreference = useCallback(
+    (key: string, value: unknown) => ownerWritePreference(key, value, owner),
+    [owner],
+  );
   const [locale, setLocale] = useState<Locale>(() =>
     readPreference("locale", "en"),
   );
@@ -313,6 +342,37 @@ export default function App({
     createProject("Untitled project"),
   );
   const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ owner: string; project: CloudProject }>
+      ).detail;
+      if (!owner.active || detail?.owner !== owner.instance) return;
+      const next = detail.project;
+      latest.current = structuredClone(next.document);
+      setProject(latest.current);
+      setCloudTarget(
+        event.type === "powerlab-open-browser-project"
+          ? null
+          : { id: next.id, revision: next.revision },
+      );
+      setSelected(undefined);
+      setDialog(null);
+      document
+        .querySelector<HTMLDialogElement>("dialog.product-account")
+        ?.close();
+    };
+    window.addEventListener("powerlab-open-cloud-project", open);
+    window.addEventListener("powerlab-open-browser-project", open);
+    return () => {
+      window.removeEventListener("powerlab-open-cloud-project", open);
+      window.removeEventListener("powerlab-open-browser-project", open);
+    };
+  }, [owner]);
+  const [cloudTarget, setCloudTarget] = useState<{
+    id: string;
+    revision: number;
+  } | null>(null);
   const [records, setRecords] = useState<ProjectRecord[]>([]);
   const [route, setRoute] = useState(() => routeFromHash(location.hash));
   useEffect(() => {
@@ -373,7 +433,14 @@ export default function App({
   );
   const [editor, setEditor] = useState<{ load?: Load } | null>(null);
   const [dialog, setDialog] = useState<
-    "projects" | "import" | "commands" | "references" | "rename" | "help" | null
+    | "projects"
+    | "import"
+    | "commands"
+    | "references"
+    | "rename"
+    | "help"
+    | "save"
+    | null
   >(null);
   const [name, setName] = useState("");
   const [query, setQuery] = useState("");
@@ -442,6 +509,8 @@ export default function App({
     redo = useRef<Project[]>([]);
   const [historyTick, setHistoryTick] = useState(0);
   const latest = useRef(project);
+  owner.captureNative = () =>
+    owner.active && !owner.userId ? structuredClone(latest.current) : null;
   latest.current = project;
   const lastSaved = useRef(new Map<string, number>());
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
@@ -537,6 +606,7 @@ export default function App({
       });
     saveQueue.current = work;
     work.catch((e) => {
+      if (!owner.active || latest.current.id !== p.id) return;
       setSaveState("Save failed");
       setError((e as Error).message);
     });
@@ -556,7 +626,7 @@ export default function App({
   }, [project, loaded]);
   useEffect(() => {
     if (typeof BroadcastChannel === "undefined") return;
-    const c = new BroadcastChannel("AdigunPowerLab");
+    const c = new BroadcastChannel(owner.databaseName + "/project-changes");
     channel.current = c;
     c.onmessage = (e) => {
       if (
@@ -686,6 +756,7 @@ export default function App({
           return;
         }
       }
+      setCloudTarget(null);
       undo.current = [];
       redo.current = [];
       setHistoryTick((n) => n + 1);
@@ -720,6 +791,7 @@ export default function App({
       await saveProject(next);
       lastSaved.current.set(next.id, next.revision);
       await refreshRecords();
+      setCloudTarget(null);
       undo.current = [];
       redo.current = [];
       latest.current = next;
@@ -822,7 +894,7 @@ export default function App({
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
         e.preventDefault();
-        void persist();
+        setDialog("save");
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !input) {
         e.preventDefault();
@@ -1337,7 +1409,16 @@ export default function App({
               ) : (
                 <span className="small-dot" />
               )}
-              <span>{t(saveState)}</span>
+              <span>
+                {saveState === "Saved locally"
+                  ? {
+                      en: "Saved locally in this browser",
+                      de: "In diesem Browser gespeichert",
+                      yo: "A fi pamọ́ nínú aṣàwákiri yìí",
+                      pcm: "Saved inside this browser",
+                    }[locale]
+                  : t(saveState)}
+              </span>
             </span>
           )}
           <span className="spacer" />
@@ -1484,7 +1565,16 @@ export default function App({
             <div className="local-dot" />
             <div>
               <strong>{t("Local only")}</strong>
-              <small>{t("No cloud connection")}</small>
+              <small>
+                {owner.userId
+                  ? {
+                      en: "Private account available",
+                      de: "Privates Konto verfügbar",
+                      yo: "Àkọọlẹ àdáni wà",
+                      pcm: "Private account dey available",
+                    }[locale]
+                  : t("No cloud connection")}
+              </small>
             </div>
             <button
               className="icon-button"
@@ -1569,7 +1659,7 @@ export default function App({
                   >
                     {t("Duplicate project")}
                   </button>
-                  <button onClick={() => void persist()}>{t("Save")}</button>
+                  <button onClick={() => setDialog("save")}>{t("Save")}</button>
                   <button onClick={() => exportProject(project)}>
                     {t("Export project")}
                   </button>
@@ -1627,7 +1717,7 @@ export default function App({
             <button
               className="button small-button"
               aria-label={t("Save")}
-              onClick={() => void persist()}
+              onClick={() => setDialog("save")}
             >
               <Save size={15} />
               <span>{t("Save")}</span>
@@ -2692,6 +2782,28 @@ export default function App({
               </div>
             </div>
           </Modal>
+        )}
+        {dialog === "save" && (
+          <ProjectSaveDialog
+            key={project.id + dialog}
+            project={project}
+            owner={owner}
+            locale={locale}
+            cloudRevision={
+              cloudTarget?.id === project.id ? cloudTarget.revision : null
+            }
+            saveBrowser={(next) => persist(next)}
+            close={() => setDialog(null)}
+            done={(next, notice, revision) => {
+              if (!owner.active) return;
+              latest.current = next;
+              setProject(next);
+              if (revision !== undefined)
+                setCloudTarget({ id: next.id, revision });
+              setMessage(notice);
+              setDialog(null);
+            }}
+          />
         )}
         {dialog === "rename" && (
           <Modal title={t("Rename project")} onClose={() => setDialog(null)}>

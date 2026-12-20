@@ -43,9 +43,7 @@ test("the production Account control stays visible and opens sign-in", async ({
   await account.click();
   const dialog = page.getByRole("dialog", { name: "AdigunPowerLab account" });
   await expect(dialog.getByLabel("Email", { exact: true })).toBeVisible();
-  await expect(
-    dialog.getByRole("button", { name: "Send email code" }),
-  ).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Sign in" })).toBeVisible();
 });
 
 test("the automatically opened sign-in dialog also shows the Account icon", async ({

@@ -86,7 +86,15 @@ test("real quota rejection preserves the saved project and exports the current w
     const store = await import(
       /* @vite-ignore */ "/src/storage/projects.ts" as string
     );
-    const id = JSON.parse(localStorage.getItem("powerlab:ui:currentProject")!);
+    const id = JSON.parse(
+      localStorage.getItem(
+        (
+          await import(
+            /* @vite-ignore */ "/src/storage/ownerScope.ts" as string
+          )
+        ).currentOwnerScope().preferencePrefix + "currentProject",
+      )!,
+    );
     return {
       row: (await store.listProjects()).find(
         (row: { id: string }) => row.id === id,
@@ -209,9 +217,12 @@ test("a blocked open is cancelled without a late schema change and can be retrie
     const domain = await import(
       /* @vite-ignore */ "/src/domain/project.ts" as string
     );
+    const scope = (
+      await import(/* @vite-ignore */ "/src/storage/ownerScope.ts" as string)
+    ).currentOwnerScope();
     const original = domain.createProject("Blocked upgrade original");
     const older = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("AdigunPowerLab", 1);
+      const request = indexedDB.open(scope.databaseName, 1);
       request.onupgradeneeded = () => {
         request.result.createObjectStore("projects", { keyPath: "id" });
         request.result.createObjectStore("history", { keyPath: "key" });
@@ -240,7 +251,7 @@ test("a blocked open is cancelled without a late schema change and can be retrie
     });
     indexedDB.open = (name: string, version?: number) => {
       const request = nativeOpen(name, version);
-      if (name === "AdigunPowerLab" && version === 2) {
+      if (name === scope.databaseName && version === 2) {
         request.addEventListener("success", settled);
         request.addEventListener("error", settled);
       }
@@ -257,7 +268,7 @@ test("a blocked open is cancelled without a late schema change and can be retrie
     }
     await lateRequest;
     const versionAfterRejectedOpen = (await indexedDB.databases()).find(
-      (db) => db.name === "AdigunPowerLab",
+      (db) => db.name === scope.databaseName,
     )?.version;
     const retry = await database.openPowerLabDatabase();
     const projects = await import(
@@ -288,12 +299,15 @@ test("blocked storage shows the failure and exports a working draft while the or
     const domain = await import(
       /* @vite-ignore */ "/src/domain/project.ts" as string
     );
+    const scope = (
+      await import(/* @vite-ignore */ "/src/storage/ownerScope.ts" as string)
+    ).currentOwnerScope();
     const project = domain.createProject("Preserved blocked project");
     project.loads = [
       domain.createLoad({ name: "Preserved original heater", rating: 1.5 }),
     ];
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("AdigunPowerLab", 1);
+      const request = indexedDB.open(scope.databaseName, 1);
       request.onupgradeneeded = () => {
         request.result.createObjectStore("projects", { keyPath: "id" });
         request.result.createObjectStore("history", { keyPath: "key" });
@@ -314,13 +328,23 @@ test("blocked storage shows the failure and exports a working draft while the or
     });
     (window as unknown as { olderStorage: IDBDatabase }).olderStorage = db;
     localStorage.setItem(
-      "powerlab:ui:currentProject",
+      scope.preferencePrefix + "currentProject",
       JSON.stringify(project.id),
     );
     return project;
   });
   const app = await page.context().newPage();
-  await app.goto(url());
+  // Simulate two open connections to the same owner without sharing anonymous tabs by default.
+  await blank(app);
+  const guestId = await page.evaluate(() =>
+    sessionStorage.getItem("adigunpowerlab.guest-reload.v1"),
+  );
+  if (!guestId) throw Error("Missing test guest");
+  await app.evaluate(
+    (id) => sessionStorage.setItem("adigunpowerlab.guest-reload.v1", id),
+    guestId,
+  );
+  await app.reload();
   await expect(app.locator(".app-alert")).toContainText(
     "Close the older PowerLab tab",
   );
@@ -380,6 +404,9 @@ test("invalid legacy measurements are quarantined and their originals remain exp
 }) => {
   await blank(page);
   const result = await page.evaluate(async () => {
+    const scope = (
+      await import(/* @vite-ignore */ "/src/storage/ownerScope.ts" as string)
+    ).currentOwnerScope();
     const base = {
       revision: 1,
       savedAt: "2026-11-06T00:00:00.000Z",
@@ -403,7 +430,7 @@ test("invalid legacy measurements are quarantined and their originals remain exp
       },
     ];
     const legacy = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("AdigunPowerLabMeasurements", 1);
+      const request = indexedDB.open(scope.databaseName + "Measurements", 1);
       request.onupgradeneeded = () =>
         request.result.createObjectStore("datasets", { keyPath: "projectId" });
       request.onsuccess = () => resolve(request.result);
@@ -440,7 +467,7 @@ test("invalid legacy measurements are quarantined and their originals remain exp
       await format.workspaceBackupBlob(backup).text(),
     );
     const legacyAgain = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("AdigunPowerLabMeasurements", 1);
+      const request = indexedDB.open(scope.databaseName + "Measurements", 1);
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });

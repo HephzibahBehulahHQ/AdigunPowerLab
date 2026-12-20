@@ -1,3 +1,4 @@
+import { currentOwnerScope } from "../storage/ownerScope";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, FileText, Printer, RefreshCw } from "lucide-react";
 import type { CalculationResult, Project } from "../domain/types";
@@ -37,8 +38,11 @@ import {
   reportSeriesCsv,
   scenarioComparisonCsv,
 } from "../import-export/scenarioExports";
-import { loadBillingDocument, saveBillingDocument } from "../storage/billing";
-import { readMeasurements } from "../storage/measurements";
+import {
+  loadBillingDocument as ownerLoadBillingDocument,
+  saveBillingDocument as ownerSaveBillingDocument,
+} from "../storage/billing";
+import { readMeasurements as ownerReadMeasurements } from "../storage/measurements";
 import { buildDiagramSnapshot, diagramSVG } from "../commands/diagram";
 
 const blankDetails = {
@@ -99,6 +103,15 @@ export function ReportWorkspace({
   onDetailsChange: (details: NonNullable<Project["reportDetails"]>) => void;
   onOpenBilling?: () => void;
 }) {
+  const accountScope = useRef(currentOwnerScope()).current;
+  const loadBillingDocument = (id: string) =>
+    ownerLoadBillingDocument(id, accountScope);
+  const saveBillingDocument = (
+    id: string,
+    bill: import("../import-export/reports").BillDocument,
+  ) => ownerSaveBillingDocument(id, bill, accountScope);
+  const readMeasurements = (id: string) =>
+    ownerReadMeasurements(id, accountScope);
   const t = useT(),
     sequence = useRef(0),
     priceLocales = useRef<Record<string, Locale>>({}),

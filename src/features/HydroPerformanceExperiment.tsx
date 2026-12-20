@@ -1,3 +1,4 @@
+import { ownerStorage } from "../storage/ownerScope";
 import { useState } from "react";
 import type { Locale } from "../i18n";
 import {
@@ -39,9 +40,9 @@ const fields = [
 const storageKey = "adigunpowerlab.powergrid.hydro.v1";
 const source = "https://www.energy.gov/documents/28assessingresourcespdf";
 
-function loadInputs() {
+function loadInputs(privateStorage = ownerStorage()) {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+    const saved = JSON.parse(privateStorage.getItem(storageKey) ?? "null");
     if (saved && calculateHydroPerformance(saved))
       return saved as typeof DEFAULT_HYDRO_INPUTS;
   } catch {
@@ -51,7 +52,8 @@ function loadInputs() {
 }
 
 export function HydroPerformanceExperiment({ locale }: { locale: Locale }) {
-  const [inputs, setInputs] = useState(loadInputs);
+  const [privateStorage] = useState(() => ownerStorage());
+  const [inputs, setInputs] = useState(() => loadInputs(privateStorage));
   const [saved, setSaved] = useState<boolean | null>(null);
   const result = calculateHydroPerformance(inputs);
   const language =
@@ -162,7 +164,7 @@ export function HydroPerformanceExperiment({ locale }: { locale: Locale }) {
           disabled={!result}
           onClick={() => {
             try {
-              localStorage.setItem(storageKey, JSON.stringify(inputs));
+              privateStorage.setItem(storageKey, JSON.stringify(inputs));
               setSaved(true);
             } catch {
               setSaved(false);

@@ -81,3 +81,56 @@
 .product-account [role="status"] {
   min-height: 1.5em;
 }
+
+.product-account {
+  overflow: auto;
+  background: var(--surface, #13162a);
+  color: var(--text, #f4f0ff);
+}
+.product-account [data-private-profile] ul {
+  padding-inline-start: 1.2rem;
+}
+.product-account [data-private-profile] li {
+  margin-block: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+body.powerlab-owner-check #root,
+body.powerlab-owner-check [data-private-profile] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.product-account-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.product-account-auth-actions button[type="submit"] {
+  background: #d7b338;
+  border-color: #e4c34d;
+  color: #142031;
+}
+.product-account [data-credentials] > label[hidden] {
+  display: none;
+}
+
+.product-account button {
+  min-height: 38px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border, #456070);
+  border-radius: 5px;
+  background: var(--surface2, #142435);
+  font-weight: 650;
+}
+
+.product-account [data-guest-choice] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.product-account [data-guest-choice] input {
+  width: auto;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}

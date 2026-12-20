@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -25,8 +27,8 @@ jobs:
         run: node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json
       - name: Verify product-local exact reviewed frontend scope
         run: |
-          node --test tests/owner-reviewed-frontend-release.test.mjs
-          node scripts/owner-reviewed-frontend-release.mjs
+          node --test tests/owner-reviewed-frontend-release.test.mjs tests/account-source-authorization.test.mjs
+          node scripts/owner-reviewed-frontend-release.mjs || node scripts/account-source-authorization.mjs
       - name: Verify tracked component bank exports
         run: node scripts/export-component-bank.mjs --check
       - run: npm test

@@ -1,7 +1,16 @@
+import {
+  currentOwnerScope,
+  assertOwnerScope,
+  type OwnerScope,
+} from "./ownerScope";
 import type { Project } from "../domain/types";
 import { newId, validateProjectImport } from "../domain/project";
 import { ARCHIVE_STORES, openPowerLabDatabase } from "./database";
-import { acceptRestoredBilling, liveDrafts, type StoredDraft } from "./billing";
+import {
+  acceptRestoredBilling,
+  liveDraftsFor,
+  type StoredDraft,
+} from "./billing";
 import {
   validateMeasurementPayload,
   type SavedMeasurements,
@@ -29,8 +38,8 @@ import {
 
 const readStores = [...ARCHIVE_STORES, "metadata"] as const;
 type RawWorkspace = Record<(typeof readStores)[number], unknown[]>;
-async function readWorkspace(): Promise<RawWorkspace> {
-  const db = await openPowerLabDatabase();
+async function readWorkspace(owner: OwnerScope): Promise<RawWorkspace> {
+  const db = await openPowerLabDatabase(owner);
   return new Promise((resolve, reject) => {
     const tx = db.transaction([...readStores]),
       result = {} as RawWorkspace;
@@ -58,8 +67,10 @@ export async function collectWorkspaceBackup(
     projectIds?: string[];
     includeHistory?: boolean;
   } = {},
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<WorkspaceArchive> {
-  const raw = await readWorkspace(),
+  const liveDrafts = liveDraftsFor(owner);
+  const raw = await readWorkspace(owner),
     capturedAt = new Date().toISOString();
   const recovery = structuredClone(raw.recoveryRecords) as RecoveryRecord[];
   const quarantine = (source: string, value: unknown, reason: string) =>
@@ -237,6 +248,7 @@ export async function collectWorkspaceBackup(
 
 export async function previewWorkspaceBackup(
   input: File | string | WorkspaceArchive,
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<ArchivePreview> {
   if (
     typeof File !== "undefined" &&
@@ -250,7 +262,7 @@ export async function previewWorkspaceBackup(
       : input,
   );
   if (preview.valid && preview.archive) {
-    const current = await readWorkspace(),
+    const current = await readWorkspace(owner),
       ids = new Set(current.projects.map((row) => (row as ProjectRecord)?.id));
     preview.collisions = preview.archive.projects
       .filter((row) => ids.has(row.project.id))
@@ -321,11 +333,13 @@ export async function restoreWorkspaceBackup(
     mode: "copies" | "preserve-if-absent";
     useWorkingDrafts?: boolean;
   } = { mode: "copies" },
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<{
   idMap: Record<string, string>;
   restoredIds: string[];
   activeIds: string[];
 }> {
+  assertOwnerScope(owner);
   const supplied = "archive" in input ? input.archive : input;
   const preview = await validateWorkspaceArchive(supplied);
   if (!preview.valid || !preview.archive)
@@ -362,7 +376,7 @@ export async function restoreWorkspaceBackup(
       billRevision: crypto.randomUUID(),
     };
   });
-  const db = await openPowerLabDatabase();
+  const db = await openPowerLabDatabase(owner);
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction([...ARCHIVE_STORES, "metadata"], "readwrite");
     try {
@@ -431,7 +445,12 @@ export async function restoreWorkspaceBackup(
   });
   for (const entry of entries)
     if (entry.bill)
-      acceptRestoredBilling(entry.project.id, entry.bill, entry.billRevision);
+      acceptRestoredBilling(
+        entry.project.id,
+        entry.bill,
+        entry.billRevision,
+        owner,
+      );
   const restoredIds = entries.map((entry) => entry.project.id),
     activeIds = entries
       .filter((entry) => !entry.deleted)

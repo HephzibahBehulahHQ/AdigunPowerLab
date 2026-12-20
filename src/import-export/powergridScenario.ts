@@ -1,4 +1,9 @@
 import {
+  ownerStorage,
+  currentOwnerScope,
+  type OwnerScope,
+} from "../storage/ownerScope";
+import {
   DEFAULT_POWERGRID_INPUTS,
   isPowerGridInputs,
   type PowerGridInputs,
@@ -120,14 +125,16 @@ const storedDate = (value: unknown) =>
     ? value
     : undefined;
 
-export function readStoredPowerGridDocument(): {
+export function readStoredPowerGridDocument(
+  owner: OwnerScope = currentOwnerScope(),
+): {
   current: PowerGridScenario | null;
   savedAt?: string;
   revisions: PowerGridRevision[];
 } {
   try {
     const saved: unknown = JSON.parse(
-      localStorage.getItem(POWERGRID_SCENARIO_KEY) ?? "null",
+      ownerStorage(owner).getItem(POWERGRID_SCENARIO_KEY) ?? "null",
     );
     const scenario = unpackPowerGridScenario(saved);
     if (scenario) {
@@ -162,11 +169,14 @@ export function readStoredPowerGridDocument(): {
   return { current: null, revisions: [] };
 }
 
-export function savePowerGridRevision(scenario: PowerGridScenario) {
+export function savePowerGridRevision(
+  scenario: PowerGridScenario,
+  owner: OwnerScope = currentOwnerScope(),
+) {
   const validated = unpackPowerGridScenario(packPowerGridScenario(scenario));
   if (!validated) throw new Error("Invalid transmission scenario.");
   const next = packPowerGridScenario(validated);
-  const stored = readStoredPowerGridDocument();
+  const stored = readStoredPowerGridDocument(owner);
   if (
     stored.current &&
     JSON.stringify(next) ===
@@ -180,7 +190,7 @@ export function savePowerGridRevision(scenario: PowerGridScenario) {
         ...stored.revisions,
       ].slice(0, REVISION_LIMIT)
     : [];
-  localStorage.setItem(
+  ownerStorage(owner).setItem(
     POWERGRID_SCENARIO_KEY,
     JSON.stringify({
       ...next,
@@ -194,9 +204,11 @@ export function savePowerGridRevision(scenario: PowerGridScenario) {
   return revisions;
 }
 
-export function readSavedPowerGridScenario(): PowerGridScenario {
+export function readSavedPowerGridScenario(
+  owner: OwnerScope = currentOwnerScope(),
+): PowerGridScenario {
   return (
-    readStoredPowerGridDocument().current ?? {
+    readStoredPowerGridDocument(owner).current ?? {
       inputs: DEFAULT_POWERGRID_INPUTS,
       name: "",
       notes: "",
@@ -204,31 +216,36 @@ export function readSavedPowerGridScenario(): PowerGridScenario {
   );
 }
 
-export function readPowerGridDraft(): PowerGridScenario | null {
+export function readPowerGridDraft(
+  owner: OwnerScope = currentOwnerScope(),
+): PowerGridScenario | null {
   try {
     const draft = unpackPowerGridScenario(
-      JSON.parse(localStorage.getItem(draftKey) ?? "null"),
+      JSON.parse(ownerStorage(owner).getItem(draftKey) ?? "null"),
     );
-    return draft && !matchesSavedScenario(draft) ? draft : null;
+    return draft && !matchesSavedScenario(draft, owner) ? draft : null;
   } catch {
     return null;
   }
 }
 
-function matchesSavedScenario(scenario: PowerGridScenario) {
+function matchesSavedScenario(scenario: PowerGridScenario, owner: OwnerScope) {
   return (
     JSON.stringify(packPowerGridScenario(scenario)) ===
-    JSON.stringify(packPowerGridScenario(readSavedPowerGridScenario()))
+    JSON.stringify(packPowerGridScenario(readSavedPowerGridScenario(owner)))
   );
 }
 
-export function storePowerGridDraft(scenario: PowerGridScenario) {
+export function storePowerGridDraft(
+  scenario: PowerGridScenario,
+  owner: OwnerScope = currentOwnerScope(),
+) {
   const packed = packPowerGridScenario(scenario);
   if (!unpackPowerGridScenario(packed)) return;
-  if (matchesSavedScenario(scenario)) clearPowerGridDraft();
-  else localStorage.setItem(draftKey, JSON.stringify(packed));
+  if (matchesSavedScenario(scenario, owner)) clearPowerGridDraft(owner);
+  else ownerStorage(owner).setItem(draftKey, JSON.stringify(packed));
 }
 
-export function clearPowerGridDraft() {
-  localStorage.removeItem(draftKey);
+export function clearPowerGridDraft(owner: OwnerScope = currentOwnerScope()) {
+  ownerStorage(owner).removeItem(draftKey);
 }

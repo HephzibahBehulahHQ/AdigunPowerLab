@@ -1,4 +1,14 @@
-import React from "react";
+import { privateWorkspaceEnabled } from "./storage/privateFeatureConfig";
+import { createPortal } from "react-dom";
+import { PrivateAccountPanel } from "./features/PrivateAccountPanel";
+import type { Locale } from "./i18n";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { currentOwnerScope, subscribeOwnerScope } from "./storage/ownerScope";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
@@ -38,13 +48,55 @@ const productAccountsEnabled =
   location.hostname === "adigunpowerlab.hephzibahbehulah.com" ||
   import.meta.env.VITE_PRODUCT_ACCOUNTS === "true";
 
+function OwnedApplication() {
+  const owner = useSyncExternalStore(
+    subscribeOwnerScope,
+    currentOwnerScope,
+    currentOwnerScope,
+  );
+  useLayoutEffect(() => {
+    document.getElementById("root")!.dataset.ownerInstance = owner.instance;
+    document.body.classList.remove("powerlab-owner-check");
+  }, [owner.instance]);
+  const profileTarget = document.querySelector("[data-private-profile]");
+  const [locale, setLocale] = useState(
+    (document.documentElement.lang || "en") as Locale,
+  );
+  useEffect(() => {
+    const observer = new MutationObserver(() =>
+      setLocale((document.documentElement.lang || "en") as Locale),
+    );
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <>
+      <App
+        key={owner.instance}
+        accountLauncherRef={
+          productAccountsEnabled ? mountProductAccount : undefined
+        }
+      />
+      {privateWorkspaceEnabled &&
+        owner.userId &&
+        profileTarget &&
+        createPortal(
+          <PrivateAccountPanel
+            key={owner.instance}
+            owner={owner}
+            locale={locale}
+          />,
+          profileTarget,
+        )}
+    </>
+  );
+}
 createRoot(document.getElementById("root")!).render(
   <Boundary>
-    <App
-      accountLauncherRef={
-        productAccountsEnabled ? mountProductAccount : undefined
-      }
-    />
+    <OwnedApplication />
   </Boundary>,
 );
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

@@ -3,13 +3,11 @@ import { test, expect } from "./fixtures";
 test("v2 migration retains project, bill, measured data and invalid legacy recovery records", async ({
   page,
 }) => {
-  await page.route("**/archive-seed.html", (route) =>
-    route.fulfill({
-      contentType: "text/html",
-      body: "<!doctype html><title>Archive migration fixture</title>",
-    }),
+  await page.route("**/src/main.tsx", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: "" }),
   );
-  await page.goto("/archive-seed.html");
+  await page.goto("/#/overview");
+  await page.unroute("**/src/main.tsx");
   const seeded = await page.evaluate(async () => {
     const domain = await import(
       /* @vite-ignore */ "/src/domain/project.ts" as string
@@ -70,7 +68,10 @@ test("v2 migration retains project, bill, measured data and invalid legacy recov
           tx.onerror = () => reject(tx.error);
         };
       });
-    await seed("AdigunPowerLab", [
+    const scope = (
+      await import(/* @vite-ignore */ "/src/storage/ownerScope.ts" as string)
+    ).currentOwnerScope();
+    await seed(scope.databaseName, [
       [
         "projects",
         "id",
@@ -78,7 +79,7 @@ test("v2 migration retains project, bill, measured data and invalid legacy recov
       ],
       ["history", "key", []],
     ]);
-    await seed("AdigunPowerLab-billing", [
+    await seed(scope.databaseName + "-billing", [
       [
         "drafts",
         "key",
@@ -88,12 +89,12 @@ test("v2 migration retains project, bill, measured data and invalid legacy recov
         ],
       ],
     ]);
-    await seed("AdigunPowerLabMeasurements", [
+    await seed(scope.databaseName + "Measurements", [
       ["datasets", "projectId", [measurements]],
     ]);
     return { id: p.id };
   });
-  await page.goto("/#/overview");
+  await page.reload();
   await expect(page.locator(".overview-banner")).toBeVisible();
   const result = await page.evaluate(async (id) => {
     const archive = await import(

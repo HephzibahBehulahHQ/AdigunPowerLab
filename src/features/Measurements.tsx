@@ -1,3 +1,4 @@
+import { currentOwnerScope } from "../storage/ownerScope";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Activity, Download, FolderOpen, RefreshCw, Save } from "lucide-react";
 import { Field, LineChart, Notice } from "./ui";
@@ -18,8 +19,8 @@ import {
 import {
   exportMeasurementBackup,
   parseMeasurementBackup,
-  readMeasurements,
-  saveMeasurements,
+  readMeasurements as ownerReadMeasurements,
+  saveMeasurements as ownerSaveMeasurements,
   type MeasurementPayload,
 } from "../storage/measurements";
 import "./measurements.css";
@@ -37,6 +38,14 @@ export function Measurements({
   projectId: string;
   detailMode: DetailMode;
 }) {
+  const accountScope = useRef(currentOwnerScope()).current;
+  const readMeasurements = (id: string) =>
+    ownerReadMeasurements(id, accountScope);
+  const saveMeasurements = (
+    id: string,
+    input: import("../storage/measurements").MeasurementPayload,
+    revision: number | null,
+  ) => ownerSaveMeasurements(id, input, revision, accountScope);
   const t = useT(),
     locale = useContext(LanguageContext),
     operation = useRef(0),
