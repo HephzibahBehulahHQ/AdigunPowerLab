@@ -606,6 +606,7 @@ export default function App({
       });
     saveQueue.current = work;
     work.catch((e) => {
+      if (!owner.active || latest.current.id !== p.id) return;
       setSaveState("Save failed");
       setError((e as Error).message);
     });
