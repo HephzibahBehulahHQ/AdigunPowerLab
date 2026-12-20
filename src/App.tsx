@@ -90,6 +90,7 @@ import {
 import type { ProjectRecord } from "./storage/projects";
 import {
   downloadFile,
+  exportProject,
   exportLoads,
   previewImport,
   parseCSV,
@@ -439,7 +440,6 @@ export default function App({
     | "rename"
     | "help"
     | "save"
-    | "save-file"
     | null
   >(null);
   const [name, setName] = useState("");
@@ -1411,7 +1411,7 @@ export default function App({
               <span>
                 {saveState === "Saved locally"
                   ? {
-                      en: "Saved in this browser",
+                      en: "Saved locally in this browser",
                       de: "In diesem Browser gespeichert",
                       yo: "A fi pamọ́ nínú aṣàwákiri yìí",
                       pcm: "Saved inside this browser",
@@ -1659,7 +1659,7 @@ export default function App({
                     {t("Duplicate project")}
                   </button>
                   <button onClick={() => setDialog("save")}>{t("Save")}</button>
-                  <button onClick={() => setDialog("save-file")}>
+                  <button onClick={() => exportProject(project)}>
                     {t("Export project")}
                   </button>
                   <button onClick={() => fileInput.current?.click()}>
@@ -1724,7 +1724,7 @@ export default function App({
             <button
               className="button small-button"
               aria-label={t("Export project")}
-              onClick={() => setDialog("save-file")}
+              onClick={() => exportProject(project)}
             >
               <Download size={15} />
               <span>{t("Export project")}</span>
@@ -1746,7 +1746,7 @@ export default function App({
               <span>{error}</span>
               <button
                 className="button small-button"
-                onClick={() => setDialog("save-file")}
+                onClick={() => exportProject(project)}
               >
                 {t("Export project")}
               </button>
@@ -2422,7 +2422,7 @@ export default function App({
                         <div className="button-row">
                           <button
                             className="button"
-                            onClick={() => setDialog("save-file")}
+                            onClick={() => exportProject(project)}
                           >
                             <Download size={16} />
                             {t("Export project")}
@@ -2782,13 +2782,12 @@ export default function App({
             </div>
           </Modal>
         )}
-        {(dialog === "save" || dialog === "save-file") && (
+        {dialog === "save" && (
           <ProjectSaveDialog
             key={project.id + dialog}
             project={project}
             owner={owner}
             locale={locale}
-            initialFile={dialog === "save-file"}
             cloudRevision={
               cloudTarget?.id === project.id ? cloudTarget.revision : null
             }

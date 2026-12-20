@@ -80,7 +80,6 @@ export function ProjectSaveDialog({
   project,
   owner,
   locale,
-  initialFile = false,
   cloudRevision,
   saveBrowser,
   done,
@@ -89,7 +88,6 @@ export function ProjectSaveDialog({
   project: Project;
   owner: OwnerScope;
   locale: Locale;
-  initialFile?: boolean;
   cloudRevision: number | null;
   saveBrowser: (project: Project) => Promise<unknown>;
   done: (project: Project, message: string, cloudRevision?: number) => void;
@@ -97,7 +95,7 @@ export function ProjectSaveDialog({
 }) {
   const t = copy[locale] || copy.en;
   const [name, setName] = useState(project.name);
-  const [destination, setDestination] = useState(initialFile ? "file" : "");
+  const [destination, setDestination] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const save = async () => {

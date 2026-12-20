@@ -24,7 +24,37 @@ export function createOwnerScope(userId: string | null): OwnerScope {
     active: true,
   };
 }
-let scope = createOwnerScope(null);
+// A guest may refresh the same tab. Never restore an unrelated visit, a
+// duplicated tab, or a previous account from a shared browser preference.
+const guestKey = "adigunpowerlab.guest-reload.v1";
+function browserScope(userId: string | null, boot = false): OwnerScope {
+  const fresh = createOwnerScope(userId);
+  try {
+    const previous = sessionStorage.getItem(guestKey);
+    sessionStorage.removeItem(guestKey);
+    if (userId) return fresh;
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
+    const resume =
+      boot &&
+      navigation?.type === "reload" &&
+      previous &&
+      /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(previous);
+    const id = resume ? previous : fresh.instance;
+    sessionStorage.setItem(guestKey, id);
+    if (resume)
+      return {
+        ...fresh,
+        databaseName: "AdigunPowerLab/private-v3/guest-document/" + id,
+        preferencePrefix:
+          "adigunpowerlab/private-v3/guest-document/" + id + "/",
+      };
+  } catch {
+    /* Denied storage leaves a new document-only guest. */
+  }
+  return fresh;
+}
+let scope = browserScope(null, true);
 const listeners = new Set<() => void>();
 export const currentOwnerScope = () => scope;
 export function subscribeOwnerScope(listener: () => void) {
@@ -54,7 +84,7 @@ export function selectVerifiedOwner(
 ) {
   if (scope.userId === userId && !forceGuestReset) return scope;
   invalidateOwnerScope(scope);
-  scope = createOwnerScope(userId);
+  scope = browserScope(userId);
   for (const listener of listeners) listener();
   return scope;
 }
