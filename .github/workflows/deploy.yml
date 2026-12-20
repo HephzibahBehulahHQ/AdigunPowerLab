@@ -84,6 +84,7 @@ jobs:
               .write();
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           ref: ${{ steps.validation.outputs.sha }}
       - name: Enforce strict records and exact owner-delegated frontend scope
         run: |
@@ -174,6 +175,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           ref: ${{ needs.prepare.outputs.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
