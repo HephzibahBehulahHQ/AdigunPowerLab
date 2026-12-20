@@ -132,8 +132,11 @@ test("invalid persisted records are skipped with a warning and retained intact f
       deleted: false,
       savedAt: "2026-11-05T10:00:00.000Z",
     };
+    const scope = (
+      await import(/* @vite-ignore */ "/src/storage/ownerScope.ts" as string)
+    ).currentOwnerScope();
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("AdigunPowerLab", 2);
+      const request = indexedDB.open(scope.databaseName, 2);
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
@@ -189,7 +192,13 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
         const path = "/src/storage/projects.ts";
         const store = await import(path);
         const id = JSON.parse(
-          localStorage.getItem("powerlab:ui:currentProject")!,
+          localStorage.getItem(
+            (
+              await import(
+                /* @vite-ignore */ "/src/storage/ownerScope.ts" as string
+              )
+            ).currentOwnerScope().preferencePrefix + "currentProject",
+          )!,
         );
         return (await store.listProjects()).find(
           (row: { id: string }) => row.id === id,
@@ -201,7 +210,15 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
   await page.evaluate(async () => {
     const path = "/src/storage/projects.ts";
     const store = await import(path);
-    const id = JSON.parse(localStorage.getItem("powerlab:ui:currentProject")!);
+    const id = JSON.parse(
+      localStorage.getItem(
+        (
+          await import(
+            /* @vite-ignore */ "/src/storage/ownerScope.ts" as string
+          )
+        ).currentOwnerScope().preferencePrefix + "currentProject",
+      )!,
+    );
     const record = (await store.listProjects()).find(
       (row: { id: string }) => row.id === id,
     );
@@ -212,7 +229,11 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
       updatedAt: new Date(Date.now() + 1000).toISOString(),
     };
     await store.saveProject(external, record.project.revision);
-    const channel = new BroadcastChannel("AdigunPowerLab");
+    const channel = new BroadcastChannel(
+      (
+        await import(/* @vite-ignore */ "/src/storage/ownerScope.ts" as string)
+      ).currentOwnerScope().databaseName + "/project-changes",
+    );
     channel.postMessage({
       id,
       revision: external.revision,
@@ -235,7 +256,11 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
     .getByRole("button", { name: "Save", exact: true })
     .click();
   await page.getByRole("button", { name: "Save", exact: true }).click();
+  const save = page.getByRole("dialog", { name: "Save project", exact: true });
+  await save.getByLabel("Choose a destination").selectOption("browser");
+  await save.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".save-badge")).toContainText("Save failed");
+  if (await save.isVisible()) await page.keyboard.press("Escape");
   await expect(page.locator(".load-table")).toContainText("Recovery heater");
   const downloaded = page.waitForEvent("download");
   await page
@@ -248,7 +273,15 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
   const winner = await page.evaluate(async () => {
     const path = "/src/storage/projects.ts";
     const store = await import(path);
-    const id = JSON.parse(localStorage.getItem("powerlab:ui:currentProject")!);
+    const id = JSON.parse(
+      localStorage.getItem(
+        (
+          await import(
+            /* @vite-ignore */ "/src/storage/ownerScope.ts" as string
+          )
+        ).currentOwnerScope().preferencePrefix + "currentProject",
+      )!,
+    );
     return (await store.listProjects()).find(
       (row: { id: string }) => row.id === id,
     ).project;
@@ -270,7 +303,15 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
     const path = "/src/storage/projects.ts";
     const store = await import(path);
     const records = await store.listProjects();
-    const id = JSON.parse(localStorage.getItem("powerlab:ui:currentProject")!);
+    const id = JSON.parse(
+      localStorage.getItem(
+        (
+          await import(
+            /* @vite-ignore */ "/src/storage/ownerScope.ts" as string
+          )
+        ).currentOwnerScope().preferencePrefix + "currentProject",
+      )!,
+    );
     return {
       current: records.find((row: { id: string }) => row.id === id).project,
       original: records.find((row: { id: string }) => row.id === winnerId)

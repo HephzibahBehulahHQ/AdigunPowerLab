@@ -427,7 +427,13 @@ test("BOT previews circuit removal, keeps loads unassigned, and supports Undo", 
         /* @vite-ignore */ "/src/storage/projects.ts" as string
       );
       const id = JSON.parse(
-        localStorage.getItem("powerlab:ui:currentProject") ?? "null",
+        localStorage.getItem(
+          (
+            await import(
+              /* @vite-ignore */ "/src/storage/ownerScope.ts" as string
+            )
+          ).currentOwnerScope().preferencePrefix + "currentProject",
+        ) ?? "null",
       );
       return (await storage.listProjects()).find(
         (record: { id: string }) => record.id === id,

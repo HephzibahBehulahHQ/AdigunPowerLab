@@ -117,12 +117,12 @@ test("synthetic transport: native named browser Save, picker cancellation and sa
     .getByLabel("Project name", { exact: true })
     .fill("Cancelled proposed name");
   await page.screenshot({
-    path: "/workspace/accounts-engineering-b/powerlab-native-save-desktop.png",
+    path: test.info().outputPath("powerlab-native-save-desktop.png"),
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(save).toBeInViewport({ ratio: 1 });
   await page.screenshot({
-    path: "/workspace/accounts-engineering-b/powerlab-native-save-phone.png",
+    path: test.info().outputPath("powerlab-native-save-phone.png"),
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await save
@@ -162,13 +162,15 @@ test("synthetic transport: native named browser Save, picker cancellation and sa
     .selectOption("file");
   await save.getByRole("button", { name: "Save", exact: true }).click();
   await expect(save).not.toBeVisible();
-  expect(
-    await page.evaluate(
-      () =>
-        (window as unknown as { powerlabFileClosed: boolean })
-          .powerlabFileClosed,
-    ),
-  ).toBe(true);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as { powerlabFileClosed: boolean })
+            .powerlabFileClosed,
+      ),
+    )
+    .toBe(true);
   expect(
     JSON.parse(
       await page.evaluate(

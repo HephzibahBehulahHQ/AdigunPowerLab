@@ -73,6 +73,7 @@ type PickerWindow = Window & {
     createWritable: () => Promise<{
       write: (data: string) => Promise<void>;
       close: () => Promise<void>;
+      abort?: () => Promise<void>;
     }>;
   }>;
 };
@@ -163,9 +164,19 @@ export function ProjectSaveDialog({
         }
         if (handle) {
           const writable = await handle.createWritable();
-          assertOwnerScope(owner);
-          await writable.write(JSON.stringify(next, null, 2));
-          await writable.close();
+          try {
+            assertOwnerScope(owner);
+            await writable.write(JSON.stringify(next, null, 2));
+            assertOwnerScope(owner);
+            await writable.close();
+          } catch (error) {
+            try {
+              await writable.abort?.();
+            } catch {
+              // Keep the original write or ownership error.
+            }
+            throw error;
+          }
           assertOwnerScope(owner);
           done(next, t[10]);
         } else {

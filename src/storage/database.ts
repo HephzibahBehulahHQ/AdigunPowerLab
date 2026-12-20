@@ -109,8 +109,8 @@ async function migrateLegacyStores(db: IDBDatabase): Promise<void> {
   });
   if (done) return;
   const [bills, measurements] = await Promise.all([
-    legacyRows("AdigunPowerLab-billing", "drafts"),
-    legacyRows("AdigunPowerLabMeasurements", "datasets"),
+    legacyRows(db.name + "-billing", "drafts"),
+    legacyRows(db.name + "Measurements", "datasets"),
   ]);
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction(
@@ -265,7 +265,23 @@ export function openPowerLabDatabase(
         connections.delete(owner);
       };
       // Historic shared databases have no provable owner. Never auto-migrate them into a new account.
-      resolve(bindDatabase(database, owner));
+      const scoped = bindDatabase(database, owner);
+      // Upgrade only companion data already bound to this exact private namespace.
+      // Shared v1 databases have no provable owner and remain untouched.
+      const upgrade = async () => {
+        if (typeof indexedDB.databases === "function") {
+          const names = [
+            database.name + "-billing",
+            database.name + "Measurements",
+          ];
+          const stores = await indexedDB.databases().catch(() => []);
+          if (stores.some((store) => store.name && names.includes(store.name)))
+            await migrateLegacyStores(scoped);
+        }
+        assertOwnerScope(owner);
+        return scoped;
+      };
+      resolve(upgrade());
     };
   }).catch((error) => {
     opened.get(owner)?.close();
