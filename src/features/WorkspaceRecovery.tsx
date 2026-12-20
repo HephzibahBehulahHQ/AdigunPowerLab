@@ -1,3 +1,4 @@
+import { currentOwnerScope } from "../storage/ownerScope";
 import { useEffect, useRef, useState } from "react";
 import { Download, FolderOpen, ShieldCheck } from "lucide-react";
 import type { Project } from "../domain/types";
@@ -8,9 +9,9 @@ import {
   type ArchivePreview,
 } from "../import-export/archive";
 import {
-  collectWorkspaceBackup,
-  previewWorkspaceBackup,
-  restoreWorkspaceBackup,
+  collectWorkspaceBackup as ownerCollectWorkspaceBackup,
+  previewWorkspaceBackup as ownerPreviewWorkspaceBackup,
+  restoreWorkspaceBackup as ownerRestoreWorkspaceBackup,
 } from "../storage/archive";
 import { listProjects } from "../storage/projects";
 import { Field } from "./ui";
@@ -26,6 +27,17 @@ export function WorkspaceRecovery({
     activeIds: string[];
   }) => void | Promise<void>;
 }) {
+  const accountScope = useRef(currentOwnerScope()).current;
+  const collectWorkspaceBackup = (
+    options: Parameters<typeof ownerCollectWorkspaceBackup>[0],
+  ) => ownerCollectWorkspaceBackup(options, accountScope);
+  const previewWorkspaceBackup = (
+    input: Parameters<typeof ownerPreviewWorkspaceBackup>[0],
+  ) => ownerPreviewWorkspaceBackup(input, accountScope);
+  const restoreWorkspaceBackup = (
+    input: Parameters<typeof ownerRestoreWorkspaceBackup>[0],
+    options: Parameters<typeof ownerRestoreWorkspaceBackup>[1],
+  ) => ownerRestoreWorkspaceBackup(input, options, accountScope);
   const t = useT(),
     input = useRef<HTMLInputElement>(null),
     operation = useRef(0);

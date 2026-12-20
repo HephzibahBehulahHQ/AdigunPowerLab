@@ -66,3 +66,27 @@ export function ownTransaction(owner: OwnerScope, transaction: IDBTransaction) {
   transaction.addEventListener("error", finished, { once: true });
   return transaction;
 }
+
+/** Private browser drafts have the same immutable ownership as IndexedDB records. */
+export function ownerStorage(
+  owner: OwnerScope = currentOwnerScope(),
+): Pick<Storage, "getItem" | "setItem" | "removeItem"> {
+  return {
+    getItem(key) {
+      if (!owner.active) return null;
+      try {
+        return localStorage.getItem(owner.preferencePrefix + key);
+      } catch {
+        return null;
+      }
+    },
+    setItem(key, value) {
+      assertOwnerScope(owner);
+      localStorage.setItem(owner.preferencePrefix + key, value);
+    },
+    removeItem(key) {
+      assertOwnerScope(owner);
+      localStorage.removeItem(owner.preferencePrefix + key);
+    },
+  };
+}

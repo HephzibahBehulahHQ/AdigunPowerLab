@@ -1,3 +1,4 @@
+import { ownerStorage } from "../storage/ownerScope";
 import { useContext, useMemo, useState } from "react";
 import { Download, GitCompare, RotateCcw, Save } from "lucide-react";
 import { LanguageContext } from "../i18n";
@@ -472,9 +473,11 @@ function fmt(value: number, digits = 3) {
   }).format(value);
 }
 
-function loadSaved(): RadialNetworkInput {
+function loadSaved(privateStorage = ownerStorage()): RadialNetworkInput {
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null");
+    const value: unknown = JSON.parse(
+      privateStorage.getItem(SAVE_KEY) ?? "null",
+    );
     return isRadialNetworkInput(value) &&
       validateRadialNetwork(value).length === 0
       ? value
@@ -498,10 +501,13 @@ export function RadialFeederExperiment({
 }: {
   activeDemand?: ActiveProjectDemand;
 }) {
+  const [privateStorage] = useState(() => ownerStorage());
   const locale = useContext(LanguageContext);
   const text = copy[locale];
   const trip = feederTripCopy[locale];
-  const [input, setInput] = useState<RadialNetworkInput>(loadSaved);
+  const [input, setInput] = useState<RadialNetworkInput>(() =>
+    loadSaved(privateStorage),
+  );
   const [saved, setSaved] = useState(false);
   const [demandPreview, setDemandPreview] =
     useState<ProjectDemandSnapshot | null>(null);
@@ -580,7 +586,7 @@ export function RadialFeederExperiment({
   };
   const save = () => {
     if (errors.length) return;
-    localStorage.setItem(SAVE_KEY, JSON.stringify(input));
+    privateStorage.setItem(SAVE_KEY, JSON.stringify(input));
     setSaved(true);
   };
   const capture = () => {

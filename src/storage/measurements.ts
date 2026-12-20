@@ -1,3 +1,4 @@
+import { currentOwnerScope, type OwnerScope } from "./ownerScope";
 import { openPowerLabDatabase as db } from "./database";
 import { readCommitted } from "./transactions";
 import {
@@ -66,8 +67,9 @@ export function validateMeasurementPayload(input: unknown): {
 }
 export async function readMeasurements(
   projectId: string,
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<{ saved: SavedMeasurements; parsed: MeasurementImport } | null> {
-  const database = await db();
+  const database = await db(owner);
   const raw = await readCommitted(database, "measurements", (store) =>
     store.get(projectId),
   );
@@ -98,11 +100,12 @@ export async function saveMeasurements(
   projectId: string,
   input: MeasurementPayload,
   expectedRevision: number | null,
+  owner: OwnerScope = currentOwnerScope(),
 ): Promise<SavedMeasurements> {
   if (!projectId || projectId.length > 240)
     throw new Error("A valid project is required for measurement saving.");
   const { payload } = validateMeasurementPayload(input),
-    database = await db();
+    database = await db(owner);
   return new Promise((resolve, reject) => {
     const tx = database.transaction("measurements", "readwrite"),
       store = tx.objectStore("measurements"),

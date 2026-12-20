@@ -1,3 +1,4 @@
+import { ownerStorage } from "../storage/ownerScope";
 import { useEffect, useMemo, useState } from "react";
 import {
   solveMeshedPowerFlow,
@@ -220,9 +221,9 @@ const switches = [
   ["bc", "B–C"],
 ] as const;
 
-function readCase(): typeof defaults {
+function readCase(privateStorage = ownerStorage()): typeof defaults {
   try {
-    const raw = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+    const raw = JSON.parse(privateStorage.getItem(storageKey) ?? "null");
     const saved = { ...defaults, ...raw };
     if (
       saved &&
@@ -251,7 +252,8 @@ function readCase(): typeof defaults {
 }
 
 export function MeshedPowerFlowExperiment({ locale }: { locale: Locale }) {
-  const [state, setState] = useState(readCase);
+  const [privateStorage] = useState(() => ownerStorage());
+  const [state, setState] = useState(() => readCase(privateStorage));
   const [profileLow, setProfileLow] = useState(state.profileLow);
   const [profilePeak, setProfilePeak] = useState(state.profilePeak);
   const [saved, setSaved] = useState<boolean | null>(null);
@@ -527,7 +529,7 @@ export function MeshedPowerFlowExperiment({ locale }: { locale: Locale }) {
           disabled={!result.converged}
           onClick={() => {
             try {
-              localStorage.setItem(
+              privateStorage.setItem(
                 storageKey,
                 JSON.stringify({ ...state, profileLow, profilePeak }),
               );

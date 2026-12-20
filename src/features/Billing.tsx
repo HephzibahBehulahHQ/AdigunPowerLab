@@ -1,4 +1,9 @@
-import { liveDrafts, loadDraft, saveDraft } from "../storage/billing";
+import { currentOwnerScope } from "../storage/ownerScope";
+import {
+  liveDraftsFor,
+  loadDraft as ownerLoadDraft,
+  saveDraft as ownerSaveDraft,
+} from "../storage/billing";
 export { loadBillingDocument, saveBillingDocument } from "../storage/billing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -354,6 +359,14 @@ export function Billing({
   projectId,
   locale = "en",
 }: BillingProps) {
+  const accountScope = useRef(currentOwnerScope()).current;
+  const liveDrafts = liveDraftsFor(accountScope);
+  const loadDraft = (key: string) => ownerLoadDraft(key, accountScope);
+  const saveDraft = (
+    key: string,
+    bill: BillDocument,
+    revision: string | null,
+  ) => ownerSaveDraft(key, bill, revision, accountScope);
   const key = projectId ?? projectName;
   const l = reportLabels[locale];
   const u = ui[locale];

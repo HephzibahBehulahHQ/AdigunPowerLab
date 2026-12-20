@@ -1,3 +1,4 @@
+import { ownerStorage } from "../storage/ownerScope";
 import { useContext, useMemo, useState } from "react";
 import { Download, RotateCcw, Save, Wind } from "lucide-react";
 import {
@@ -157,6 +158,7 @@ function saveFile(filename: string, mime: string, content: string) {
 }
 
 export function WindResourceExperiment() {
+  const [privateStorage] = useState(() => ownerStorage());
   const locale = useContext(LanguageContext);
   const label = (message: string) => text(message, locale);
   const [reference, setReference] = useState<
@@ -164,7 +166,7 @@ export function WindResourceExperiment() {
   >(() => {
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem(INPUT_KEY) ?? "null",
+        privateStorage.getItem(INPUT_KEY) ?? "null",
       );
       if (validSaved(saved)) return saved.reference ?? "offshore";
     } catch {
@@ -176,7 +178,7 @@ export function WindResourceExperiment() {
   const [windText, setWindText] = useState(() => {
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem(INPUT_KEY) ?? "null",
+        privateStorage.getItem(INPUT_KEY) ?? "null",
       );
       if (validSaved(saved)) return saved.windSpeedsMps.join(", ");
     } catch {
@@ -187,7 +189,7 @@ export function WindResourceExperiment() {
   const [intervalHours, setIntervalHours] = useState(() => {
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem(INPUT_KEY) ?? "null",
+        privateStorage.getItem(INPUT_KEY) ?? "null",
       );
       if (validSaved(saved)) return saved.intervalHours;
     } catch {
@@ -198,7 +200,7 @@ export function WindResourceExperiment() {
   const [turbineCount, setTurbineCount] = useState(() => {
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem(INPUT_KEY) ?? "null",
+        privateStorage.getItem(INPUT_KEY) ?? "null",
       );
       if (validSaved(saved)) return saved.turbineCount;
     } catch {
@@ -449,7 +451,7 @@ export function WindResourceExperiment() {
           className="button"
           disabled={!result}
           onClick={() => {
-            localStorage.setItem(INPUT_KEY, JSON.stringify(inputs));
+            privateStorage.setItem(INPUT_KEY, JSON.stringify(inputs));
             setSaved(true);
           }}
         >
