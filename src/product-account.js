@@ -15,7 +15,11 @@ async function accountRequest(data, signal) {
     body: JSON.stringify(data),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error);
+  if (!response.ok) {
+    const error = new Error(result.error);
+    error.retryAfter = response.headers.get("Retry-After");
+    throw error;
+  }
   return result;
 }
 
@@ -188,6 +192,14 @@ for (const [locale, text] of Object.entries({
     "Show password": text[2],
     "Hide password": text[3],
   });
+for (const [locale, text] of Object.entries({
+  de: "Zu viele Anfragen. Warten Sie vor dem nächsten Versuch.",
+  yo: "Ìbéèrè ti pọ̀ jù. Dúró kí o tó tún gbìyànjú.",
+  pcm: "Too many requests. Wait before you try again.",
+}))
+  accountTranslations[locale][
+    "Too many requests. Please wait before trying again."
+  ] = text;
 function accountText(text) {
   return accountTranslations[document.documentElement.lang]?.[text] || text;
 }
@@ -198,7 +210,7 @@ const errors = {
   "email-code-request-required": "Request a new email code to continue.",
   "product-account-not-authorized":
     "Try signing in or resetting your PowerLab password.",
-  "wait-and-retry": "Too many requests. Wait a minute and try again.",
+  "wait-and-retry": "Too many requests. Please wait before trying again.",
 };
 
 let mountedAccount;
@@ -507,10 +519,13 @@ export function mountProductAccount(accountButton) {
     try {
       await operation({ signal, valid });
     } catch (error) {
-      if (valid())
+      if (valid()) {
         message.textContent = accountText(
           errors[error.message] || "Account service unavailable. Try again.",
         );
+        if (error.retryAfter)
+          message.textContent += " (Retry-After: " + error.retryAfter + ")";
+      }
     } finally {
       if (valid()) button.disabled = false;
     }

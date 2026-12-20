@@ -114,3 +114,12 @@ body.powerlab-owner-check [data-private-profile] {
 .product-account [data-credentials] > label[hidden] {
   display: none;
 }
+
+.product-account button {
+  min-height: 38px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border, #456070);
+  border-radius: 5px;
+  background: var(--surface2, #142435);
+  font-weight: 650;
+}

@@ -184,6 +184,37 @@ try {
   console.log(
     "PASS actual controller nonce, verified owner, immediate logout, A→B native scope switch and delayed logout acknowledgement (synthetic transport only)",
   );
+  const limited = await context.newPage();
+  await limited.route("**/api/account", (route) =>
+    route.request().postDataJSON().step === "guest"
+      ? route.fulfill({ json: { step: "guest", remainingMs: 240000 } })
+      : route.fulfill({
+          status: 429,
+          headers: { "Retry-After": "17" },
+          json: { error: "wait-and-retry" },
+        }),
+  );
+  await limited.goto(`http://127.0.0.1:${server.address().port}/`);
+  await limited.waitForFunction(
+    () => window.owner && !document.querySelector("#root").inert,
+  );
+  await limited.locator("#account").click();
+  await limited
+    .getByLabel("Email", { exact: true })
+    .fill("rate@synthetic.invalid");
+  await limited
+    .getByLabel("Password", { exact: true })
+    .fill("synthetic-password123");
+  await limited.getByRole("button", { name: "Sign in", exact: true }).click();
+  await limited
+    .getByRole("status")
+    .filter({ hasText: "Retry-After: 17" })
+    .waitFor();
+  assert.equal(
+    (await limited.getByRole("status").textContent()).includes("minute"),
+    false,
+  );
+  console.log("PASS provider retry header retained without inventing a minute");
 } finally {
   await browser.close();
   await new Promise((r) => server.close(r));
