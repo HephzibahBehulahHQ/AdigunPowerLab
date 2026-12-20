@@ -30,3 +30,19 @@ jobs:
       - run: POWERLAB_BASE_PATH=/AdigunPowerLab/ node scripts/update-smoke.mjs
       - run: node scripts/offline-smoke.mjs
       - run: POWERLAB_BASE_PATH=/AdigunPowerLab/ node scripts/offline-smoke.mjs
+
+  private-postgresql-roles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned isolated PostgreSQL harness only
+        run: npm install --prefix "$RUNNER_TEMP/powerlab-pg" --no-save --package-lock=false @electric-sql/pglite@0.6.3
+      - name: Verify native owner/session roles and provider account flags
+        run: |
+          export PGLITE_MODULE="$RUNNER_TEMP/powerlab-pg/node_modules/@electric-sql/pglite/dist/index.js"
+          node scripts/test-private-session-lifecycle.mjs
+          node scripts/test-provider-account-flags.mjs
+          node scripts/test-private-workspace.mjs

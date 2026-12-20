@@ -27,6 +27,9 @@ const sql = await migration("20261220130854_powerlab_private_workspace.sql");
 const sessionSQL = await migration(
   "20261220123822_powerlab_session_lifecycle.sql",
 );
+const providerGuardSQL = await migration(
+  "DRAFT_20261220_powerlab_provider_anonymous_guard.sql",
+);
 const avatar =
   "data:image/png;base64," +
   (
@@ -50,10 +53,13 @@ try {
   await db.exec(`create role anon;create role authenticated;create schema auth;
  create function auth.jwt() returns jsonb language sql stable as $$ select current_setting('request.jwt.claims')::jsonb $$;
  create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt()->>'sub')::uuid $$;
- create table auth.users(id uuid primary key,email_confirmed_at timestamptz);
+ create table auth.users(id uuid primary key,email_confirmed_at timestamptz,is_anonymous boolean default false);
  create table auth.sessions(id uuid primary key,user_id uuid,not_after timestamptz);`);
   for (const uid of [a, b])
-    await db.query("insert into auth.users values($1,now())", [uid]);
+    await db.query(
+      "insert into auth.users(id,email_confirmed_at) values($1,now())",
+      [uid],
+    );
   for (const [sid, uid] of [
     [sa, a],
     [sb, b],
@@ -69,6 +75,7 @@ try {
   insert into ${ns}.verified_sessions select id,user_id,now()+interval '1 hour' from auth.sessions;`);
   }
   await db.exec(sessionSQL);
+  await db.exec(providerGuardSQL);
   await db.exec(sql);
   for (const prefix of prefixes) {
     const call = async (op, payload = {}, uid = a, sid = sa) =>
