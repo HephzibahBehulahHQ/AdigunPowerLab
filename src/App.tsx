@@ -350,7 +350,11 @@ export default function App({
       const next = detail.project;
       latest.current = structuredClone(next.document);
       setProject(latest.current);
-      setCloudTarget({ id: next.id, revision: next.revision });
+      setCloudTarget(
+        event.type === "powerlab-open-browser-project"
+          ? null
+          : { id: next.id, revision: next.revision },
+      );
       setSelected(undefined);
       setDialog(null);
       document
@@ -358,8 +362,11 @@ export default function App({
         ?.close();
     };
     window.addEventListener("powerlab-open-cloud-project", open);
-    return () =>
+    window.addEventListener("powerlab-open-browser-project", open);
+    return () => {
       window.removeEventListener("powerlab-open-cloud-project", open);
+      window.removeEventListener("powerlab-open-browser-project", open);
+    };
   }, [owner]);
   const [cloudTarget, setCloudTarget] = useState<{
     id: string;
@@ -502,6 +509,8 @@ export default function App({
     redo = useRef<Project[]>([]);
   const [historyTick, setHistoryTick] = useState(0);
   const latest = useRef(project);
+  owner.captureNative = () =>
+    owner.active && !owner.userId ? structuredClone(latest.current) : null;
   latest.current = project;
   const lastSaved = useRef(new Map<string, number>());
   const saveQueue = useRef<Promise<void>>(Promise.resolve());

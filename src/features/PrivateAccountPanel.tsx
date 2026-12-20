@@ -1,3 +1,9 @@
+import {
+  pendingGuestTransfer,
+  consumeGuestTransfer,
+} from "../storage/ownerScope";
+import { duplicateProject } from "../domain/project";
+import { saveProject } from "../storage/projects";
 import { useEffect, useState } from "react";
 import type { OwnerScope } from "../storage/ownerScope";
 import {
@@ -66,6 +72,7 @@ export function PrivateAccountPanel({
   locale: Locale;
 }) {
   const t = labels[locale] || labels.en;
+  const [guest, setGuest] = useState(() => pendingGuestTransfer(owner));
   const [profile, setProfile] = useState<PrivateProfile | null>(null);
   const [name, setName] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
@@ -168,6 +175,63 @@ export function PrivateAccountPanel({
       >
         {t[3]}
       </button>
+      {guest && (
+        <div>
+          <p>{guest.document.name}</p>
+          <p>
+            {
+              {
+                en: "Import before closing this tab; this pending copy is kept only in this document.",
+                de: "Vor dem Schließen dieses Tabs importieren; diese ausstehende Kopie bleibt nur in diesem Dokument.",
+                yo: "Gbé ẹ̀dà yìí wọlé kí o tó pa táàbù yìí; ó wà nínú ìwé yìí nìkan.",
+                pcm: "Import before you close this tab; this pending copy dey only for this document.",
+              }[locale]
+            }
+          </p>
+          <button
+            disabled={busy}
+            onClick={() =>
+              void run(async () => {
+                const current = pendingGuestTransfer(owner);
+                if (current?.token !== guest.token)
+                  throw new Error(
+                    "Guest draft no longer belongs to this account",
+                  );
+                const copy = duplicateProject(current.document);
+                await saveProject(copy, undefined, owner);
+                if (!owner.active) return;
+                consumeGuestTransfer(owner, current.token);
+                setGuest(pendingGuestTransfer(owner));
+                window.dispatchEvent(
+                  new CustomEvent("powerlab-open-browser-project", {
+                    detail: {
+                      owner: owner.instance,
+                      project: { id: copy.id, document: copy },
+                    },
+                  }),
+                );
+                setMessage(
+                  {
+                    en: "Imported into this browser only; no cloud upload.",
+                    de: "Nur in diesen Browser importiert; kein Cloud-Upload.",
+                    yo: "A gbé e wọ aṣàwákiri yìí nìkan; a kò fi sí ìpamọ́ àwọsánmà.",
+                    pcm: "Imported inside this browser only; no cloud upload.",
+                  }[locale],
+                );
+              })
+            }
+          >
+            {
+              {
+                en: "Import guest project as a browser copy",
+                de: "Gastprojekt als Browserkopie importieren",
+                yo: "Gbé iṣẹ́ àlejò wọlé gẹ́gẹ́ bí ẹ̀dà aṣàwákiri",
+                pcm: "Import guest project as browser copy",
+              }[locale]
+            }
+          </button>
+        </div>
+      )}
       <h3>{t[4]}</h3>
       {ready && !rows.length && <p>{t[7]}</p>}
       <ul>

@@ -1,7 +1,12 @@
 import { createPortal } from "react-dom";
 import { PrivateAccountPanel } from "./features/PrivateAccountPanel";
 import type { Locale } from "./i18n";
-import React, { useSyncExternalStore } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { currentOwnerScope, subscribeOwnerScope } from "./storage/ownerScope";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -48,8 +53,24 @@ function OwnedApplication() {
     currentOwnerScope,
     currentOwnerScope,
   );
+  useLayoutEffect(() => {
+    document.getElementById("root")!.dataset.ownerInstance = owner.instance;
+    document.body.classList.remove("powerlab-owner-check");
+  }, [owner.instance]);
   const profileTarget = document.querySelector("[data-private-profile]");
-  const locale = (document.documentElement.lang || "en") as Locale;
+  const [locale, setLocale] = useState(
+    (document.documentElement.lang || "en") as Locale,
+  );
+  useEffect(() => {
+    const observer = new MutationObserver(() =>
+      setLocale((document.documentElement.lang || "en") as Locale),
+    );
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    return () => observer.disconnect();
+  }, []);
   return (
     <>
       <App

@@ -94,3 +94,9 @@
   margin-block: 0.6rem;
   overflow-wrap: anywhere;
 }
+
+body.powerlab-owner-check #root,
+body.powerlab-owner-check [data-private-profile] {
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -6,6 +6,7 @@ export interface OwnerScope {
   readonly preferencePrefix: string;
   readonly pendingTransactions: Set<IDBTransaction>;
   active: boolean;
+  captureNative?: () => import("../domain/types").Project | null;
 }
 export function createOwnerScope(userId: string | null): OwnerScope {
   if (userId !== null && (!userId || userId.length > 200))
@@ -37,6 +38,7 @@ export function assertOwnerScope(owner: OwnerScope) {
 }
 export function invalidateOwnerScope(owner: OwnerScope) {
   owner.active = false;
+  owner.captureNative = undefined;
   for (const transaction of owner.pendingTransactions) {
     try {
       transaction.abort();
@@ -50,8 +52,7 @@ export function selectVerifiedOwner(
   userId: string | null,
   forceGuestReset = false,
 ) {
-  if (scope.userId === userId && !(forceGuestReset && userId === null))
-    return scope;
+  if (scope.userId === userId && !forceGuestReset) return scope;
   invalidateOwnerScope(scope);
   scope = createOwnerScope(userId);
   for (const listener of listeners) listener();
@@ -89,4 +90,49 @@ export function ownerStorage(
       localStorage.removeItem(owner.preferencePrefix + key);
     },
   };
+}
+
+// Document-only provenance. No shared/sessionStorage continuity can be cloned into another page.
+export interface GuestTransfer {
+  readonly token: string;
+  readonly document: import("../domain/types").Project;
+  readonly sourceInstance: string;
+}
+const provenTransfers = new WeakSet<GuestTransfer>();
+const ownerTransfers = new Map<string, GuestTransfer[]>();
+export function captureGuestTransfer(): GuestTransfer | null {
+  if (!scope.active || scope.userId || !scope.captureNative) return null;
+  const document = scope.captureNative();
+  if (!document) return null;
+  const transfer = Object.freeze({
+    token: crypto.randomUUID(),
+    sourceInstance: scope.instance,
+    document: structuredClone(document),
+  });
+  provenTransfers.add(transfer);
+  return transfer;
+}
+export function bindGuestTransfer(transfer: GuestTransfer, userId: string) {
+  if (
+    !provenTransfers.has(transfer) ||
+    !scope.active ||
+    scope.userId !== userId
+  )
+    return false;
+  ownerTransfers.set(userId, [...(ownerTransfers.get(userId) || []), transfer]);
+  provenTransfers.delete(transfer);
+  return true;
+}
+export function pendingGuestTransfer(owner: OwnerScope) {
+  if (!owner.active || !owner.userId) return null;
+  return ownerTransfers.get(owner.userId)?.[0] || null;
+}
+export function consumeGuestTransfer(owner: OwnerScope, token: string) {
+  if (!owner.active || !owner.userId) return false;
+  const transfers = ownerTransfers.get(owner.userId) || [];
+  if (!transfers.some((item) => item.token === token)) return false;
+  const remaining = transfers.filter((item) => item.token !== token);
+  if (remaining.length) ownerTransfers.set(owner.userId, remaining);
+  else ownerTransfers.delete(owner.userId);
+  return true;
 }

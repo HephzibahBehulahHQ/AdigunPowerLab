@@ -217,7 +217,16 @@ export function ProjectSaveDialog({
             >
               <option value="">—</option>
               <option value="browser">{t[3]}</option>
-              <option value="file">{t[4]}</option>
+              <option value="file">
+                {(window as PickerWindow).showSaveFilePicker
+                  ? t[4]
+                  : {
+                      en: "Download a file",
+                      de: "Datei herunterladen",
+                      yo: "Gba fáìlì sí ẹ̀rọ",
+                      pcm: "Download a file",
+                    }[locale]}
+              </option>
               <option value="cloud" disabled={!owner.userId}>
                 {t[5]}
               </option>
