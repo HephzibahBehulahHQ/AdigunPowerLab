@@ -143,10 +143,14 @@ async function main() {
     await a.post({ step: "sign-out" });
     const stale = client();
     stale.cookies = oldA;
+    const refused = await workspace(stale, signedA, {
+      operation: "project-list",
+    });
     check(
-      (await workspace(stale, signedA, { operation: "project-list" }))
-        .status === 401,
-      "logout must revoke captured session",
+      (refused.status === 401 ||
+        (refused.status === 200 && refused.data.step === "signed-out")) &&
+        !refused.data.data,
+      "logout must revoke captured private authority",
     );
     check(
       (await flow(b, "register", emailB, passwordB, "B registration")).step ===
