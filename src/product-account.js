@@ -397,6 +397,9 @@ export function mountProductAccount(accountButton) {
     mode.disabled = active;
     code.disabled = !active;
     password.value = "";
+    password.type = "password";
+    visibility.textContent = accountText("Show password");
+    visibility.setAttribute("aria-pressed", "false");
     code.value = "";
     restart.hidden = !active;
     submit.textContent = accountText(
