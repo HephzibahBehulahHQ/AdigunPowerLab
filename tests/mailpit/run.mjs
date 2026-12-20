@@ -123,6 +123,7 @@ async function main() {
     const workspace = (session, signed, payload) =>
       session.post({
         step: "workspace",
+        expectedUserId: signed.user.id,
         expectedLoginNonce: signed.loginNonce,
         payload,
       });
