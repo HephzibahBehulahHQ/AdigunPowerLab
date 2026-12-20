@@ -247,10 +247,11 @@ export function mountProductAccount(accountButton) {
       </div>
       <label data-code hidden>Email code <input name="code" inputmode="numeric"
         autocomplete="one-time-code" pattern="[0-9]{6,10}" disabled required></label>
+      <div class="product-account-auth-actions"><button type="submit">Sign in</button><button type="button" data-mode="sign-in" hidden>Sign in</button><button type="button" data-mode="register">Create account</button><button type="button" data-mode="reset-password">Forgot password?</button></div>
       <label data-guest-choice><input type="checkbox" data-guest-consent>Keep this guest project for explicit import after sign-in</label>
       <button type="button" data-guest-download>Download guest project before signing in</button>
       <p>Import or download before closing this tab. Pending guest imports are not restored automatically.</p>
-      <div class="product-account-auth-actions"><button type="submit">Sign in</button><button type="button" data-mode="sign-in" hidden>Sign in</button><button type="button" data-mode="register">Create account</button><button type="button" data-mode="reset-password">Forgot password?</button></div>
+
       <button type="button" data-restart hidden>Start again</button>
     </form>
     <p role="status"></p>

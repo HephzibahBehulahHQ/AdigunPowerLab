@@ -123,3 +123,14 @@ body.powerlab-owner-check [data-private-profile] {
   background: var(--surface2, #142435);
   font-weight: 650;
 }
+
+.product-account [data-guest-choice] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.product-account [data-guest-choice] input {
+  width: auto;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
