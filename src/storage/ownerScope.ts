@@ -15,9 +15,12 @@ export function createOwnerScope(userId: string | null): OwnerScope {
     ? "user/" + encodeURIComponent(userId)
     : "guest-document/" + instance;
   return {
-    userId, instance, databaseName: "AdigunPowerLab/private-v3/" + suffix,
+    userId,
+    instance,
+    databaseName: "AdigunPowerLab/private-v3/" + suffix,
     preferencePrefix: "adigunpowerlab/private-v3/" + suffix + "/",
-    pendingTransactions: new Set(), active: true,
+    pendingTransactions: new Set(),
+    active: true,
   };
 }
 let scope = createOwnerScope(null);
@@ -25,7 +28,9 @@ const listeners = new Set<() => void>();
 export const currentOwnerScope = () => scope;
 export function subscribeOwnerScope(listener: () => void) {
   listeners.add(listener);
-  return () => { listeners.delete(listener); };
+  return () => {
+    listeners.delete(listener);
+  };
 }
 export function assertOwnerScope(owner: OwnerScope) {
   if (!owner.active) throw new Error("Account workspace changed");
@@ -33,12 +38,20 @@ export function assertOwnerScope(owner: OwnerScope) {
 export function invalidateOwnerScope(owner: OwnerScope) {
   owner.active = false;
   for (const transaction of owner.pendingTransactions) {
-    try { transaction.abort(); } catch { /* Already completed; never reassign it. */ }
+    try {
+      transaction.abort();
+    } catch {
+      /* Already completed; never reassign it. */
+    }
   }
   owner.pendingTransactions.clear();
 }
-export function selectVerifiedOwner(userId: string | null, forceGuestReset = false) {
-  if (scope.userId === userId && !(forceGuestReset && userId === null)) return scope;
+export function selectVerifiedOwner(
+  userId: string | null,
+  forceGuestReset = false,
+) {
+  if (scope.userId === userId && !(forceGuestReset && userId === null))
+    return scope;
   invalidateOwnerScope(scope);
   scope = createOwnerScope(userId);
   for (const listener of listeners) listener();

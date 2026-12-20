@@ -1,3 +1,9 @@
+import {
+  currentOwnerScope,
+  assertOwnerScope,
+  ownTransaction,
+  type OwnerScope,
+} from "./ownerScope";
 import { parseBillJson } from "../import-export/reports";
 import { parseMeasurementCSV } from "../import-export/measurements";
 
@@ -10,9 +16,9 @@ export const ARCHIVE_STORES = [
   "measurements",
   "recoveryRecords",
 ] as const;
-let connection: Promise<IDBDatabase> | undefined;
-let opened: IDBDatabase | undefined;
-let blockedOpenError: Error | undefined;
+const connections = new WeakMap<OwnerScope, Promise<IDBDatabase>>();
+const opened = new WeakMap<OwnerScope, IDBDatabase>();
+const blockedErrors = new WeakMap<OwnerScope, Error>();
 
 function legacyRows(name: string, store: string): Promise<unknown[]> {
   return new Promise((resolve, reject) => {
@@ -171,12 +177,39 @@ async function migrateLegacyStores(db: IDBDatabase): Promise<void> {
   });
 }
 
-export function openPowerLabDatabase(): Promise<IDBDatabase> {
-  // A blocked native open cannot be cancelled until the older connection closes.
-  // Reject retries promptly instead of queuing them behind that pending request.
-  if (blockedOpenError) return Promise.reject(blockedOpenError);
-  if (connection) return connection;
-  connection = new Promise<IDBDatabase>((resolve, reject) => {
+function bindDatabase(database: IDBDatabase, owner: OwnerScope): IDBDatabase {
+  return new Proxy(database, {
+    get(target, key) {
+      if (key === "transaction")
+        return (
+          names: string | string[],
+          mode?: IDBTransactionMode,
+          options?: IDBTransactionOptions,
+        ) => {
+          assertOwnerScope(owner);
+          return ownTransaction(
+            owner,
+            target.transaction(names, mode, options),
+          );
+        };
+      const value = Reflect.get(target, key, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+}
+export function openPowerLabDatabase(
+  owner: OwnerScope = currentOwnerScope(),
+): Promise<IDBDatabase> {
+  try {
+    assertOwnerScope(owner);
+  } catch (error) {
+    return Promise.reject(error);
+  }
+  const blocked = blockedErrors.get(owner);
+  if (blocked) return Promise.reject(blocked);
+  const existing = connections.get(owner);
+  if (existing) return existing;
+  const connection = new Promise<IDBDatabase>((resolve, reject) => {
     if (!globalThis.indexedDB) {
       reject(
         new Error(
@@ -185,18 +218,14 @@ export function openPowerLabDatabase(): Promise<IDBDatabase> {
       );
       return;
     }
-    const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
+    const request = indexedDB.open(owner.databaseName, DATABASE_VERSION);
     let rejected = false;
-    let blockedFailure: Error | undefined;
-    const releaseBlockedOpen = () => {
-      if (blockedOpenError === blockedFailure) blockedOpenError = undefined;
-    };
     request.onupgradeneeded = () => {
-      if (rejected) {
+      if (rejected || !owner.active) {
         request.transaction?.abort();
         return;
       }
-      const db = request.result;
+      const database = request.result;
       for (const [name, keyPath] of [
         ["projects", "id"],
         ["history", "key"],
@@ -205,55 +234,55 @@ export function openPowerLabDatabase(): Promise<IDBDatabase> {
         ["metadata", "key"],
         ["recoveryRecords", "key"],
       ]) {
-        if (!db.objectStoreNames.contains(name))
-          db.createObjectStore(name, { keyPath });
+        if (!database.objectStoreNames.contains(name))
+          database.createObjectStore(name, { keyPath });
       }
     };
     request.onblocked = () => {
       rejected = true;
-      blockedFailure = new Error(
-        "Close the older PowerLab tab to update local storage. Existing records remain unchanged.",
+      const error = new Error(
+        "Close the older PowerLab tab to update this account workspace. Existing records remain unchanged.",
       );
-      blockedOpenError = blockedFailure;
-      reject(blockedFailure);
+      blockedErrors.set(owner, error);
+      reject(error);
     };
     request.onerror = () => {
-      releaseBlockedOpen();
+      blockedErrors.delete(owner);
       reject(request.error ?? new Error("Local storage could not be opened."));
     };
     request.onsuccess = () => {
-      releaseBlockedOpen();
-      const db = request.result;
-      if (rejected) {
-        db.close();
+      blockedErrors.delete(owner);
+      const database = request.result;
+      if (rejected || !owner.active) {
+        database.close();
+        reject(new Error("Account workspace changed"));
         return;
       }
-      opened = db;
-      db.onversionchange = () => {
-        db.close();
-        opened = undefined;
-        connection = undefined;
+      opened.set(owner, database);
+      database.onversionchange = () => {
+        database.close();
+        opened.delete(owner);
+        connections.delete(owner);
       };
-      resolve(db);
+      // Historic shared databases have no provable owner. Never auto-migrate them into a new account.
+      resolve(bindDatabase(database, owner));
     };
-  })
-    .then(async (db) => {
-      await migrateLegacyStores(db);
-      return db;
-    })
-    .catch((error) => {
-      opened?.close();
-      opened = undefined;
-      connection = undefined;
-      throw error;
-    });
+  }).catch((error) => {
+    opened.get(owner)?.close();
+    opened.delete(owner);
+    connections.delete(owner);
+    throw error;
+  });
+  connections.set(owner, connection);
   return connection;
 }
-
-export function closePowerLabDatabase(): void {
-  opened?.close();
-  opened = undefined;
-  connection = undefined;
+export function closePowerLabDatabase(
+  owner: OwnerScope = currentOwnerScope(),
+): void {
+  opened.get(owner)?.close();
+  opened.delete(owner);
+  connections.delete(owner);
+  blockedErrors.delete(owner);
 }
 
 export async function readMigrationStatus(): Promise<unknown> {

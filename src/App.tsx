@@ -1,3 +1,4 @@
+import { currentOwnerScope } from "./storage/ownerScope";
 import {
   PowerLabLanding,
   PowerLabBrands,
@@ -77,12 +78,12 @@ import {
   createReferenceProject,
 } from "./data/reference-projects";
 import {
-  listProjects,
-  saveProject,
-  setTrashed,
-  projectHistory,
-  readPreference,
-  writePreference,
+  listProjects as ownerListProjects,
+  saveProject as ownerSaveProject,
+  setTrashed as ownerSetTrashed,
+  projectHistory as ownerProjectHistory,
+  readPreference as ownerReadPreference,
+  writePreference as ownerWritePreference,
 } from "./storage/projects";
 import type { ProjectRecord } from "./storage/projects";
 import {
@@ -305,6 +306,32 @@ const equipment: [string, string, number, number, number][] = [
 export default function App({
   accountLauncherRef,
 }: { accountLauncherRef?: RefCallback<HTMLButtonElement> } = {}) {
+  const owner = useRef(currentOwnerScope()).current;
+  const listProjects = useCallback(
+    (deleted = false) => ownerListProjects(deleted, owner),
+    [owner],
+  );
+  const saveProject = useCallback(
+    (value: Project, revision?: number) =>
+      ownerSaveProject(value, revision, owner),
+    [owner],
+  );
+  const setTrashed = useCallback(
+    (id: string, deleted: boolean) => ownerSetTrashed(id, deleted, owner),
+    [owner],
+  );
+  const projectHistory = useCallback(
+    (id: string) => ownerProjectHistory(id, owner),
+    [owner],
+  );
+  const readPreference = useCallback(
+    <T,>(key: string, fallback: T) => ownerReadPreference(key, fallback, owner),
+    [owner],
+  );
+  const writePreference = useCallback(
+    (key: string, value: unknown) => ownerWritePreference(key, value, owner),
+    [owner],
+  );
   const [locale, setLocale] = useState<Locale>(() =>
     readPreference("locale", "en"),
   );
@@ -556,7 +583,7 @@ export default function App({
   }, [project, loaded]);
   useEffect(() => {
     if (typeof BroadcastChannel === "undefined") return;
-    const c = new BroadcastChannel("AdigunPowerLab");
+    const c = new BroadcastChannel(owner.databaseName + "/project-changes");
     channel.current = c;
     c.onmessage = (e) => {
       if (

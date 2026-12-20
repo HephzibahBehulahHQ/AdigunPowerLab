@@ -1,3 +1,11 @@
+## Account isolation — 20 December 2026 WIP, not released
+
+The account rollout is being implemented independently of the cinematic-only approval. The candidate adds immutable owner-scoped browser databases and project-operation handles, document-only guests, quarantine of unassigned historical databases, and a real verified-subject/nonce-bound durable Worker session. The native client is not yet fully connected to the new protocol. No private cloud project/profile feature is claimed complete and no deployment is authorized by the old frontend record.
+
+ROOT independently tested and applied `20261220123822_powerlab_session_lifecycle.sql` in the existing main provider project, exact SHA256 `7518b7a04a58a81f1ecf0add29b29841c5903cf22e99ac4a40e279b4252bae54`. Both existing product registries now require actual provider session/user identity, confirmed email and JWT/provider/local expiry; member-only own-session revoke RPCs were added. Anonymous revocation is denied. Do not replay this migration. No account/password data or provider settings were recreated.
+
+Current local checks: TypeScript and eight targeted owner-scope/Worker tests pass; actual isolated PostgreSQL/PGlite lifecycle proof passed both namespaces. Full native/real-account/publication acceptance and all thirteen canonical release gates remain pending. No production source gate has been changed.
+
 ## First-visit power-film correction
 
 New unconfigured visits begin with the real hydroelectric generation movie. An explicit scene selection is saved locally; city, native Studio and substation/transmission films remain selectable. The native engineering model and account/backend code are unchanged. Root approved this product-fit correction under the owner’s delegated release authority; release still requires exact-head CI and the existing publisher.
