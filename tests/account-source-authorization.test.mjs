@@ -11,7 +11,11 @@ import {
   product,
   scope,
 } from "../scripts/account-source-authorization.mjs";
-const receipt = () => JSON.parse(readFileSync(receiptPath)),
+const receipt = () => ({
+    ...JSON.parse(readFileSync(receiptPath)),
+    status: "inactive",
+    rootDecision: null,
+  }),
   gate = () => JSON.parse(readFileSync(gatePath));
 test("inactive product proposal never authorizes publication or passes canonical gates", () => {
   const result = inspectAccountSourceAuthorization(receipt(), gate());
