@@ -975,3 +975,9 @@ Candidate `6116f1d0747e1da16da910df620724c8e18847df`: `npm run typecheck` passed
 The follow-up preserves any supplied `Retry-After` header and uses a generic wait instruction when no retry time is supplied, instead of inventing one minute. Scoped account buttons now have explicit readable padding, borders and 38px minimum height. Final native rate-header/composed-form checks remain pending until their actual result is recorded. No account release authority, canonical gate or provider configuration is changed.
 
 The production Worker entrypoint now explicitly keeps private workspace operations disabled as well as the production UI. Default workspace requests return 503 before provider access; prepared native/profile server fixture tests explicitly opt in through an injected test dependency. This does not change registration/sign-in/trial/session/logout authority. Hosted provider acceptance remains pending.
+
+## Recovery copy late-abort regression — scoped repair
+
+Hosted account run `50688800173` caught a false Save failed badge after a recovery copy was durably installed. The old conflicting autosave's rejection handler was unconditionally updating the new current project's save state. The original winning record and losing edits were not overwritten.
+
+The native browser regression now holds an actual IndexedDB abort acknowledgement until the independent recovered copy is stored, then releases the old failure. Unrepaired App source deterministically failed after that release. The scoped App repair ignores failure UI callbacks for an inactive captured owner or a project that is no longer current; storage conflict/revision/tombstone checks and queued work are unchanged. All five native recovery browser tests pass, including the 2.3 kW winning record, exported 3 kW losing draft, latest 3.1 kW recovered copy, clean new-project history and 24.8 kWh native result after reload. No retry, timeout increase or gate waiver was used.

@@ -1,3 +1,7 @@
+## Recovery save status ordering repair — pending renewed source review
+
+A real hosted failure was reproduced deterministically by delaying a conflicting IndexedDB abort until after Save a copy installed an independent native project. The one-line owner/current-project callback fence prevents the old failure from marking the new saved copy failed. The original winner and latest losing edits remain intact. All five native recovery browser checks pass; typecheck and renewed exact-source review remain pending. The prior account authorization receipt is stale for this source change and must not be reused. Private features remain disabled.
+
 ## Separate account-source authorization draft — inactive
 
 A product-specific additive source validator now requires the complete tracked inventory, matching reviewed git commit/current bytes, unchanged canonical pending gates and an actual matching root decision. Its receipt remains inactive with no root decision. Production private cloud/profile UI stays disabled; explicitly opted-in development fixtures exercise prepared paths. The original publisher/source-tip/native checks are preserved. No new approval or hosted privacy certification is asserted.

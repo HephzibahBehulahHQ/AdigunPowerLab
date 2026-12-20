@@ -288,11 +288,78 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
   });
   expect(winner.name).toBe("Winning saved revision");
   expect(winner.loads[0].rating).toBe(2.3);
+  // Hold a real conflicting autosave's abort acknowledgement until the new
+  // recovery copy is durable. The saved winning transaction is never changed.
+  await page.evaluate(() => {
+    const descriptor = Object.getOwnPropertyDescriptor(
+      IDBTransaction.prototype,
+      "onabort",
+    );
+    if (!descriptor?.set)
+      throw new Error("Native abort instrumentation unavailable");
+    const state = {
+      armed: true,
+      held: false,
+      release: undefined as (() => void) | undefined,
+    };
+    (window as unknown as { deferredConflict: typeof state }).deferredConflict =
+      state;
+    Object.defineProperty(IDBTransaction.prototype, "onabort", {
+      ...descriptor,
+      set: function (
+        this: IDBTransaction,
+        handler: ((this: IDBTransaction, event: Event) => unknown) | null,
+      ) {
+        descriptor.set!.call(
+          this,
+          function (this: IDBTransaction, event: Event) {
+            if (
+              state.armed &&
+              this.objectStoreNames.contains("projects") &&
+              this.objectStoreNames.contains("history")
+            ) {
+              state.armed = false;
+              state.held = true;
+              state.release = () => handler?.call(this, event);
+              return;
+            }
+            handler?.call(this, event);
+          },
+        );
+      },
+    });
+  });
+  await page
+    .getByRole("button", { name: "Edit Recovery heater", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByLabel(/^Rating/)
+    .fill("3.1");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Save", exact: true })
+    .click();
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { deferredConflict: { held: boolean } })
+        .deferredConflict.held,
+  );
   await page
     .locator(".app-alert")
     .getByRole("button", { name: "Save a copy", exact: true })
     .click();
   await expect(page.locator(".save-badge")).toContainText("Saved locally");
+  await page.evaluate(async () => {
+    (
+      window as unknown as { deferredConflict: { release: () => void } }
+    ).deferredConflict.release();
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+  });
+  await expect(page.locator(".save-badge")).toContainText("Saved locally");
+  await expect(page.locator(".app-alert")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Undo", exact: true }),
   ).toBeDisabled();
@@ -319,11 +386,11 @@ test("UI exports conflicting edits and recovers a new copy without overwriting t
     };
   }, winner.id);
   expect(recovered.current.id).not.toBe(winner.id);
-  expect(recovered.current.loads[0].rating).toBe(3);
+  expect(recovered.current.loads[0].rating).toBe(3.1);
   expect(recovered.original).toEqual(winner);
   await page.reload();
   await expect(page.locator(".load-table")).toContainText("Recovery heater");
-  await expect(page.locator(".load-table")).toContainText("24 kWh");
+  await expect(page.locator(".load-table")).toContainText("24.8 kWh");
 });
 
 test("changing the calendar range terminates the old real worker and retains only new-range results", async ({
