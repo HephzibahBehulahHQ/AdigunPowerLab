@@ -106,6 +106,11 @@ try {
     await page.evaluate(() => window.owner.currentOwnerScope().userId),
     "verified-A",
   );
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Full", "QuotaExceededError");
+    };
+  });
   await page.locator("#account").click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await page.waitForFunction(
@@ -114,6 +119,21 @@ try {
   assert.equal(
     await page.evaluate(() => document.querySelector("#root").inert),
     true,
+  );
+  // Server still returns A while logout has no acknowledgement.
+  const peer = await context.newPage();
+  await peer.goto(page.url());
+  await peer.waitForFunction(
+    () => window.owner && document.querySelector("#root").inert,
+  );
+  assert.equal(
+    await peer.evaluate(() => window.owner.currentOwnerScope().userId),
+    null,
+  );
+  await peer.close();
+  await page.bringToFront();
+  console.log(
+    "PASS quota-full signout prevents old server identity restoration in a new tab",
   );
   await page
     .getByLabel("Email", { exact: true })
@@ -132,6 +152,14 @@ try {
     () => window.owner.currentOwnerScope().userId === "verified-B",
   );
   releaseLogout?.();
+  const statusResponse = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/account") &&
+      response.request().postDataJSON().step === "session",
+  );
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await statusResponse;
+  await page.waitForFunction(() => !document.querySelector("#root").inert);
   await page.waitForTimeout(100);
   assert.equal(
     await page.evaluate(() => window.owner.currentOwnerScope().userId),

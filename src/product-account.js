@@ -255,22 +255,54 @@ export function mountProductAccount(accountButton) {
     typeof BroadcastChannel === "function"
       ? new BroadcastChannel("adigunpowerlab-identity-v3")
       : null;
-  const denyKey = "adigunpowerlab/logout-denied-v3";
-  const denied = () => {
-    try {
-      return localStorage.getItem(denyKey) === "1";
-    } catch {
+  // Restoration needs a positive marker for this exact login. Removing a key
+  // on logout does not need free quota and never touches a later login's key.
+  const marker = (nonce) => "adigunpowerlab/active-login-v4/" + nonce;
+  const retired = new Set();
+  let volatileIdentity = null;
+  function restorable(result) {
+    const nonce = result.loginNonce;
+    if (!nonce || retired.has(nonce)) return false;
+    if (
+      volatileIdentity &&
+      verifiedIdentity === volatileIdentity &&
+      nonce === volatileIdentity.nonce &&
+      result.user?.id === volatileIdentity.id
+    )
       return true;
-    }
-  };
-  const markDenied = (value) => {
     try {
-      if (value) localStorage.setItem(denyKey, "1");
-      else localStorage.removeItem(denyKey);
+      return localStorage.getItem(marker(nonce)) === "1";
     } catch {
-      /* Current document is still cleared. */
+      return false;
     }
-  };
+  }
+  function rememberLogin(nonce) {
+    volatileIdentity = null;
+    try {
+      localStorage.setItem(marker(nonce), "1");
+      if (localStorage.getItem(marker(nonce)) !== "1")
+        volatileIdentity = verifiedIdentity;
+    } catch {
+      volatileIdentity = verifiedIdentity;
+      // A fresh OTP still authorizes the current document, never automatic restore.
+    }
+  }
+  function retireLogin(nonce) {
+    if (!nonce) return;
+    retired.add(nonce);
+    try {
+      localStorage.removeItem(marker(nonce));
+      if (localStorage.getItem(marker(nonce)) === null) return;
+    } catch {
+      // Storage policy can change after sign-in. Also block server restoration.
+    }
+    try {
+      document.cookie =
+        "__Host-adigunpowerlab-local-logout=1; Path=/; Secure; SameSite=Lax; Max-Age=28800";
+    } catch {
+      // The current document still rejects this login.
+    }
+  }
   function invalidate(clearOwner = false) {
     requestRevision++;
     controller?.abort();
@@ -281,9 +313,9 @@ export function mountProductAccount(accountButton) {
     password.value = "";
     code.value = "";
     if (clearOwner) {
+      volatileIdentity = null;
       verifiedIdentity = null;
       signedIn = false;
-      verifiedIdentity = null;
       selectVerifiedOwner(null, true);
     }
   }
@@ -446,10 +478,6 @@ export function mountProductAccount(accountButton) {
       // Peer/logout/pagehide already clear their previous scope synchronously.
       workspace.inert = inStudio();
     }
-    if (denied() && !startTrial) {
-      updateAccess({ step: "guest", remainingMs: 0 });
-      return;
-    }
     try {
       const result = await accountRequest(
         revalidate
@@ -460,7 +488,7 @@ export function mountProductAccount(accountButton) {
         controller.signal,
       );
       if (revision !== requestRevision) return;
-      if (denied() && result.step === "signed-in") {
+      if (result.step === "signed-in" && !restorable(result)) {
         updateAccess({ step: "guest", remainingMs: 0 });
         return;
       }
@@ -516,12 +544,12 @@ export function mountProductAccount(accountButton) {
       );
       if (!valid()) return;
       trialAvailable = false;
-      if (result.step === "signed-in" && denied()) return;
+      if (result.step === "signed-in" && !restorable(result)) return;
       updateAccess(result);
     }),
   );
   signout.addEventListener("click", () => {
-    markDenied(true);
+    retireLogin(verifiedIdentity?.nonce);
     clearPrivateWorkspace();
     peer?.postMessage({ type: "identity-changed" });
     showAccount(false);
@@ -598,7 +626,7 @@ export function mountProductAccount(accountButton) {
           result.user?.email?.toLowerCase() === transfer.email
         )
           bindGuestTransfer(transfer.transfer, result.user.id);
-        markDenied(false);
+        rememberLogin(result.loginNonce);
         message.textContent = "";
         peer?.postMessage({ type: "identity-changed" });
       } else
@@ -621,7 +649,12 @@ export function mountProductAccount(accountButton) {
     if (signedIn) void refreshAccess(false, true);
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === denyKey && event.newValue === "1") {
+    if (
+      verifiedIdentity &&
+      (event.key === null ||
+        (event.key === marker(verifiedIdentity.nonce) &&
+          event.newValue !== "1"))
+    ) {
       clearPrivateWorkspace();
       showAccount(false);
     }
