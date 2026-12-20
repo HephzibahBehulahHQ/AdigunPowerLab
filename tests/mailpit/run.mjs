@@ -68,6 +68,25 @@ async function main() {
         email,
         password,
       });
+      if (begin.status !== 200) {
+        const known = [
+          "wait-and-retry",
+          "invalid-product-credentials",
+          "email-code-unavailable",
+          "account-unavailable",
+          "invalid-email-or-password",
+        ];
+        check(
+          false,
+          phase +
+            " HTTP " +
+            begin.status +
+            " " +
+            (known.includes(begin.data.error)
+              ? begin.data.error
+              : "unknown-refusal"),
+        );
+      }
       check(
         begin.status === 200 &&
           begin.data.step === "verify" &&
