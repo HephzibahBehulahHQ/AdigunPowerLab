@@ -88,9 +88,7 @@ test("synthetic transport: native named browser Save, picker cancellation and sa
     await account
       .getByLabel("Password", { exact: true })
       .fill("Synthetic fixture password123");
-    await account
-      .getByRole("button", { name: "Send email code", exact: true })
-      .click();
+    await account.getByRole("button", { name: "Sign in", exact: true }).click();
     await account.getByLabel("Email code", { exact: true }).fill("123456");
     await account
       .getByRole("button", { name: "Verify email code", exact: true })
@@ -295,9 +293,7 @@ test("synthetic transport: explicit guest consent is private to A and imports on
       await account
         .getByLabel("Keep this guest project for explicit import after sign-in")
         .check();
-    await account
-      .getByRole("button", { name: "Send email code", exact: true })
-      .click();
+    await account.getByRole("button", { name: "Sign in", exact: true }).click();
     await account.getByLabel("Email code", { exact: true }).fill("123456");
     await account
       .getByRole("button", { name: "Verify email code", exact: true })
@@ -357,10 +353,10 @@ test("synthetic guest transport: account controls follow all four native locales
   });
   await page.goto(host + "/#studio");
   for (const [locale, emailLabel, sendLabel, closeLabel] of [
-    ["en", "Email", "Send email code", "Back to tools"],
-    ["de", "E-Mail", "E-Mail-Code senden", "Zurück zu den Werkzeugen"],
-    ["yo", "Ímeèlì", "Fi kóòdù ímeèlì ránṣẹ́", "Padà sí irinṣẹ́"],
-    ["pcm", "Email", "Send email code", "Go back to tools"],
+    ["en", "Email", "Sign in", "Close"],
+    ["de", "E-Mail", "Anmelden", "Schließen"],
+    ["yo", "Ímeèlì", "Wọlé", "Pa dé"],
+    ["pcm", "Email", "Sign in", "Close"],
   ]) {
     await page.getByLabel(/Language|Sprache|Èdè/).selectOption(locale);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);

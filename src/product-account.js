@@ -167,6 +167,27 @@ accountTranslations.yo[guestLimit] =
   "Gbé iṣẹ́ wọlé tàbí gba á sí ẹ̀rọ kí o tó pa táàbù yìí. A kò ní dá àwọn iṣẹ́ àlejò tí kò tíì wọlé padà láìfọwọ́sí.";
 accountTranslations.pcm[guestLimit] =
   "Import or download before you close this tab. Pending guest imports no go restore by themselves.";
+for (const [locale, text] of Object.entries({
+  de: [
+    "Schließen",
+    "Passwort vergessen?",
+    "Passwort anzeigen",
+    "Passwort verbergen",
+  ],
+  yo: [
+    "Pa dé",
+    "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?",
+    "Fi ọ̀rọ̀ aṣínà hàn",
+    "Fi ọ̀rọ̀ aṣínà pamọ́",
+  ],
+  pcm: ["Close", "You forget password?", "Show password", "Hide password"],
+}))
+  Object.assign(accountTranslations[locale], {
+    Close: text[0],
+    "Forgot password?": text[1],
+    "Show password": text[2],
+    "Hide password": text[3],
+  });
 function accountText(text) {
   return accountTranslations[document.documentElement.lang]?.[text] || text;
 }
@@ -202,7 +223,7 @@ export function mountProductAccount(accountButton) {
     <p>Use your own PowerLab account, or try the tools for four minutes.</p>
     <form>
       <div data-credentials>
-        <label>Action <select name="mode">
+        <label hidden>Action <select name="mode">
           <option value="sign-in">Sign in</option>
           <option value="register">Create account</option>
           <option value="reset-password">Reset password</option>
@@ -210,20 +231,21 @@ export function mountProductAccount(accountButton) {
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
         <label data-password-label>Password <input name="password" type="password"
           autocomplete="current-password" minlength="12" maxlength="256" required></label>
+        <button type="button" data-password-visibility aria-pressed="false">Show password</button>
       </div>
       <label data-code hidden>Email code <input name="code" inputmode="numeric"
         autocomplete="one-time-code" pattern="[0-9]{6,10}" disabled required></label>
       <label data-guest-choice><input type="checkbox" data-guest-consent>Keep this guest project for explicit import after sign-in</label>
       <button type="button" data-guest-download>Download guest project before signing in</button>
       <p>Import or download before closing this tab. Pending guest imports are not restored automatically.</p>
-      <button type="submit">Send email code</button>
+      <div class="product-account-auth-actions"><button type="submit">Sign in</button><button type="button" data-mode="sign-in" hidden>Sign in</button><button type="button" data-mode="register">Create account</button><button type="button" data-mode="reset-password">Forgot password?</button></div>
       <button type="button" data-restart hidden>Start again</button>
     </form>
     <p role="status"></p>
     <div data-private-profile></div>
     <div class="product-account-actions">
       <button type="button" data-guest>Start four-minute trial</button>
-      <button type="button" data-close hidden>Back to tools</button>
+      <button type="button" data-close>Close</button>
       <button type="button" data-signout hidden>Sign out</button>
     </div>`;
   const profileIcon = accountButton.querySelector("svg");
@@ -248,7 +270,31 @@ export function mountProductAccount(accountButton) {
   let enteredStudio = false;
   let manualDialog = false;
   let requestRevision = 0;
+  const challengeKey = "adigunpowerlab/pending-challenge-v1";
   let challengeId = null;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(challengeKey) || "null");
+    if (
+      saved &&
+      typeof saved.id === "string" &&
+      saved.id.length <= 256 &&
+      ["sign-in", "register", "reset-password"].includes(saved.mode)
+    ) {
+      challengeId = saved.id;
+      mode.value = saved.mode;
+      verifying = true;
+    }
+  } catch {
+    /* An unavailable tab store does not grant account authority. */
+  }
+  const clearChallenge = () => {
+    challengeId = null;
+    try {
+      sessionStorage.removeItem(challengeKey);
+    } catch {
+      /* Memory still clears. */
+    }
+  };
   let guestAttempt = null;
   let controller = null;
   const peer =
@@ -303,11 +349,11 @@ export function mountProductAccount(accountButton) {
       // The current document still rejects this login.
     }
   }
-  function invalidate(clearOwner = false) {
+  function invalidate(clearOwner = false, preserveChallenge = false) {
     requestRevision++;
     controller?.abort();
     controller = null;
-    challengeId = null;
+    if (!preserveChallenge) clearChallenge();
     guestAttempt = null;
     find("[data-guest-consent]").checked = false;
     password.value = "";
@@ -342,8 +388,16 @@ export function mountProductAccount(accountButton) {
     code.value = "";
     restart.hidden = !active;
     submit.textContent = accountText(
-      active ? "Verify email code" : "Send email code",
+      active
+        ? "Verify email code"
+        : mode.value === "register"
+          ? "Create account"
+          : mode.value === "reset-password"
+            ? "Reset password"
+            : "Sign in",
     );
+    for (const action of dialog.querySelectorAll("[data-mode]"))
+      action.hidden = active || action.dataset.mode === mode.value;
     if (active) code.focus();
   }
 
@@ -360,7 +414,13 @@ export function mountProductAccount(accountButton) {
         node.textContent = original.replace(trimmed, accountText(trimmed));
     }
     submit.textContent = accountText(
-      verifying ? "Verify email code" : "Send email code",
+      verifying
+        ? "Verify email code"
+        : mode.value === "register"
+          ? "Create account"
+          : mode.value === "reset-password"
+            ? "Reset password"
+            : "Sign in",
     );
     dialog.lang = document.documentElement.lang || "en";
   }
@@ -372,7 +432,8 @@ export function mountProductAccount(accountButton) {
     form.hidden = signedIn;
     signout.hidden = !signedIn;
     guest.hidden = !trialAvailable || !workspace.inert;
-    close.hidden = workspace.inert;
+    close.hidden = false;
+    setVerification(verifying);
     if (!dialog.open) dialog.showModal();
   }
 
@@ -410,6 +471,7 @@ export function mountProductAccount(accountButton) {
       if (currentOwnerScope().userId) selectVerifiedOwner(null, true);
     }
     signedIn = incomingSignedIn;
+    if (signedIn) clearChallenge();
     if (workspace.dataset.ownerInstance === currentOwnerScope().instance)
       document.body.classList.remove("powerlab-owner-check");
     if (typeof result.trialAvailable === "boolean")
@@ -436,7 +498,7 @@ export function mountProductAccount(accountButton) {
   }
 
   async function run(button, operation) {
-    invalidate();
+    invalidate(false, true);
     const revision = requestRevision;
     controller = new AbortController();
     const signal = controller.signal;
@@ -461,6 +523,20 @@ export function mountProductAccount(accountButton) {
     password.autocomplete =
       mode.value === "sign-in" ? "current-password" : "new-password";
   });
+  for (const button of dialog.querySelectorAll("[data-mode]"))
+    button.addEventListener("click", () => {
+      mode.value = button.dataset.mode;
+      mode.dispatchEvent(new Event("change"));
+      localizeDialog();
+    });
+  const visibility = find("[data-password-visibility]");
+  visibility.addEventListener("click", () => {
+    password.type = password.type === "password" ? "text" : "password";
+    visibility.textContent = accountText(
+      password.type === "password" ? "Show password" : "Hide password",
+    );
+    visibility.setAttribute("aria-pressed", String(password.type === "text"));
+  });
   function bindButton(button) {
     launcher?.removeEventListener("click", showAccount);
     launcher = button;
@@ -468,7 +544,7 @@ export function mountProductAccount(accountButton) {
     syncRoute();
   }
   async function refreshAccess(startTrial, revalidate = false) {
-    invalidate();
+    invalidate(false, !signedIn);
     const revision = requestRevision;
     controller = new AbortController();
     if (revalidate) {
@@ -519,17 +595,17 @@ export function mountProductAccount(accountButton) {
   mountedAccount = { bindButton };
   window.addEventListener("hashchange", syncRoute);
   bindButton(accountButton);
-  close.addEventListener("click", () => {
-    invalidate();
-    setVerification(false);
+  function closeAccount() {
+    invalidate(false, true);
+    password.value = "";
+    code.value = "";
     dialog.close();
-  });
+    if (workspace.inert) location.hash = "";
+  }
+  close.addEventListener("click", closeAccount);
   dialog.addEventListener("cancel", (event) => {
-    if (workspace.inert) event.preventDefault();
-    else {
-      invalidate();
-      setVerification(false);
-    }
+    event.preventDefault();
+    closeAccount();
   });
   restart.addEventListener("click", () => {
     invalidate();
@@ -598,6 +674,14 @@ export function mountProductAccount(accountButton) {
         if (typeof result.challengeId !== "string" || !result.challengeId)
           throw new Error("Missing email challenge");
         challengeId = result.challengeId;
+        try {
+          sessionStorage.setItem(
+            challengeKey,
+            JSON.stringify({ id: challengeId, mode: credentials.mode }),
+          );
+        } catch {
+          /* Continue in memory. */
+        }
         guestAttempt = requestedTransfer
           ? {
               transfer: requestedTransfer,
@@ -615,8 +699,9 @@ export function mountProductAccount(accountButton) {
         signal,
       );
       if (!valid()) return;
-      setVerification(false);
+      clearChallenge();
       mode.value = "sign-in";
+      setVerification(false);
       password.autocomplete = "current-password";
       if (result.step === "signed-in") {
         updateAccess(result);
@@ -642,7 +727,10 @@ export function mountProductAccount(accountButton) {
     clearPrivateWorkspace();
     void refreshAccess(false, true);
   });
-  window.addEventListener("pagehide", () => clearPrivateWorkspace());
+  window.addEventListener("pagehide", () => {
+    if (signedIn) clearPrivateWorkspace();
+    else invalidate(false, true);
+  });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) void refreshAccess(false, true);
   });

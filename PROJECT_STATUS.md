@@ -1,3 +1,7 @@
+## Account form continuity follow-up — checkpoint, not released
+
+The candidate replaces the visible Action selector with Sign in/Create/Forgot buttons, a gold primary action, password visibility and reachable Close/Escape. Tab-local pending challenge identifiers survive Close/reload without persisted credentials; account change/restart/sign-out retire them. Product Help and its four locales are updated. Syntax check passes; focused native identity/browser acceptance and full exact-head checks remain pending. The existing cinematic-only release authority remains unchanged.
+
 ## Native account follow-up — actual local privacy/save checks pass, not released
 
 The actual composed application passes named browser Save, native picker cancellation, successful file write/close after OS-focus revalidation, same-browser A→logout→B→A isolation/recovery, explicit guest consent held only for A and imported as a browser copy without cloud upload, and account controls in all four locales. Desktop/phone Save screenshots were captured from this synthetic-transport native run. Guest consent is bound to the exact nonce and confirmed email; unknown legacy data remains quarantined. Pending guest import is document-only and must be imported/downloaded before closing; it is not claimed to survive reload.522 native unit tests pass; hosted full browser/production/offline checks and independent owner/real-two-account hosted acceptance remain pending. No new release path or old cinematic approval change exists.

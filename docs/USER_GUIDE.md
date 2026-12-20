@@ -584,3 +584,5 @@ Manual **Save** requires a project name and destination. **Save in this browser*
 This candidate is still under native/owner acceptance and has not been declared a completed rollout.
 
 Guest transfer is opt-in before the exact sign-in attempt. It keeps a snapshot in this tab for that verified account only. Open Account and explicitly import it as a new browser copy; this does not upload it to cloud storage. Import or download it before closing this tab. A different signed-in user cannot see or import that pending snapshot. Old shared/unknown drafts are quarantined rather than automatically assigned.
+
+The compact Account form has **Sign in**, **Create account** and **Forgot password?** actions plus optional password visibility. **Close** or Escape leaves locked tools for the product landing. An unfinished email-code challenge resumes in this tab after Close/reload without automatically requesting another email. Passwords and email codes are never persisted; explicit restart, account change and sign-out retire the challenge.

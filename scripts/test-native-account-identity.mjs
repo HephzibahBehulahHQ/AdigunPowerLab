@@ -87,9 +87,17 @@ try {
     await page
       .getByLabel("Password", { exact: true })
       .fill("synthetic-password123");
-    await page
-      .getByRole("button", { name: "Send email code", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.getByLabel("Email code", { exact: true }).waitFor();
+    const requestCount = challenge;
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await page.reload();
+    await page.waitForFunction(
+      () => window.owner && !document.querySelector("#root").inert,
+    );
+    await page.locator("#account").click();
+    await page.getByLabel("Email code", { exact: true }).waitFor();
+    assert.equal(challenge, requestCount);
     await page.getByLabel("Email code", { exact: true }).fill("123456");
     await page
       .getByRole("button", { name: "Verify email code", exact: true })
@@ -141,9 +149,7 @@ try {
   await page
     .getByLabel("Password", { exact: true })
     .fill("synthetic-password123");
-  await page
-    .getByRole("button", { name: "Send email code", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByLabel("Email code", { exact: true }).fill("123456");
   await page
     .getByRole("button", { name: "Verify email code", exact: true })

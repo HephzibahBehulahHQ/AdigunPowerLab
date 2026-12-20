@@ -100,3 +100,17 @@ body.powerlab-owner-check [data-private-profile] {
   visibility: hidden;
   pointer-events: none;
 }
+
+.product-account-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.product-account-auth-actions button[type="submit"] {
+  background: #d7b338;
+  border-color: #e4c34d;
+  color: #142031;
+}
+.product-account [data-credentials] > label[hidden] {
+  display: none;
+}

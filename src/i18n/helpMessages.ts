@@ -1040,11 +1040,11 @@ export const helpMessages: Record<string, [string, string, string]> = {
       "Ṣí Ètò kí o tẹ ìpèsè, fọ́ltèjì, agbègbè àkókò àti owó sílẹ̀. Yan Fi ẹrù kún láti tẹ dátà ẹ̀rọ láti àkọlé ẹ̀rọ tàbí ìwọ̀n rẹ̀ sílẹ̀.",
       "Open Settings and enter supply, voltage, timezone and currency. Choose Add load to enter equipment data from the nameplate or measurement.",
     ],
-  "On the landing page, open Settings then Account. Inside Studio, use Account in the top bar. Existing sign-in and the server trial deadline remain unchanged.":
+  "Open Account from landing Settings or the Studio top bar. Sign in, Create account and Forgot password are separate actions. Show password is optional. Close or Escape returns to the landing when tools are locked. An unfinished email-code challenge resumes in this tab after closing or reloading, without sending another email.":
     [
-      "Auf der Startseite öffnen Sie Einstellungen und dann Konto. Im Studio verwenden Sie Konto in der oberen Leiste. Anmeldung und serverseitige Testfrist bleiben unverändert.",
-      "Lórí ojú ìbẹ̀rẹ̀, ṣí Ètò kí o sì yan Àkọọ́lẹ̀. Nínú Studio, lo Àkọọ́lẹ̀ ní òkè. Ìwọlé àti àkókò ìdánwò olupin kò yí padà.",
-      "For landing page, open Settings then Account. Inside Studio, use Account for top bar. Existing sign-in and server trial deadline remain di same.",
+      "Öffnen Sie Konto in den Starteinstellungen oder der Studioleiste. Anmelden, Konto erstellen und Passwort vergessen sind getrennte Aktionen. Passwort anzeigen ist optional. Schließen oder Escape führt bei gesperrten Werkzeugen zur Startseite. Ein laufender E-Mail-Code wird in diesem Tab nach Schließen oder Neuladen ohne erneute E-Mail fortgesetzt.",
+      "Ṣí Àkọọ́lẹ̀ láti Ètò ojú ìbẹ̀rẹ̀ tàbí òkè Studio. Wọlé, Ṣẹ̀dá àkọọlẹ àti ọ̀rọ̀ aṣínà tí a gbàgbé jẹ́ ìgbésẹ̀ ọ̀tọ̀. O lè fi ọ̀rọ̀ aṣínà hàn. Pa dé tàbí Escape máa padà sí ojú ìbẹ̀rẹ̀ bí irinṣẹ́ bá wà ní títì. Ìbéèrè kóòdù tí kò tíì parí máa tẹ̀síwájú nínú taabu yìí lẹ́yìn pípa dé tàbí títún ṣí láì fi ímeèlì mìíràn ránṣẹ́.",
+      "Open Account from landing Settings or Studio top bar. Sign in, Create account and Forgot password na separate actions. You fit show password. Close or Escape go landing if tools lock. Email-code challenge wey never finish go continue for this tab after close or reload; no new email go send.",
     ],
   "Use the left navigation to change workspaces. Collapse groups or open the navigation button on a small screen. Select a load to inspect it; Calculation trace explains its result.":
     [
