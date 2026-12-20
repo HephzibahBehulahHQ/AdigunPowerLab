@@ -1,3 +1,6 @@
+import { createPortal } from "react-dom";
+import { PrivateAccountPanel } from "./features/PrivateAccountPanel";
+import type { Locale } from "./i18n";
 import React, { useSyncExternalStore } from "react";
 import { currentOwnerScope, subscribeOwnerScope } from "./storage/ownerScope";
 import { createRoot } from "react-dom/client";
@@ -45,13 +48,27 @@ function OwnedApplication() {
     currentOwnerScope,
     currentOwnerScope,
   );
+  const profileTarget = document.querySelector("[data-private-profile]");
+  const locale = (document.documentElement.lang || "en") as Locale;
   return (
-    <App
-      key={owner.instance}
-      accountLauncherRef={
-        productAccountsEnabled ? mountProductAccount : undefined
-      }
-    />
+    <>
+      <App
+        key={owner.instance}
+        accountLauncherRef={
+          productAccountsEnabled ? mountProductAccount : undefined
+        }
+      />
+      {owner.userId &&
+        profileTarget &&
+        createPortal(
+          <PrivateAccountPanel
+            key={owner.instance}
+            owner={owner}
+            locale={locale}
+          />,
+          profileTarget,
+        )}
+    </>
   );
 }
 createRoot(document.getElementById("root")!).render(

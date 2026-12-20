@@ -1,3 +1,5 @@
+import { type CloudProject } from "./storage/privateCloud";
+import { ProjectSaveDialog } from "./features/ProjectSaveDialog";
 import { currentOwnerScope } from "./storage/ownerScope";
 import {
   PowerLabLanding,
@@ -88,7 +90,6 @@ import {
 import type { ProjectRecord } from "./storage/projects";
 import {
   downloadFile,
-  exportProject,
   exportLoads,
   previewImport,
   parseCSV,
@@ -340,6 +341,30 @@ export default function App({
     createProject("Untitled project"),
   );
   const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ owner: string; project: CloudProject }>
+      ).detail;
+      if (!owner.active || detail?.owner !== owner.instance) return;
+      const next = detail.project;
+      latest.current = structuredClone(next.document);
+      setProject(latest.current);
+      setCloudTarget({ id: next.id, revision: next.revision });
+      setSelected(undefined);
+      setDialog(null);
+      document
+        .querySelector<HTMLDialogElement>("dialog.product-account")
+        ?.close();
+    };
+    window.addEventListener("powerlab-open-cloud-project", open);
+    return () =>
+      window.removeEventListener("powerlab-open-cloud-project", open);
+  }, [owner]);
+  const [cloudTarget, setCloudTarget] = useState<{
+    id: string;
+    revision: number;
+  } | null>(null);
   const [records, setRecords] = useState<ProjectRecord[]>([]);
   const [route, setRoute] = useState(() => routeFromHash(location.hash));
   useEffect(() => {
@@ -400,7 +425,15 @@ export default function App({
   );
   const [editor, setEditor] = useState<{ load?: Load } | null>(null);
   const [dialog, setDialog] = useState<
-    "projects" | "import" | "commands" | "references" | "rename" | "help" | null
+    | "projects"
+    | "import"
+    | "commands"
+    | "references"
+    | "rename"
+    | "help"
+    | "save"
+    | "save-file"
+    | null
   >(null);
   const [name, setName] = useState("");
   const [query, setQuery] = useState("");
@@ -713,6 +746,7 @@ export default function App({
           return;
         }
       }
+      setCloudTarget(null);
       undo.current = [];
       redo.current = [];
       setHistoryTick((n) => n + 1);
@@ -747,6 +781,7 @@ export default function App({
       await saveProject(next);
       lastSaved.current.set(next.id, next.revision);
       await refreshRecords();
+      setCloudTarget(null);
       undo.current = [];
       redo.current = [];
       latest.current = next;
@@ -849,7 +884,7 @@ export default function App({
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
         e.preventDefault();
-        void persist();
+        setDialog("save");
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !input) {
         e.preventDefault();
@@ -1364,7 +1399,16 @@ export default function App({
               ) : (
                 <span className="small-dot" />
               )}
-              <span>{t(saveState)}</span>
+              <span>
+                {saveState === "Saved locally"
+                  ? {
+                      en: "Saved in this browser",
+                      de: "In diesem Browser gespeichert",
+                      yo: "A fi pamọ́ nínú aṣàwákiri yìí",
+                      pcm: "Saved inside this browser",
+                    }[locale]
+                  : t(saveState)}
+              </span>
             </span>
           )}
           <span className="spacer" />
@@ -1511,7 +1555,16 @@ export default function App({
             <div className="local-dot" />
             <div>
               <strong>{t("Local only")}</strong>
-              <small>{t("No cloud connection")}</small>
+              <small>
+                {owner.userId
+                  ? {
+                      en: "Private account available",
+                      de: "Privates Konto verfügbar",
+                      yo: "Àkọọlẹ àdáni wà",
+                      pcm: "Private account dey available",
+                    }[locale]
+                  : t("No cloud connection")}
+              </small>
             </div>
             <button
               className="icon-button"
@@ -1596,8 +1649,8 @@ export default function App({
                   >
                     {t("Duplicate project")}
                   </button>
-                  <button onClick={() => void persist()}>{t("Save")}</button>
-                  <button onClick={() => exportProject(project)}>
+                  <button onClick={() => setDialog("save")}>{t("Save")}</button>
+                  <button onClick={() => setDialog("save-file")}>
                     {t("Export project")}
                   </button>
                   <button onClick={() => fileInput.current?.click()}>
@@ -1654,7 +1707,7 @@ export default function App({
             <button
               className="button small-button"
               aria-label={t("Save")}
-              onClick={() => void persist()}
+              onClick={() => setDialog("save")}
             >
               <Save size={15} />
               <span>{t("Save")}</span>
@@ -1662,7 +1715,7 @@ export default function App({
             <button
               className="button small-button"
               aria-label={t("Export project")}
-              onClick={() => exportProject(project)}
+              onClick={() => setDialog("save-file")}
             >
               <Download size={15} />
               <span>{t("Export project")}</span>
@@ -1684,7 +1737,7 @@ export default function App({
               <span>{error}</span>
               <button
                 className="button small-button"
-                onClick={() => exportProject(project)}
+                onClick={() => setDialog("save-file")}
               >
                 {t("Export project")}
               </button>
@@ -2360,7 +2413,7 @@ export default function App({
                         <div className="button-row">
                           <button
                             className="button"
-                            onClick={() => exportProject(project)}
+                            onClick={() => setDialog("save-file")}
                           >
                             <Download size={16} />
                             {t("Export project")}
@@ -2719,6 +2772,29 @@ export default function App({
               </div>
             </div>
           </Modal>
+        )}
+        {(dialog === "save" || dialog === "save-file") && (
+          <ProjectSaveDialog
+            key={project.id + dialog}
+            project={project}
+            owner={owner}
+            locale={locale}
+            initialFile={dialog === "save-file"}
+            cloudRevision={
+              cloudTarget?.id === project.id ? cloudTarget.revision : null
+            }
+            saveBrowser={(next) => persist(next)}
+            close={() => setDialog(null)}
+            done={(next, notice, revision) => {
+              if (!owner.active) return;
+              latest.current = next;
+              setProject(next);
+              if (revision !== undefined)
+                setCloudTarget({ id: next.id, revision });
+              setMessage(notice);
+              setDialog(null);
+            }}
+          />
         )}
         {dialog === "rename" && (
           <Modal title={t("Rename project")} onClose={() => setDialog(null)}>

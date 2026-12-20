@@ -27,10 +27,19 @@ function post(data, cookie = "", from = origin) {
     env,
   );
 }
-const begin = (mode, value = password) =>
-  post({ step: "begin", mode, email, password: value });
+const challenges = new Map();
+const begin = async (mode, value = password) => {
+  const response = await post({ step: "begin", mode, email, password: value });
+  if (response.ok) {
+    const result = await response.clone().json();
+    assert.equal(result.step, "verify");
+    assert.match(result.challengeId, /^[0-9a-f-]{36}$/i);
+    challenges.set(cookieFrom(response), result.challengeId);
+  }
+  return response;
+};
 const verify = (cookie, code = "123456") =>
-  post({ step: "verify", code }, cookie);
+  post({ step: "verify", code, challengeId: challenges.get(cookie) }, cookie);
 const cookieFrom = (response) =>
   response.headers.get("Set-Cookie").split(";")[0];
 
@@ -56,6 +65,11 @@ test("product registration and every sign-in require email OTP before releasing 
       });
     }
     assert.equal(init.headers["Content-Profile"], "public");
+    if (
+      url.pathname.endsWith("_has_verified_product_session") ||
+      url.pathname.endsWith("_revoke_product_session")
+    )
+      return Response.json(true);
     assert.equal(payload.worker_proof, env.ACCOUNT_RPC_PROOF);
     assert.match(payload.password_proof, /^[a-f0-9]{64}$/);
     if (url.pathname.endsWith("/adigunpowerlab_check_product_password")) {
@@ -91,7 +105,7 @@ test("product registration and every sign-in require email OTP before releasing 
     );
     assert.equal(crossOrigin.status, 403);
     const registration = await begin("register");
-    assert.deepEqual(await registration.json(), { step: "verify" });
+    assert.equal((await registration.json()).step, "verify");
     assert.match(
       registration.headers.get("Set-Cookie"),
       /Secure; HttpOnly; SameSite=Lax/,
@@ -109,15 +123,17 @@ test("product registration and every sign-in require email OTP before releasing 
     assert.equal((await begin("sign-in", "An unrelated password")).status, 401);
     assert.equal(sent, 1);
     const login = await begin("sign-in");
-    assert.deepEqual(await login.json(), { step: "verify" });
+    assert.equal((await login.json()).step, "verify");
     assert.equal(sent, 2);
     const signedIn = await verify(cookieFrom(login));
     assert.equal(signedIn.headers.get("Cache-Control"), "no-store");
     assert.match(signedIn.headers.get("Set-Cookie"), /Max-Age=0/);
-    assert.deepEqual(await signedIn.json(), {
-      step: "signed-in",
-      remainingMs: 28_800_000,
-    });
+    const signed = await signedIn.json();
+    assert.equal(signed.step, "signed-in");
+    assert.equal(signed.remainingMs, 28_800_000);
+    assert.equal(signed.user.id, "test");
+    assert.equal(signed.user.is_anonymous, false);
+    assert.equal(signed.loginNonce, challenges.get(cookieFrom(login)));
     const sessionCookie = signedIn.headers.getSetCookie()[1].split(";")[0];
     assert.match(sessionCookie, /^__Host-adigunpowerlab-session=/);
     assert.equal(
@@ -132,7 +148,7 @@ test("product registration and every sign-in require email OTP before releasing 
     );
     const replacement = "New product password 222";
     const recovery = await begin("reset-password", replacement);
-    assert.deepEqual(await recovery.json(), { step: "verify" });
+    assert.equal((await recovery.json()).step, "verify");
     assert.equal((await verify(cookieFrom(recovery), "000000")).status, 401);
     assert.deepEqual(await (await verify(cookieFrom(recovery))).json(), {
       step: "password-reset",

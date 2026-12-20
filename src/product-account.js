@@ -24,6 +24,10 @@ const errors = {
 };
 
 let mountedAccount;
+let verifiedIdentity = null;
+export function currentAccountIdentity() {
+  return verifiedIdentity;
+}
 
 export function mountProductAccount(accountButton) {
   if (!accountButton) return;
@@ -56,6 +60,7 @@ export function mountProductAccount(accountButton) {
       <button type="button" data-restart hidden>Start again</button>
     </form>
     <p role="status"></p>
+    <div data-private-profile></div>
     <div class="product-account-actions">
       <button type="button" data-guest>Start four-minute trial</button>
       <button type="button" data-close hidden>Back to tools</button>
@@ -113,7 +118,9 @@ export function mountProductAccount(accountButton) {
     password.value = "";
     code.value = "";
     if (clearOwner) {
+      verifiedIdentity = null;
       signedIn = false;
+      verifiedIdentity = null;
       selectVerifiedOwner(null, true);
     }
   }
@@ -164,8 +171,17 @@ export function mountProductAccount(accountButton) {
         result.remainingMs > 8 * 60 * 60_000
       )
         throw new Error("Unverified owner identity");
+      if (typeof result.loginNonce !== "string" || !result.loginNonce)
+        throw new Error("Unverified login continuity");
+      verifiedIdentity = Object.freeze({
+        id: result.user.id,
+        nonce: result.loginNonce,
+      });
       selectVerifiedOwner(result.user.id);
-    } else if (currentOwnerScope().userId) selectVerifiedOwner(null, true);
+    } else {
+      verifiedIdentity = null;
+      if (currentOwnerScope().userId) selectVerifiedOwner(null, true);
+    }
     signedIn = incomingSignedIn;
     if (typeof result.trialAvailable === "boolean")
       trialAvailable = result.trialAvailable;
@@ -226,6 +242,7 @@ export function mountProductAccount(accountButton) {
     if (revalidate) {
       clearTimeout(timer);
       signedIn = false;
+      verifiedIdentity = null;
       selectVerifiedOwner(null, true);
       workspace.inert = inStudio();
     }

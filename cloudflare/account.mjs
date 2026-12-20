@@ -10,7 +10,7 @@ const challengeTime = 10 * 60_000;
 const textEncoder = new TextEncoder();
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, dependencies = {}) {
     const url = new URL(request.url);
     if (url.pathname !== "/api/account")
       return reply(404, { error: "not-found" });
@@ -18,11 +18,11 @@ export default {
     if (origin !== url.origin) return reply(403, { error: "origin-required" });
     if (request.method !== "POST")
       return reply(405, { error: "method-not-allowed" });
-    return handleRequest(request, env, origin);
+    return handleRequest(request, env, origin, dependencies);
   },
 };
 
-async function handleRequest(request, env, origin) {
+async function handleRequest(request, env, origin, dependencies) {
   if (
     !env.SUPABASE_URL ||
     !env.SUPABASE_PUBLISHABLE_KEY ||
@@ -51,6 +51,14 @@ async function handleRequest(request, env, origin) {
           denied ? cookie("", 0, sessionCookieName) : undefined,
         );
       return guestTrial(body, request, env);
+    }
+    if (body?.step === "workspace") {
+      if (readCookie(request, logoutCookieName) === "1")
+        return reply(401, { error: "account-required" });
+      const restored = await restoreSession(request, env, (session) =>
+        workspaceRequest(body, session, env, dependencies),
+      );
+      return restored || reply(401, { error: "account-required" });
     }
     if (body?.step === "sign-out") {
       const saved = await openSession(
@@ -264,6 +272,7 @@ async function verify(body, request, env, origin) {
     kind: "session",
     origin,
     subject: session.user.id,
+    loginNonce: challenge.challengeId,
     accessToken: session.access_token,
     refreshToken: session.refresh_token,
     expiresAt: Date.now() + sessionDuration,
@@ -276,6 +285,7 @@ async function verify(body, request, env, origin) {
       step: "signed-in",
       remainingMs: sessionDuration,
       challengeId: challenge.challengeId,
+      loginNonce: durable.loginNonce,
       user: {
         id: durable.subject,
         is_anonymous: false,
@@ -482,6 +492,8 @@ async function restoreSession(request, env, operation) {
     !Number.isSafeInteger(value.expiresAt) ||
     value.expiresAt <= Date.now() ||
     value.expiresAt > Date.now() + sessionDuration ||
+    typeof value.loginNonce !== "string" ||
+    !value.loginNonce ||
     typeof value.subject !== "string" ||
     !value.subject ||
     typeof value.accessToken !== "string" ||
@@ -538,6 +550,7 @@ async function restoreSession(request, env, operation) {
     {
       step: "signed-in",
       remainingMs,
+      loginNonce: value.loginNonce,
       user: { id: value.subject, is_anonymous: false },
     },
     renewed
@@ -548,4 +561,133 @@ async function restoreSession(request, env, operation) {
         )
       : undefined,
   );
+}
+
+function verifiedTokenSession(accessToken, subject) {
+  try {
+    const raw = accessToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const claims = JSON.parse(atob(raw));
+    if (
+      claims.sub !== subject ||
+      typeof claims.session_id !== "string" ||
+      !/^[0-9a-f-]{36}$/i.test(claims.session_id) ||
+      typeof claims.exp !== "number" ||
+      claims.exp * 1000 <= Date.now()
+    )
+      return null;
+    return claims.session_id;
+  } catch {
+    return null;
+  }
+}
+export function validRaster(photo) {
+  if (photo === null) return true;
+  if (typeof photo !== "string" || photo.length > 350000) return false;
+  const match =
+    /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(photo);
+  if (!match) return false;
+  try {
+    const raw = atob(match[2]);
+    if (btoa(raw) !== match[2]) return false;
+    if (match[1] === "png") {
+      if (
+        raw.length < 33 ||
+        !raw.startsWith("\x89PNG\r\n\x1a\n") ||
+        raw.slice(12, 16) !== "IHDR"
+      )
+        return false;
+      const integer = (offset) =>
+        raw.charCodeAt(offset) * 2 ** 24 +
+        (raw.charCodeAt(offset + 1) << 16) +
+        (raw.charCodeAt(offset + 2) << 8) +
+        raw.charCodeAt(offset + 3);
+      const width = integer(16),
+        height = integer(20);
+      return width > 0 && height > 0 && width <= 512 && height <= 512;
+    }
+    // Current private uploader always re-encodes pixels as PNG. Older unvalidated
+    // JPEG/WebP payloads must be decoded and converted through that uploader.
+    return false;
+  } catch {
+    return false;
+  }
+}
+async function workspaceRequest(body, session, env, dependencies) {
+  if (
+    body.expectedUserId !== session.subject ||
+    body.expectedLoginNonce !== session.loginNonce
+  )
+    return reply(409, { error: "account-workspace-changed" });
+  const payload = body.payload;
+  if (!payload || typeof payload !== "object" || Array.isArray(payload))
+    return reply(400, { error: "invalid-workspace-request" });
+  const { operation, ...data } = payload;
+  if (
+    ![
+      "project-list",
+      "project-read",
+      "project-save",
+      "project-delete",
+      "profile-read",
+      "profile-save",
+      "profile-delete",
+    ].includes(operation)
+  )
+    return reply(400, { error: "invalid-workspace-request" });
+  if (new TextEncoder().encode(JSON.stringify(data)).length > 5 * 1024 * 1024)
+    return reply(413, { error: "workspace-limit" });
+  if (operation === "project-save") {
+    const checked = dependencies.validateProjectImport?.(data.document);
+    if (!checked?.valid || checked.project?.id !== data.id)
+      return reply(400, { error: "invalid-native-project" });
+    data.document = checked.project;
+  }
+  if (operation === "profile-save" && !validRaster(data.avatar))
+    return reply(400, { error: "invalid-profile-photo" });
+  const expectedSession = verifiedTokenSession(
+    session.accessToken,
+    session.subject,
+  );
+  if (!expectedSession) return reply(401, { error: "account-required" });
+  const response = await provider(
+    env,
+    "/rest/v1/rpc/" + accountPrefix(env) + "_workspace",
+    {
+      operation,
+      expected_owner: session.subject,
+      expected_session: expectedSession,
+      payload: data,
+    },
+    session.accessToken,
+    "public",
+  );
+  if (!response.ok)
+    return reply(response.status >= 500 ? 503 : 403, {
+      error: "workspace-unavailable",
+    });
+  const result = await response.json();
+  if (result?.ok !== true) {
+    const error = result?.error;
+    return reply(
+      error === "conflict"
+        ? 409
+        : error === "not-found"
+          ? 404
+          : error === "limit"
+            ? 413
+            : 403,
+      {
+        error: [
+          "unauthorized",
+          "conflict",
+          "invalid",
+          "not-found",
+          "limit",
+        ].includes(error)
+          ? error
+          : "workspace-unavailable",
+      },
+    );
+  }
+  return reply(200, { step: "workspace", data: result });
 }

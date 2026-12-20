@@ -1,4 +1,15 @@
 declare const worker: {
-  fetch: (request: Request, env: Record<string, unknown>) => Promise<Response>;
+  fetch: (
+    request: Request,
+    env: Record<string, unknown>,
+    dependencies?: {
+      validateProjectImport: (input: unknown) => {
+        valid: boolean;
+        project?: { id: string };
+      };
+    },
+  ) => Promise<Response>;
 };
 export default worker;
+
+export function validRaster(photo: unknown): boolean;

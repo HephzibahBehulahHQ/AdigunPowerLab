@@ -1,3 +1,4 @@
+import { createProject, validateProjectImport } from "../src/domain/project";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import worker from "../cloudflare/account.mjs";
 const origin = "https://powerlab.example.test",
@@ -10,7 +11,11 @@ const env = {
   ACCOUNT_RPC_PROOF: "synthetic-worker-proof",
   ACCOUNT_LIMITER: { limit: async () => ({ success: true }) },
 };
-async function post(body: object, cookie = "") {
+async function post(
+  body: object,
+  cookie = "",
+  dependencies?: { validateProjectImport: typeof validateProjectImport },
+) {
   return worker.fetch(
     new Request(origin + "/api/account", {
       method: "POST",
@@ -22,6 +27,7 @@ async function post(body: object, cookie = "") {
       body: JSON.stringify(body),
     }),
     env,
+    dependencies,
   );
 }
 const cookies = (response: Response) =>
@@ -30,7 +36,12 @@ const cookies = (response: Response) =>
     .map((value) => value.split(";")[0])
     .filter((value) => !value.endsWith("="))
     .join("; ");
-function provider() {
+function provider(
+  options: {
+    accessToken?: string;
+    workspace?: (body: Record<string, unknown>) => unknown;
+  } = {},
+) {
   let valid = true,
     calls = 0,
     verifies = 0;
@@ -42,7 +53,7 @@ function provider() {
     if (url.pathname === "/auth/v1/verify") {
       verifies++;
       return Response.json({
-        access_token: "synthetic-access",
+        access_token: options.accessToken || "synthetic-access",
         refresh_token: "synthetic-refresh",
         user: {
           id: subject,
@@ -58,6 +69,10 @@ function provider() {
       valid = false;
       return Response.json(true);
     }
+    if (url.pathname.endsWith("_workspace"))
+      return Response.json(
+        options.workspace?.(body) || { ok: true, projects: [] },
+      );
     expect(body.worker_proof).toBe(env.ACCOUNT_RPC_PROOF);
     return Response.json(true);
   });
@@ -159,5 +174,104 @@ describe("actual Worker protocol with synthetic provider transport (no emails)",
     expect(
       (await (await post({ step: "session" }, cookies(verified))).json()).step,
     ).toBe("signed-out");
+  });
+});
+
+// Header bounds complement actual pixel decoding/re-encoding in the native uploader.
+describe("private raster storage boundary", () => {
+  it("rejects markup, oversized and header-only raster input", async () => {
+    const { validRaster } = await import("../cloudflare/account.mjs");
+    expect(validRaster(null)).toBe(true);
+    expect(validRaster("data:image/svg+xml;base64," + btoa("<svg/>"))).toBe(
+      false,
+    );
+    expect(validRaster("data:text/html;base64," + btoa("<img>"))).toBe(false);
+    expect(
+      validRaster("data:image/png;base64," + btoa("\x89PNG\r\n\x1a\n")),
+    ).toBe(false);
+    expect(validRaster("data:image/png;base64," + "A".repeat(350001))).toBe(
+      false,
+    );
+  });
+});
+
+describe("actual native cloud boundary with synthetic provider transport", () => {
+  it("requires exact current login nonce and UID, validates native format and derives SQL subject/session from provider token", async () => {
+    const sessionId = "22222222-2222-4222-a222-222222222222";
+    const jwt =
+      "synthetic." +
+      btoa(
+        JSON.stringify({
+          sub: subject,
+          session_id: sessionId,
+          exp: Math.floor(Date.now() / 1000) + 3600,
+        }),
+      ).replace(/=/g, "") +
+      ".synthetic";
+    let writes = 0;
+    provider({
+      accessToken: jwt,
+      workspace: (body) => {
+        writes++;
+        expect(body.expected_owner).toBe(subject);
+        expect(body.expected_session).toBe(sessionId);
+        expect(body.operation).toBe("project-save");
+        const payload = body.payload as {
+          document: { id: string };
+          id: string;
+        };
+        expect(payload.document.id).toBe(payload.id);
+        return { ok: true, project: { ...payload, revision: 1 } };
+      },
+    });
+    const verified = await signIn(),
+      packet = await verified.clone().json(),
+      cookie = cookies(verified);
+    const doc = createProject("Actual native project");
+    const body = {
+      step: "workspace",
+      expectedUserId: subject,
+      expectedLoginNonce: packet.loginNonce,
+      payload: {
+        operation: "project-save",
+        id: doc.id,
+        document: doc,
+        expectedRevision: null,
+      },
+    };
+    expect(
+      (
+        await post({ ...body, expectedUserId: "another-owner" }, cookie, {
+          validateProjectImport,
+        })
+      ).status,
+    ).toBe(409);
+    expect(
+      (
+        await post({ ...body, expectedLoginNonce: "stale-login" }, cookie, {
+          validateProjectImport,
+        })
+      ).status,
+    ).toBe(409);
+    expect(
+      (
+        await post(
+          {
+            ...body,
+            payload: {
+              ...body.payload,
+              document: { schemaVersion: 1, id: doc.id },
+            },
+          },
+          cookie,
+          { validateProjectImport },
+        )
+      ).status,
+    ).toBe(400);
+    expect(writes).toBe(0);
+    const saved = await post(body, cookie, { validateProjectImport });
+    expect(saved.status).toBe(200);
+    expect((await saved.json()).data.project.document.name).toBe(doc.name);
+    expect(writes).toBe(1);
   });
 });

@@ -81,3 +81,16 @@
 .product-account [role="status"] {
   min-height: 1.5em;
 }
+
+.product-account {
+  overflow: auto;
+  background: var(--surface, #13162a);
+  color: var(--text, #f4f0ff);
+}
+.product-account [data-private-profile] ul {
+  padding-inline-start: 1.2rem;
+}
+.product-account [data-private-profile] li {
+  margin-block: 0.6rem;
+  overflow-wrap: anywhere;
+}
