@@ -396,10 +396,11 @@ export function mountProductAccount(accountButton) {
       const sameContinuity =
         verifiedIdentity?.id === result.user.id &&
         verifiedIdentity?.nonce === result.loginNonce;
-      verifiedIdentity = Object.freeze({
-        id: result.user.id,
-        nonce: result.loginNonce,
-      });
+      if (!sameContinuity)
+        verifiedIdentity = Object.freeze({
+          id: result.user.id,
+          nonce: result.loginNonce,
+        });
       selectVerifiedOwner(
         result.user.id,
         !sameContinuity && currentOwnerScope().userId === result.user.id,

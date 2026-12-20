@@ -152,14 +152,20 @@ try {
     () => window.owner.currentOwnerScope().userId === "verified-B",
   );
   releaseLogout?.();
-  const statusResponse = page.waitForResponse(
-    (response) =>
-      response.url().endsWith("/api/account") &&
-      response.request().postDataJSON().step === "session",
-  );
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await statusResponse;
-  await page.waitForFunction(() => !document.querySelector("#root").inert);
+  for (let focus = 0; focus < 3; focus++) {
+    const statusResponse = page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/api/account") &&
+        response.request().postDataJSON().step === "session",
+    );
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await statusResponse;
+    await page.waitForFunction(() => !document.querySelector("#root").inert);
+    assert.equal(
+      await page.evaluate(() => window.owner.currentOwnerScope().userId),
+      "verified-B",
+    );
+  }
   await page.waitForTimeout(100);
   assert.equal(
     await page.evaluate(() => window.owner.currentOwnerScope().userId),
