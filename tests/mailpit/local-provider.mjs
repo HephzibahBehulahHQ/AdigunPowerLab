@@ -132,6 +132,7 @@ export async function setup(prefixes) {
           const message = await r.json(),
             code = parseCode(message.HTML);
           seen.add(row.ID);
+          last = Date.now();
           return code;
         }
         await new Promise((r) => setTimeout(r, 200));
