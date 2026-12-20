@@ -69,6 +69,11 @@ test("synthetic immutable snapshot rejects stale commit, byte tampering, foreign
       join(root, "src/storage/privateFeatureConfig.ts"),
       readFileSync("src/storage/privateFeatureConfig.ts"),
     );
+    mkdirSync(join(root, "cloudflare"), { recursive: true });
+    writeFileSync(
+      join(root, "cloudflare/index.mjs"),
+      readFileSync("cloudflare/index.mjs"),
+    );
     writeFileSync(join(root, "native.txt"), "synthetic native bytes");
     git(["add", "."]);
     git(["commit", "-qm", "Synthetic source fixture"]);

@@ -65,6 +65,12 @@ export function inspectAccountSourceAuthorization(
       )
     )
       throw Error("Production private feature flag is not disabled");
+    if (
+      !/privateWorkspaceEnabled:\s*false/.test(
+        readFileSync(resolve(root, "cloudflare/index.mjs"), "utf8"),
+      )
+    )
+      throw Error("Production Worker private features are not disabled");
     const files = sourceInventory(root);
     if (
       !Array.isArray(record.files) ||

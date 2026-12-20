@@ -3,6 +3,7 @@ declare const worker: {
     request: Request,
     env: Record<string, unknown>,
     dependencies?: {
+      privateWorkspaceEnabled?: boolean;
       validateProjectImport: (input: unknown) => {
         valid: boolean;
         project?: { id: string };

@@ -25,7 +25,7 @@ const workflows: Omit<HelpTopic, "kind" | "category">[] = [
       "Open Project in the toolbar. New starts a named project; Open returns to saved projects. Rename and Duplicate help organize separate studies.",
       "Open Settings and enter the supply, voltage, timezone and currency. Choose Add load to enter equipment from its nameplate or measurement.",
       "Use the left navigation to change workspaces. Collapse groups or open the navigation button on a small screen. Select a load to inspect it; Calculation trace explains its result.",
-      "Open Account from landing Settings or the Studio top bar. Sign in, Create account and Forgot password are separate actions. Show password is optional. Close or Escape returns to the landing when tools are locked. An unfinished email-code challenge resumes in this tab after closing or reloading, without sending another email.",
+      "Open Account from landing Settings or the Studio top bar. Sign in, Create account and Forgot password are separate actions. Show password is optional. Close or Escape returns to the landing when tools are locked. An unfinished email-code challenge resumes in this tab after closing or reloading, without sending another email. Private cloud/profile controls remain disabled pending hosted acceptance.",
     ],
     example:
       "For a small workshop, enter the lights and heater first. Check installed power, design demand and daily energy in Overview before adding more equipment.",

@@ -53,6 +53,8 @@ async function handleRequest(request, env, origin, dependencies) {
       return guestTrial(body, request, env);
     }
     if (body?.step === "workspace") {
+      if (dependencies.privateWorkspaceEnabled !== true)
+        return reply(503, { error: "private-workspace-pending" });
       if (readCookie(request, logoutCookieName) === "1")
         return reply(401, { error: "account-required" });
       const restored = await restoreSession(request, env, (session) =>

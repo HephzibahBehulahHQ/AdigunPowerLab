@@ -14,7 +14,10 @@ const env = {
 async function post(
   body: object,
   cookie = "",
-  dependencies?: { validateProjectImport: typeof validateProjectImport },
+  dependencies?: {
+    validateProjectImport: typeof validateProjectImport;
+    privateWorkspaceEnabled?: boolean;
+  },
 ) {
   return worker.fetch(
     new Request(origin + "/api/account", {
@@ -243,6 +246,7 @@ describe("actual native cloud boundary with synthetic provider transport", () =>
       (
         await post({ ...body, expectedUserId: "another-owner" }, cookie, {
           validateProjectImport,
+          privateWorkspaceEnabled: true,
         })
       ).status,
     ).toBe(409);
@@ -250,6 +254,7 @@ describe("actual native cloud boundary with synthetic provider transport", () =>
       (
         await post({ ...body, expectedLoginNonce: "stale-login" }, cookie, {
           validateProjectImport,
+          privateWorkspaceEnabled: true,
         })
       ).status,
     ).toBe(409);
@@ -264,14 +269,34 @@ describe("actual native cloud boundary with synthetic provider transport", () =>
             },
           },
           cookie,
-          { validateProjectImport },
+          { validateProjectImport, privateWorkspaceEnabled: true },
         )
       ).status,
     ).toBe(400);
     expect(writes).toBe(0);
-    const saved = await post(body, cookie, { validateProjectImport });
+    const saved = await post(body, cookie, {
+      validateProjectImport,
+      privateWorkspaceEnabled: true,
+    });
     expect(saved.status).toBe(200);
     expect((await saved.json()).data.project.document.name).toBe(doc.name);
     expect(writes).toBe(1);
+  });
+});
+
+describe("production private workspace activation boundary", () => {
+  it("rejects workspace operations by default before any provider request", async () => {
+    const fetcher = vi.spyOn(globalThis, "fetch").mockImplementation(() => {
+      throw Error("No provider request allowed");
+    });
+    const response = await post({
+      step: "workspace",
+      payload: { operation: "project-list" },
+    });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      error: "private-workspace-pending",
+    });
+    expect(fetcher).not.toHaveBeenCalled();
   });
 });
