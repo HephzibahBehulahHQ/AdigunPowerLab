@@ -1,3 +1,7 @@
+## Separate account-source authorization draft — inactive
+
+A product-specific additive source validator now requires the complete tracked inventory, matching reviewed git commit/current bytes, unchanged canonical pending gates and an actual matching root decision. Its receipt remains inactive with no root decision. Production private cloud/profile UI stays disabled; explicitly opted-in development fixtures exercise prepared paths. The original publisher/source-tip/native checks are preserved. No new approval or hosted privacy certification is asserted.
+
 ## Account form continuity follow-up — checkpoint, not released
 
 The candidate replaces the visible Action selector with Sign in/Create/Forgot buttons, a gold primary action, password visibility and reachable Close/Escape. Tab-local pending challenge identifiers survive Close/reload without persisted credentials; account change/restart/sign-out retire them. Product Help and its four locales are updated. Syntax check passes; focused native identity/browser acceptance and full exact-head checks remain pending. The existing cinematic-only release authority remains unchanged.

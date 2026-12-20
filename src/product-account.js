@@ -200,6 +200,14 @@ for (const [locale, text] of Object.entries({
   accountTranslations[locale][
     "Too many requests. Please wait before trying again."
   ] = text;
+for (const [locale, text] of Object.entries({
+  de: "Private Cloud- und Profilfunktionen warten auf die gehostete Abnahme.",
+  yo: "Àwọn iṣẹ́ awọsánmà àti profaili àdáni ń dúró de ìdánwò gidi.",
+  pcm: "Private cloud and profile features dey wait for real hosted acceptance.",
+}))
+  accountTranslations[locale][
+    "Private cloud and profile features await hosted acceptance."
+  ] = text;
 function accountText(text) {
   return accountTranslations[document.documentElement.lang]?.[text] || text;
 }
@@ -256,6 +264,7 @@ export function mountProductAccount(accountButton) {
     </form>
     <p role="status"></p>
     <div data-private-profile></div>
+    <p data-private-pending>Private cloud and profile features await hosted acceptance.</p>
     <div class="product-account-actions">
       <button type="button" data-guest>Start four-minute trial</button>
       <button type="button" data-close>Close</button>
@@ -446,6 +455,7 @@ export function mountProductAccount(accountButton) {
     find("[data-guest-choice]").hidden = signedIn;
     find("[data-guest-download]").hidden = signedIn;
     form.hidden = signedIn;
+    find("[data-private-pending]").hidden = !signedIn;
     signout.hidden = !signedIn;
     guest.hidden = !trialAvailable || !workspace.inert;
     close.hidden = false;

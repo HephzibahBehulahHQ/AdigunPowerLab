@@ -1,3 +1,4 @@
+import { privateWorkspaceEnabled } from "./privateFeatureConfig";
 import { currentAccountIdentity } from "../product-account.js";
 import { assertOwnerScope, type OwnerScope } from "./ownerScope";
 import { validateProjectImport } from "../domain/project";
@@ -21,6 +22,8 @@ export async function cloudRequest(
   payload: Record<string, unknown> = {},
   signal?: AbortSignal,
 ) {
+  if (!privateWorkspaceEnabled)
+    throw new Error("Private features await hosted acceptance");
   assertOwnerScope(owner);
   const identity = currentAccountIdentity();
   if (!identity || identity.id !== owner.userId)

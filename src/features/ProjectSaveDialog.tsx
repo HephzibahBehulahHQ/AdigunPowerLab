@@ -1,3 +1,4 @@
+import { privateWorkspaceEnabled } from "../storage/privateFeatureConfig";
 import { useState } from "react";
 import type { Project } from "../domain/types";
 import type { Locale } from "../i18n";
@@ -236,11 +237,26 @@ export function ProjectSaveDialog({
                       pcm: "Download a file",
                     }[locale]}
               </option>
-              <option value="cloud" disabled={!owner.userId}>
+              <option
+                value="cloud"
+                disabled={!owner.userId || !privateWorkspaceEnabled}
+              >
                 {t[5]}
               </option>
             </select>
           </Field>
+          {!privateWorkspaceEnabled && (
+            <p>
+              {
+                {
+                  en: "Private cloud saving awaits hosted acceptance.",
+                  de: "Private Cloud-Speicherung wartet auf die gehostete Abnahme.",
+                  yo: "Ìfipamọ́ awọsánmà àdáni ń dúró de ìdánwò gidi.",
+                  pcm: "Private cloud save dey wait for real hosted acceptance.",
+                }[locale]
+              }
+            </p>
+          )}
           {destination === "file" && <p>{t[8]}</p>}
           {error && <p role="alert">{error}</p>}
         </div>

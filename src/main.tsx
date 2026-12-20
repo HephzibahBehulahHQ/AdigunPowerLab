@@ -1,3 +1,4 @@
+import { privateWorkspaceEnabled } from "./storage/privateFeatureConfig";
 import { createPortal } from "react-dom";
 import { PrivateAccountPanel } from "./features/PrivateAccountPanel";
 import type { Locale } from "./i18n";
@@ -79,7 +80,8 @@ function OwnedApplication() {
           productAccountsEnabled ? mountProductAccount : undefined
         }
       />
-      {owner.userId &&
+      {privateWorkspaceEnabled &&
+        owner.userId &&
         profileTarget &&
         createPortal(
           <PrivateAccountPanel
