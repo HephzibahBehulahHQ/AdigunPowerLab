@@ -4,8 +4,8 @@
   "scope": "powerlab-native-account-source-v1",
   "status": "approved",
   "privateFeaturesEnabled": false,
-  "reviewedCommit": "16a50b32c622dc0fafafc80be9598ea896f8cf64",
-  "sourceDigest": "806e9f1b3374e0d95d0a272165c0b9c36f7d07e5de8d5b52ea4ed920a5d78b4d",
+  "reviewedCommit": "4854bfadd51b4200f89b6b0e6010ad13ae02327f",
+  "sourceDigest": "b862e3ba928dacd5332d32f729bc4d8feb338ff5be3a021c692d4c2b51bac3f6",
   "files": [
     ".github/workflows/account-validation.yml",
     ".github/workflows/ci.yml",
@@ -585,9 +585,9 @@
     "decision": "approved",
     "product": "AdigunPowerLab",
     "scope": "powerlab-native-account-source-v1",
-    "reviewedCommit": "16a50b32c622dc0fafafc80be9598ea896f8cf64",
-    "sourceDigest": "806e9f1b3374e0d95d0a272165c0b9c36f7d07e5de8d5b52ea4ed920a5d78b4d",
-    "decidedAt": "2026-12-21T00:17:32.831Z",
+    "reviewedCommit": "4854bfadd51b4200f89b6b0e6010ad13ae02327f",
+    "sourceDigest": "b862e3ba928dacd5332d32f729bc4d8feb338ff5be3a021c692d4c2b51bac3f6",
+    "decidedAt": "2026-12-21T00:46:36.993Z",
     "reference": "https://github.com/HephzibahBehulahHQ/AdigunPowerLab/pull/323"
   },
   "limits": [
