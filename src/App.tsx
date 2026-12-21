@@ -585,11 +585,14 @@ export default function App({
     return () => mq.removeEventListener("change", apply);
   }, [locale, theme, motion, sidebar]);
   function persist(p: Project = latest.current) {
-    setSaveState("Saving");
     const work = saveQueue.current
       .catch(() => {})
       .then(async () => {
-        await saveProject(p, lastSaved.current.get(p.id));
+        // This App owns one immutable owner; acknowledgements are keyed by project ID.
+        const savedRevision = lastSaved.current.get(p.id);
+        if (savedRevision !== undefined && p.revision < savedRevision) return;
+        setSaveState("Saving");
+        await saveProject(p, savedRevision);
         lastSaved.current.set(p.id, p.revision);
         if (
           latest.current.id === p.id &&
