@@ -310,18 +310,27 @@ test("diagram settings follow global detail mode without changing project data",
   await expect(settings).toHaveJSProperty("open", false);
   expect(await exported(page)).toEqual(before);
 });
-test("manufacturer catalogue searches and exports the exact model", async ({
-  page,
-}) => {
-  test.setTimeout(90_000);
+async function openManufacturerCatalogue(page: Page) {
   await page.goto("/#/overview");
   await route(page, "Component Bank");
   await expect(page).toHaveURL(/#\/library$/);
   const catalogue = page.getByRole("region", {
     name: "Manufacturer equipment",
   });
-  const search = catalogue.getByRole("searchbox");
-  const model = catalogue.getByRole("combobox", { name: "Inspect model" });
+  return {
+    catalogue,
+    search: catalogue.getByRole("searchbox"),
+    model: catalogue.getByRole("combobox", { name: "Inspect model" }),
+  };
+}
+
+// Each independent native case uses a fresh browser. Keep its real downloads
+// below Chromium's per-frame flood limit without changing browser protection.
+test("manufacturer catalogue searches protection, EV and drive models and exports exact records", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const { catalogue, search, model } = await openManufacturerCatalogue(page);
   await catalogue
     .getByLabel("Equipment category")
     .selectOption("protection-devices");
@@ -378,6 +387,12 @@ test("manufacturer catalogue searches and exports the exact model", async ({
   expect(
     drive.entry.terminals.map(({ group }: { group: string }) => group),
   ).toContain("T/L3");
+});
+
+test("manufacturer catalogue preserves cable model ratings, source and exported terminals", async ({
+  page,
+}) => {
+  const { catalogue, search, model } = await openManufacturerCatalogue(page);
   await catalogue
     .getByLabel("Equipment category")
     .selectOption("cables-and-conductors");
@@ -516,6 +531,12 @@ test("manufacturer catalogue searches and exports the exact model", async ({
     source: { page: 4 },
   });
   expect(classic130.entry.terminals).toHaveLength(14);
+});
+
+test("manufacturer catalogue exports generation, enclosure, lighting, motor and control models", async ({
+  page,
+}) => {
+  const { catalogue, search, model } = await openManufacturerCatalogue(page);
   await catalogue.getByLabel("Equipment category").selectOption("generators");
   await search.fill("STAMFORD S1L2-Y1");
   await expect(model).toHaveValue("stamford:s1l2-y1-311");
@@ -680,6 +701,12 @@ test("manufacturer catalogue searches and exports the exact model", async ({
     avr.entry.terminals.map(({ group }: { group: string }) => group),
   ).toEqual(["7", "8", "F1", "F2"]);
   expect(avr.entry.conditions.externalMountingCurrentDeratePercent).toBe(20);
+});
+
+test("manufacturer catalogue preserves power, terminal, meter and PV records through project saving", async ({
+  page,
+}) => {
+  const { catalogue, search, model } = await openManufacturerCatalogue(page);
   await catalogue.getByLabel("Equipment category").selectOption("");
   await search.fill("PIN242122530");
   await expect(catalogue.getByText("24 V DC → 120 V AC")).toBeVisible();

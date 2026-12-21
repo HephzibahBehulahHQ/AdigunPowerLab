@@ -1,0 +1,55 @@
+name: Isolated product Auth and Mailpit
+on:
+  push:
+    branches: ["codex/powerlab-local-supabase-mailpit"]
+  pull_request:
+    paths:
+      - .github/workflows/local-account-mail.yml
+      - tests/mailpit/**
+      - supabase/migrations/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-local-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned disposable provider CLI
+        run: npm install --prefix "$RUNNER_TEMP/local-cli" --no-fund --no-audit supabase@3.7.0
+      - name: Verify local test boundaries
+        run: node --test tests/mailpit/guards.test.mjs
+      - name: Exercise actual local Auth, product core, native formats and Mailpit
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/local-cli/node_modules/.bin:$PATH"
+          root="$PWD"
+          stage="$(mktemp -d)"
+          mkdir -p "$stage/supabase/migrations"
+          cp tests/mailpit/{config.json,otp.html} "$stage/supabase/"
+          cp supabase/migrations/20261123002136_adigunpowerlab_product_accounts.sql "$stage/supabase/migrations/20261123002136_adigunpowerlab_product_accounts.sql"
+          node -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[1],fs.readFileSync("supabase/migrations/20261123002136_adigunpowerlab_product_accounts.sql","utf8").replaceAll("adigunpowerlab","adigunpowerlab_preview"))' "$stage/supabase/migrations/20261123002137_adigunpowerlab_preview_product_accounts.sql"
+          cp supabase/migrations/20261220123822_powerlab_session_lifecycle.sql "$stage/supabase/migrations/20261220123822_powerlab_session_lifecycle.sql"
+          cp supabase/migrations/20261220130854_powerlab_private_workspace.sql "$stage/supabase/migrations/20261220130854_powerlab_private_workspace.sql"
+          chmod 644 "$stage/supabase/otp.html"
+          cd "$stage"
+          network=$(docker network create --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 adigunpowerlab-mailpit-ci)
+          trap 'supabase stop --no-backup >/dev/null 2>&1 || true; docker network rm "$network" >/dev/null 2>&1 || true; rm -rf "$stage"' EXIT
+          supabase start --network-id "$network" --exclude realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor >/dev/null 2>&1
+          project=$(node -p "require('./supabase/config.json').project_id")
+          for template in confirmation magic_link recovery; do
+            docker exec "supabase_kong_$project" cat "/home/kong/templates/email/$template.html" | cmp - supabase/otp.html
+          done
+          docker restart "supabase_auth_$project" >/dev/null
+          for i in {1..30}; do
+            if [ "$(docker inspect --format '{{.State.Health.Status}}' "supabase_auth_$project")" = healthy ]; then break; fi
+            sleep 1
+          done
+          test "$(docker inspect --format '{{.State.Health.Status}}' "supabase_auth_$project")" = healthy
+          node "$root/tests/mailpit/run.mjs"
