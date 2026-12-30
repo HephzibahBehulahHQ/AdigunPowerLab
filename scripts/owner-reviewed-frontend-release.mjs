@@ -80,7 +80,7 @@ export function inspectReviewedFrontend(
     canonicalReleaseGatePassed: canonical.releaseAllowed,
     pendingEvidenceStillUnverified: pending,
     scope:
-      "Exact reviewed AdigunPowerLab frontend/media source only. No account/backend/hardware service change or certification; original Studio/auth preserved.",
+      "Exact reviewed AdigunPowerLab public homepage SEO metadata, sitemap, robots Sitemap directive, PWA manifest/icons and frontend/media source only. No account/backend/hardware service change or certification; original Studio/auth preserved.",
   };
 }
 if (
