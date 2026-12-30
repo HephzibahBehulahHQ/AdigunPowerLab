@@ -201,9 +201,20 @@ try {
   const pdf = await readFile(await (await downloaded).path());
   if (pdf.subarray(0, 5).toString("ascii") !== "%PDF-")
     throw new Error("Offline PDF is invalid");
+  // Reloading the landing page can cancel its background film stream. Chromium
+  // reports that lifecycle cancellation as ERR_ABORTED, not as a cache miss.
+  const expectedOfflineMediaAborts = networkFailures.filter(
+    ({ resourceType, failure }) =>
+      resourceType === "media" && failure?.errorText === "net::ERR_ABORTED",
+  );
+  const unexpectedOfflineFailures = networkFailures.filter(
+    ({ resourceType, failure }) =>
+      resourceType !== "media" || failure?.errorText !== "net::ERR_ABORTED",
+  );
   const evidence = {
     basePath,
     offlineReload: true,
+    expectedOfflineMediaAborts,
     savedProjectRecovered: true,
     toolCalculationOffline: true,
     lazyBillingOffline: true,
@@ -221,7 +232,7 @@ try {
       .first()
       .evaluate((e) => getComputedStyle(e).fontFamily),
     errors,
-    networkFailures,
+    networkFailures: unexpectedOfflineFailures,
     onlineNavigationFailures,
   };
   await writeFile(
@@ -230,9 +241,9 @@ try {
   );
   console.log(JSON.stringify(evidence));
   if (errors.length) throw new Error("Page errors: " + errors.join("; "));
-  if (networkFailures.length)
+  if (unexpectedOfflineFailures.length)
     throw new Error(
-      "Offline requests failed: " + JSON.stringify(networkFailures),
+      "Offline requests failed: " + JSON.stringify(unexpectedOfflineFailures),
     );
 } finally {
   if (browser) await browser.close();
