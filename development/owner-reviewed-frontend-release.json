@@ -15,7 +15,7 @@
     "development/cinematic-verification.json"
   ],
   "scope": "PowerLab public homepage SEO metadata, sitemap, robots Sitemap directive, manifest, icons, frontend, and optional documentary power films only; original native neutral-current/phasor engine, Studio/account/backend/customer state unchanged. No live telemetry, generation-model, hardware or account-service certification.",
-  "sourceDigest": "7a16707fb659966c1684f5a23ae4824daf045630bf36c53b1c52026fba7caa0d",
+  "sourceDigest": "b6a56941f49993c838417a7ca9993187194934b4be5ddfb22a0d41e37a69a3a2",
   "files": [
     ".github/workflows/account-validation.yml",
     ".github/workflows/ci.yml",
